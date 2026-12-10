@@ -55,12 +55,17 @@
           </div>
           <!-- branded header -->
           <div style="{{ brand.headerStyle }}">
-            <span aria-hidden="true" style="{{ brand.markStyle }}">{{ brand.mark }}</span>
+            <sc-if value="{{ brand.hasCrest }}" hint-placeholder-val="{{ true }}">
+              <img src="{{ brand.crest }}" alt="" style="{{ brand.crestStyle }}">
+            </sc-if>
+            <sc-if value="{{ brand.noCrest }}" hint-placeholder-val="{{ false }}">
+              <span aria-hidden="true" style="{{ brand.markStyle }}">{{ brand.mark }}</span>
+            </sc-if>
             <div style="flex:1;min-width:0;">
-              <div style="font-weight:800;font-size:18px;line-height:1.1;">{{ brand.name }}</div>
+              <div style="{{ brand.nameStyle }}">{{ brand.name }}</div>
               <div style="font-family:'Space Mono',monospace;font-size:10px;letter-spacing:0.1em;opacity:0.8;">{{ brand.tagline }}</div>
             </div>
-            <span style="{{ brand.ctaStyle }}">Get a pass</span>
+            <span style="{{ brand.ctaStyle }}">{{ brand.cta }}</span>
           </div>
           <div style="padding:14px;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:12px;">
             <!-- live player -->
@@ -79,7 +84,7 @@
                 </div>
               </sc-for>
               <div style="{{ brand.passStyle }}">
-                <div style="font-family:'Space Mono',monospace;font-size:9px;letter-spacing:0.12em;opacity:0.8;">SEASON PASS</div>
+                <div style="font-family:'Space Mono',monospace;font-size:9px;letter-spacing:0.12em;opacity:0.8;">{{ brand.boxLabel }}</div>
                 <div style="font-weight:800;font-size:13px;line-height:1.2;">{{ brand.pass }}</div>
               </div>
             </div>
@@ -130,13 +135,19 @@
           <a href="{{ ex.url }}" target="_blank" rel="noopener" style="display:inline-block;border:1.5px solid rgba(132,205,238,0.45);color:#fff;font-weight:700;font-size:15px;padding:13px 22px;border-radius:10px;" style-hover="background:rgba(132,205,238,0.1);">Visit the {{ ex.short }} site →</a>
         </sc-if>
       </div>
-      <div style="flex:1 1 420px;min-width:290px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;">
-        <sc-for list="{{ ex.facts }}" as="f" hint-placeholder-count="4">
-          <div style="background:#0B2647;border:1px solid rgba(132,205,238,0.18);border-radius:16px;padding:22px;">
-            <div style="font-family:'Space Mono',monospace;font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:#84CDEE;margin-bottom:8px;">{{ f.label }}</div>
-            <div style="font-weight:800;font-size:clamp(18px,2vw,22px);line-height:1.2;">{{ f.value }}</div>
+      <div style="flex:1 1 480px;min-width:290px;">
+        <div style="background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 40px 80px -24px rgba(0,0,0,0.6);">
+          <div style="background:#E9EEF3;padding:9px 14px;display:flex;align-items:center;gap:10px;">
+            <span aria-hidden="true" style="display:flex;gap:6px;"><span style="width:9px;height:9px;border-radius:50%;background:#F26B5E;"></span><span style="width:9px;height:9px;border-radius:50%;background:#F5BF4F;"></span><span style="width:9px;height:9px;border-radius:50%;background:#5FC454;"></span></span>
+            <span style="flex:1;min-width:0;background:#fff;border-radius:7px;padding:5px 12px;font-family:'Space Mono',monospace;font-size:11px;color:#51606F;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">{{ ex.siteLabel }}</span>
           </div>
-        </sc-for>
+          <img src="{{ ex.shot }}" alt="{{ ex.shotAlt }}" loading="lazy" style="display:block;width:100%;height:auto;">
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;justify-content:center;">
+          <sc-for list="{{ ex.facts }}" as="f" hint-placeholder-count="4">
+            <span style="background:#0B2647;border:1px solid rgba(132,205,238,0.18);border-radius:999px;padding:7px 14px;font-size:13px;color:#C5D5E6;"><span style="font-family:'Space Mono',monospace;font-size:10px;letter-spacing:0.1em;text-transform:uppercase;color:#84CDEE;margin-right:6px;">{{ f.label }}</span>{{ f.value }}</span>
+          </sc-for>
+        </div>
       </div>
     </div>
   </section>
@@ -224,45 +235,52 @@ class Component extends DCLogic {
     const EXAMPLE = {
       school: 'Fort Worth Country Day',
       short: 'FWCD',
-      url: '', // e.g. 'https://…' — the "Visit the site" button appears once this is filled in
+      url: '', // add the live link here and a "Visit the FWCD site" button appears
+      siteLabel: 'Fort Worth Country Day · Falcons Athletics & Arts',
+      shot: 'assets/wl-fwcd-site.jpg',
+      shotAlt: 'The Fort Worth Country Day live streaming site built by Varsity Hype',
       headline: 'Falcons athletics, on a site of their own.',
-      summary: 'We built Fort Worth Country Day a streaming site that carries the Falcons name and colors. Families get one familiar place to watch games live and catch replays, and Varsity Hype runs everything behind it.',
+      summary: 'We built Fort Worth Country Day a live streaming home in Falcons navy and red, with the school crest front and center. Families find every Baseball, Softball and Field Hockey stream in one place, and the school’s presenting sponsor gets top billing.',
       points: [
-        'Falcons branding across the watch site, passes and stream',
-        'Live games and replays in one place for Falcons families',
-        'Pay-per-view and replay packages sold under the school’s name',
-        'Cameras, streaming and support handled by Varsity Hype',
+        'FWCD crest, colors and type across the whole site',
+        'Baseball, Softball and Field Hockey streams in one place',
+        'A presenting sponsor banner for UT Southwestern Simmons Cancer Center',
+        'Game schedule and a sponsor wall for the Falcon Club',
       ],
       facts: [
-        { label: 'Client', value: 'Fort Worth Country Day' },
-        { label: 'Location', value: 'Fort Worth, TX' },
-        { label: 'Type', value: 'Private school athletics' },
-        { label: 'Delivered', value: 'Branded watch site + passes' },
+        { label: 'School', value: 'Fort Worth Country Day' },
+        { label: 'Where', value: 'Fort Worth, TX' },
+        { label: 'Sports', value: 'Baseball · Softball · Field Hockey' },
       ],
     };
 
     const BRANDS = [
       {
         label: 'Fort Worth Country Day',
-        domain: 'falcons.example.org',
-        name: 'Falcons Live',
-        tagline: 'FORT WORTH COUNTRY DAY ATHLETICS',
-        mark: 'F', primary: '#B3122E', dark: '#1B1B1F', accent: '#FFFFFF',
-        frame: 'assets/wl-example-football.jpg',
-        bug: 'FWCD 14 · 7 Q3',
+        domain: 'Fort Worth Country Day · Live Streams',
+        name: 'Fort Worth Country Day',
+        tagline: 'FALCONS ATHLETICS & ARTS',
+        crest: 'assets/wl-fwcd-crest.png',
+        mark: 'F', primary: '#A6192E', dark: '#0B1E3D', serif: true,
+        frame: 'assets/wl-fwcd-fieldhockey.jpg',
+        bug: 'FWCD vs ESD · Field Hockey',
+        cta: 'Watch Live',
         games: [
-          { title: 'Varsity Football', when: 'Fri · 7:00 PM', live: true },
-          { title: 'Girls Volleyball', when: 'Sat · 11:00 AM' },
-          { title: 'Field Hockey', when: 'Mon · 4:30 PM' },
+          { title: 'Field Hockey vs. ESD', when: 'Tue · 4:30 PM', live: true },
+          { title: 'Softball vs. Trinity Valley', when: 'Thu · 5:00 PM' },
+          { title: 'Baseball vs. Greenhill', when: 'Sat · 11:00 AM' },
         ],
-        pass: 'Falcons Fall Season Pass',
+        boxLabel: 'LIVE STREAMING SPONSORED BY',
+        pass: 'UT Southwestern Simmons Cancer Center',
       },
       {
         label: 'Your brand',
         domain: 'watch.yourprogram.com',
         name: 'Your Program Live',
         tagline: 'YOUR LOGO · YOUR COLORS',
-        mark: 'Y', primary: '#1F7A4D', dark: '#0F2A1E', accent: '#F5C542',
+        mark: 'Y', primary: '#1F7A4D', dark: '#0F2A1E',
+        cta: 'Get a pass',
+        boxLabel: 'SEASON PASS',
         frame: 'assets/wl-example-softball.jpg',
         bug: 'HOME 3 · 2 ▲5',
         games: [
@@ -279,6 +297,10 @@ class Component extends DCLogic {
     const brand = {
       ...b,
       headerStyle: `background:${b.dark};color:#fff;padding:14px 16px;display:flex;align-items:center;gap:12px;border-bottom:3px solid ${b.primary};`,
+      hasCrest: !!b.crest,
+      noCrest: !b.crest,
+      crestStyle: `width:40px;height:40px;border-radius:50%;border:2px solid ${b.primary};object-fit:cover;flex:none;background:#fff;`,
+      nameStyle: b.serif ? "font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:18px;line-height:1.1;" : 'font-weight:800;font-size:18px;line-height:1.1;',
       markStyle: `width:38px;height:38px;border-radius:10px;background:${b.primary};color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:18px;flex:none;`,
       ctaStyle: `background:${b.primary};color:#fff;font-weight:700;font-size:11px;padding:7px 11px;border-radius:7px;flex:none;`,
       bugStyle: `position:absolute;bottom:8px;right:8px;font-family:'Space Mono',monospace;font-size:9px;font-weight:700;color:#fff;background:${b.dark};border-left:3px solid ${b.primary};padding:4px 7px;border-radius:4px;`,
