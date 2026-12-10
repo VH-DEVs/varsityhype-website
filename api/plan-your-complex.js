@@ -103,9 +103,11 @@ async function sendWebhook(lead, meta) {
     }),
   });
   if (!res.ok) throw new Error(`Webhook ${res.status}`);
-  // The Google Sheet script answers {"ok": false} (with a 200) when it rejects a post.
+  // Count it as saved only when the receiver confirms. The Google Sheet script answers {"ok": true};
+  // a Google sign-in page or {"ok": false} (both sent with a 200) means the lead was NOT saved.
   const reply = await res.text();
-  if (/"ok"\s*:\s*false/.test(reply)) throw new Error(`Webhook rejected: ${reply.slice(0, 200)}`);
+  const confirmed = /"ok"\s*:\s*true/.test(reply) || (!/^\s*[<{]/.test(reply) && !url.includes('script.google.com'));
+  if (!confirmed) throw new Error(`Webhook did not confirm (${res.url || url}): ${reply.replace(/\s+/g, ' ').slice(0, 200)}`);
   return true;
 }
 
