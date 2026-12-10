@@ -45,7 +45,7 @@
       <div style="flex:1 1 440px;min-width:300px;">
         <div style="background:#0B1A2B;border:1px solid rgba(132,205,238,0.25);border-radius:20px;padding:12px;box-shadow:0 40px 80px -24px rgba(0,0,0,0.6);">
           <div style="position:relative;border-radius:12px;overflow:hidden;aspect-ratio:16/9;background:#0d2c52;">
-            <img src="assets/hero-field.png" alt="Live youth baseball game on {{ field.name }}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:{{ field.pos }};">
+            <img src="{{ field.img }}" alt="Live {{ field.sport }} game on {{ field.name }}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:{{ field.pos }};">
             <span style="position:absolute;top:14px;left:14px;display:flex;align-items:center;gap:7px;background:#E11D2E;color:#fff;font-family:'Space Mono',monospace;font-size:11px;font-weight:700;letter-spacing:0.12em;padding:6px 12px;border-radius:7px;"><span style="width:7px;height:7px;border-radius:50%;background:#fff;animation:vhpulse 1.4s infinite;"></span>LIVE</span>
             <span style="position:absolute;top:14px;right:14px;font-family:'Space Mono',monospace;font-size:11px;letter-spacing:0.1em;color:#fff;background:rgba(5,31,61,0.8);padding:6px 10px;border-radius:7px;">{{ field.name }} · {{ field.sport }}</span>
             <div style="position:absolute;bottom:14px;left:14px;display:inline-flex;align-items:stretch;border-radius:9px;overflow:hidden;box-shadow:0 10px 24px rgba(0,0,0,0.4);">
@@ -276,10 +276,10 @@ class Component extends DCLogic {
 
   renderVals() {
     const FIELDS = [
-      { name: 'Field 1', sport: 'Baseball', away: 'EAG', as: 3, home: 'HWK', hs: 2, period: 'TOP 5', pos: '50% 50%' },
-      { name: 'Field 2', sport: 'Softball', away: 'STR', as: 1, home: 'LGT', hs: 4, period: 'BOT 3', pos: '30% 40%' },
-      { name: 'Field 3', sport: 'Baseball', away: 'TGR', as: 6, home: 'BRV', hs: 6, period: 'TOP 7', pos: '70% 55%' },
-      { name: 'Field 4', sport: 'Football', away: 'WLV', as: 14, home: 'MUS', hs: 7, period: 'Q2 4:12', pos: '50% 70%' },
+      { name: 'Field 1', sport: 'Baseball', away: 'EAG', as: 3, home: 'HWK', hs: 2, period: 'TOP 5', pos: '50% 60%', img: 'assets/live-publix-field10.jpg' },
+      { name: 'Field 2', sport: 'Softball', away: 'STR', as: 1, home: 'LGT', hs: 4, period: 'BOT 3', pos: '50% 55%', img: 'assets/live-softball.jpg' },
+      { name: 'Field 3', sport: 'Lacrosse', away: 'TGR', as: 6, home: 'BRV', hs: 5, period: 'Q3 8:40', pos: '50% 50%', img: 'assets/live-lacrosse.jpg' },
+      { name: 'Field 4', sport: 'Football', away: 'WLV', as: 14, home: 'MUS', hs: 7, period: 'Q2 4:12', pos: '50% 50%', img: 'assets/live-football.jpg' },
     ];
     const f = FIELDS[this.state.field];
     const btn = "display:flex;flex-direction:column;align-items:flex-start;gap:3px;padding:10px 12px;border-radius:10px;cursor:pointer;font-family:'Archivo',sans-serif;font-weight:700;font-size:13px;text-align:left;";
