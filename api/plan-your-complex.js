@@ -107,7 +107,12 @@ async function sendWebhook(lead, meta) {
   // a Google sign-in page or {"ok": false} (both sent with a 200) means the lead was NOT saved.
   const reply = await res.text();
   const confirmed = /"ok"\s*:\s*true/.test(reply) || (!/^\s*[<{]/.test(reply) && !url.includes('script.google.com'));
-  if (!confirmed) throw new Error(`Webhook did not confirm (${res.url || url}): ${reply.replace(/\s+/g, ' ').slice(0, 200)}`);
+  if (!confirmed) {
+    // Google answers with an HTML page (sign-in screen or script error); pull out the readable part.
+    const title = (reply.match(/<title>([^<]*)<\/title>/i) || [])[1] || '';
+    const text = reply.replace(/<style[\s\S]*?<\/style>|<script[\s\S]*?<\/script>/gi, ' ').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+    throw new Error(`Webhook did not confirm. Status ${res.status}. Page title: "${title}". Text: ${text.slice(0, 300)}`);
+  }
   return true;
 }
 
