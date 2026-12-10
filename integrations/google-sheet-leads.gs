@@ -1,5 +1,5 @@
 /**
- * Varsity Hype — Website Leads
+ * Varsity Hype — Sales
  *
  * Receives form submissions from the website (api/contact.js and api/plan-your-complex.js)
  * and adds each one as a new row on the "Leads" tab of this Google Sheet.
