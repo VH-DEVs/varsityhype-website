@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Leagues — Varsity Hype</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{background:#fff;font-family:'Archivo',sans-serif;-webkit-font-smoothing:antialiased;color:#0B1A2B;}
+  a{text-decoration:none;color:inherit;}
+  ::selection{background:#23A8E0;color:#051F3D;}
+  @keyframes vhpulse{0%,100%{opacity:1;}50%{opacity:0.35;}}
+</style>
+</helmet>
+
+<div data-screen-label="Leagues" style="font-family:'Archivo',sans-serif;background:#fff;overflow-x:hidden;">
+  <dc-import name="Nav" active="for" hint-size="100%,72px" style="position:sticky;top:0;z-index:50;"></dc-import>
+
+  <!-- ===== HERO ===== -->
+  <section style="background:linear-gradient(180deg,#051F3D 0%,#082a51 100%);color:#fff;padding:clamp(56px,7vw,96px) clamp(18px,5vw,64px) clamp(56px,7vw,88px);position:relative;overflow:hidden;">
+    <div aria-hidden="true" style="position:absolute;top:-160px;right:-120px;width:560px;height:560px;border:1px solid rgba(132,205,238,0.14);border-radius:50%;"></div>
+    <div style="max-width:1180px;margin:0 auto;position:relative;display:flex;flex-wrap:wrap;gap:clamp(32px,5vw,64px);align-items:center;">
+      <div style="flex:1 1 400px;min-width:300px;">
+        <div style="display:inline-flex;align-items:center;gap:8px;background:rgba(132,205,238,0.12);border:1px solid rgba(132,205,238,0.3);border-radius:999px;padding:7px 14px;margin-bottom:22px;">
+          <span style="width:7px;height:7px;border-radius:50%;background:#23A8E0;"></span>
+          <span style="font-family:'Space Mono',monospace;font-size:11px;letter-spacing:0.14em;text-transform:uppercase;color:#84CDEE;">Who It's For · Leagues</span>
+        </div>
+        <h1 style="font-weight:800;font-size:clamp(40px,6vw,72px);line-height:0.96;letter-spacing:-0.015em;text-transform:uppercase;margin:0 0 24px;">One platform for <span style="color:#23A8E0;">your entire league.</span></h1>
+        <p style="font-size:clamp(17px,1.6vw,20px);line-height:1.55;color:#C5D5E6;max-width:500px;margin:0 0 34px;">Streaming, video, field monitoring and league organization — run from one dashboard and one app your families already use.</p>
+        <div style="display:flex;gap:14px;flex-wrap:wrap;">
+          <a href="#platform" style="background:#23A8E0;color:#051F3D;font-weight:700;font-size:16px;padding:16px 30px;border-radius:12px;" style-hover="filter:brightness(1.07);">See it in action</a>
+          <a href="Contact.dc.html" style="border:1.5px solid rgba(132,205,238,0.45);color:#fff;font-weight:700;font-size:16px;padding:16px 30px;border-radius:12px;" style-hover="background:rgba(132,205,238,0.1);">Book Demo Now</a>
+        </div>
+      </div>
+
+      <!-- hero visual: league dashboard -->
+      <div style="flex:1.15 1 480px;min-width:300px;">
+        <div style="background:#fff;color:#0B1A2B;border-radius:20px;overflow:hidden;box-shadow:0 40px 80px -24px rgba(0,0,0,0.6);">
+          <div style="background:#0B2647;padding:16px 20px;display:flex;align-items:center;gap:14px;flex-wrap:wrap;">
+            <span aria-hidden="true" style="width:42px;height:42px;border-radius:11px;background:#23A8E0;color:#051F3D;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px;">NL</span>
+            <div style="flex:1;min-width:0;">
+              <div style="font-weight:800;font-size:17px;color:#fff;">Northside Youth Baseball</div>
+              <div style="font-family:'Space Mono',monospace;font-size:11px;letter-spacing:0.08em;color:#84CDEE;">SPRING SEASON · 48 TEAMS · 6 FIELDS</div>
+            </div>
+            <span style="display:flex;align-items:center;gap:6px;font-family:'Space Mono',monospace;font-size:11px;font-weight:700;color:#fff;background:#E11D2E;padding:5px 10px;border-radius:6px;"><span style="width:6px;height:6px;border-radius:50%;background:#fff;animation:vhpulse 1.4s infinite;"></span>{{ liveCount }} LIVE</span>
+          </div>
+          <div role="tablist" aria-label="Division" style="display:flex;gap:6px;padding:12px 16px;background:#F8FAFC;border-bottom:1px solid #E4EAF1;flex-wrap:wrap;">
+            <sc-for list="{{ divisions }}" as="d" hint-placeholder-count="5">
+              <button type="button" role="tab" onClick="{{ d.pick }}" aria-selected="{{ d.pressed }}" style="{{ d.style }}">{{ d.label }}</button>
+            </sc-for>
+          </div>
+          <div role="tabpanel" style="padding:6px 18px 16px;min-height:236px;">
+            <sc-for list="{{ games }}" as="g" hint-placeholder-count="4">
+              <div style="display:flex;align-items:center;gap:14px;padding:12px 0;border-bottom:1px solid #EEF2F6;">
+                <span style="width:58px;flex:none;font-family:'Space Mono',monospace;font-size:11px;font-weight:700;color:#1175BC;">{{ g.field }}</span>
+                <div style="flex:1;min-width:0;">
+                  <div style="font-weight:700;font-size:15px;color:#051F3D;">{{ g.title }}</div>
+                  <div style="font-size:13px;color:#51606F;">{{ g.sub }}</div>
+                </div>
+                <span style="{{ g.badgeStyle }}">{{ g.badge }}</span>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+        <div style="font-family:'Space Mono',monospace;font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:#84CDEE;margin-top:12px;text-align:center;">Every division, every field — tap a division</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== PLATFORM PILLARS ===== -->
+  <section id="platform" style="padding:clamp(56px,8vw,104px) clamp(18px,5vw,64px);background:#fff;scroll-margin-top:80px;">
+    <div style="max-width:1180px;margin:0 auto;">
+      <div style="max-width:720px;margin-bottom:clamp(32px,4vw,48px);">
+        <div style="font-family:'Space Mono',monospace;font-size:12px;letter-spacing:0.22em;text-transform:uppercase;color:#1175BC;margin-bottom:18px;">See it in action</div>
+        <h2 style="font-weight:800;font-size:clamp(28px,4vw,46px);line-height:1.02;letter-spacing:-0.01em;color:#051F3D;text-transform:uppercase;margin:0 0 18px;">Everything your league runs on. One dashboard.</h2>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;">
+        <sc-for list="{{ pillars }}" as="p" hint-placeholder-count="4">
+          <div style="{{ p.cardStyle }}">
+            <div style="display:flex;align-items:center;gap:14px;">
+              <span aria-hidden="true" style="{{ p.iconStyle }}">{{ p.icon }}</span>
+              <h3 style="font-weight:800;font-size:21px;line-height:1.15;margin:0;text-transform:uppercase;">{{ p.title }}</h3>
+            </div>
+            <p style="{{ p.bodyStyle }}">{{ p.body }}</p>
+          </div>
+        </sc-for>
+      </div>
+      <div style="margin-top:28px;display:flex;flex-wrap:wrap;gap:8px;">
+        <sc-for list="{{ features }}" as="f" hint-placeholder-count="8">
+          <span style="display:inline-flex;align-items:center;gap:8px;background:#F4F7FA;border:1px solid #E4EAF1;border-radius:999px;padding:9px 16px;font-weight:700;font-size:14px;color:#051F3D;"><span aria-hidden="true" style="color:#1175BC;">✓</span>{{ f }}</span>
+        </sc-for>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CHALLENGES ===== -->
+  <section style="padding:clamp(56px,8vw,104px) clamp(18px,5vw,64px);background:#F4F7FA;border-top:1px solid #E4EAF1;">
+    <div style="max-width:1180px;margin:0 auto;">
+      <div style="max-width:720px;margin-bottom:clamp(32px,4vw,48px);">
+        <div style="font-family:'Space Mono',monospace;font-size:12px;letter-spacing:0.22em;text-transform:uppercase;color:#1175BC;margin-bottom:18px;">The challenge</div>
+        <h2 style="font-weight:800;font-size:clamp(28px,4vw,46px);line-height:1.02;letter-spacing:-0.01em;color:#051F3D;text-transform:uppercase;margin:0;">Dozens of teams. Too many tools.</h2>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;">
+        <sc-for list="{{ challenges }}" as="c" hint-placeholder-count="5">
+          <div style="background:#fff;border:1px solid #E4EAF1;border-radius:16px;padding:24px;display:flex;flex-direction:column;gap:10px;">
+            <span style="font-family:'Space Mono',monospace;font-size:12px;font-weight:700;color:#1175BC;">{{ c.num }}</span>
+            <h3 style="font-weight:800;font-size:18px;line-height:1.2;color:#051F3D;margin:0;">{{ c.title }}</h3>
+            <p style="font-size:14px;line-height:1.55;color:#51606F;margin:0;">{{ c.body }}</p>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SOLUTION ===== -->
+  <section style="padding:clamp(56px,8vw,104px) clamp(18px,5vw,64px);background:#051F3D;color:#fff;">
+    <div style="max-width:1180px;margin:0 auto;">
+      <div style="max-width:640px;margin-bottom:clamp(32px,4vw,48px);">
+        <div style="font-family:'Space Mono',monospace;font-size:12px;letter-spacing:0.22em;text-transform:uppercase;color:#23A8E0;margin-bottom:18px;">The Varsity Hype solution</div>
+        <h2 style="font-weight:800;font-size:clamp(28px,4vw,46px);line-height:1.02;letter-spacing:-0.01em;text-transform:uppercase;margin:0;">League-wide, from day one.</h2>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;">
+        <sc-for list="{{ solution }}" as="s" hint-placeholder-count="5">
+          <div style="background:#0B2647;border:1px solid rgba(132,205,238,0.18);border-radius:14px;padding:24px;display:flex;flex-direction:column;gap:8px;">
+            <span aria-hidden="true" style="width:44px;height:44px;border-radius:11px;background:#23A8E0;color:#051F3D;display:flex;align-items:center;justify-content:center;font-size:19px;font-weight:800;">{{ s.icon }}</span>
+            <h3 style="font-weight:700;font-size:18px;margin:8px 0 0;">{{ s.title }}</h3>
+            <p style="font-size:14px;line-height:1.6;color:#C5D5E6;margin:0;">{{ s.body }}</p>
+            <sc-if value="{{ s.href }}" hint-placeholder-val="{{ false }}">
+              <a href="{{ s.href }}" style="font-weight:700;font-size:14px;color:#23A8E0;margin-top:4px;">{{ s.cta }} →</a>
+            </sc-if>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CONNECTIVITY (shared) ===== -->
+  <dc-import name="Connectivity" tone="white" hint-size="100%,560px"></dc-import>
+
+  <!-- ===== PROOF ===== -->
+  <section style="padding:clamp(48px,6vw,80px) clamp(18px,5vw,64px);background:#F4F7FA;border-top:1px solid #E4EAF1;border-bottom:1px solid #E4EAF1;">
+    <div style="max-width:1180px;margin:0 auto;display:flex;flex-wrap:wrap;gap:clamp(24px,4vw,48px);align-items:center;justify-content:space-between;">
+      <div style="flex:1 1 360px;min-width:280px;">
+        <div style="font-family:'Space Mono',monospace;font-size:12px;letter-spacing:0.22em;text-transform:uppercase;color:#1175BC;margin-bottom:14px;">Trusted by leagues nationwide</div>
+        <h2 style="font-weight:800;font-size:clamp(24px,3vw,34px);line-height:1.06;color:#051F3D;text-transform:uppercase;margin:0 0 20px;">From Little League to tournament circuits.</h2>
+        <div style="display:flex;flex-wrap:wrap;gap:24px;">
+          <div><div style="font-weight:800;font-size:36px;line-height:1;color:#051F3D;">3,000<span style="color:#1175BC;">+</span></div><div style="font-family:'Space Mono',monospace;font-size:11px;letter-spacing:0.14em;text-transform:uppercase;color:#51606F;margin-top:6px;">Organizations</div></div>
+          <div><div style="font-weight:800;font-size:36px;line-height:1;color:#051F3D;">1M<span style="color:#1175BC;">+</span></div><div style="font-family:'Space Mono',monospace;font-size:11px;letter-spacing:0.14em;text-transform:uppercase;color:#51606F;margin-top:6px;">Videos captured</div></div>
+          <div><div style="font-weight:800;font-size:36px;line-height:1;color:#051F3D;">19</div><div style="font-family:'Space Mono',monospace;font-size:11px;letter-spacing:0.14em;text-transform:uppercase;color:#51606F;margin-top:6px;">States</div></div>
+        </div>
+      </div>
+      <div style="flex:0 1 auto;display:flex;flex-wrap:wrap;gap:10px;">
+        <span style="background:#fff;border:1.5px solid #1175BC;border-radius:10px;padding:14px 22px;display:flex;align-items:center;"><img src="assets/league-post-oak.png" alt="Post Oak Little League" style="height:48px;width:auto;display:block;"></span>
+        <span style="background:#fff;border:1px solid #E4EAF1;border-radius:10px;padding:14px 22px;display:flex;align-items:center;"><img src="assets/complex-publix-sports-park.svg" alt="Publix Sports Park" style="height:48px;width:auto;display:block;"></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== HOW IT WORKS ===== -->
+  <section style="padding:clamp(56px,8vw,104px) clamp(18px,5vw,64px);background:#051F3D;color:#fff;">
+    <div style="max-width:1180px;margin:0 auto;">
+      <div style="max-width:680px;margin-bottom:clamp(32px,4vw,48px);">
+        <div style="font-family:'Space Mono',monospace;font-size:12px;letter-spacing:0.22em;text-transform:uppercase;color:#23A8E0;margin-bottom:18px;">How it works</div>
+        <h2 style="font-weight:800;font-size:clamp(28px,4vw,46px);line-height:1.02;letter-spacing:-0.01em;text-transform:uppercase;margin:0;">Three steps to a fully streamed league.</h2>
+      </div>
+      <ol style="list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;">
+        <li style="background:#0B2647;border:1px solid rgba(132,205,238,0.18);border-radius:16px;padding:32px;"><div style="font-weight:800;font-size:56px;line-height:1;color:#23A8E0;margin-bottom:16px;">1</div><h3 style="font-weight:700;font-size:21px;margin:0 0 10px;">Connect your entire league</h3><p style="font-size:15px;line-height:1.6;color:#C5D5E6;margin:0;">We set up your divisions, teams, schedules and fields in one platform.</p></li>
+        <li style="background:#0B2647;border:1px solid rgba(132,205,238,0.18);border-radius:16px;padding:32px;"><div style="font-weight:800;font-size:56px;line-height:1;color:#23A8E0;margin-bottom:16px;">2</div><h3 style="font-weight:700;font-size:21px;margin:0 0 10px;">We deploy across every field</h3><p style="font-size:15px;line-height:1.6;color:#C5D5E6;margin:0;">Cameras and connectivity installed and managed by our team, field by field.</p></li>
+        <li style="background:#0B2647;border:1px solid rgba(132,205,238,0.18);border-radius:16px;padding:32px;"><div style="font-weight:800;font-size:56px;line-height:1;color:#23A8E0;margin-bottom:16px;">3</div><h3 style="font-weight:700;font-size:21px;margin:0 0 10px;">Stream, monitor &amp; replay 24/7</h3><p style="font-size:15px;line-height:1.6;color:#C5D5E6;margin:0;">Games stream live, land on demand, and your fields stay monitored around the clock.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ===== BLOG PREVIEW ===== -->
+  <section style="padding:clamp(56px,8vw,96px) clamp(18px,5vw,64px) 0;background:#fff;">
+    <div style="max-width:1180px;margin:0 auto;">
+      <a href="Blog.dc.html" style="display:flex;flex-wrap:wrap;align-items:stretch;border:1px solid #E4EAF1;border-radius:20px;overflow:hidden;background:#fff;" style-hover="border-color:#1175BC;box-shadow:0 18px 40px -18px rgba(5,31,61,0.22);">
+        <div style="flex:1 1 300px;min-width:240px;min-height:200px;position:relative;background:#0d2c52;">
+          <img src="assets/web-platform.png" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top left;opacity:0.85;">
+        </div>
+        <div style="flex:1.4 1 420px;min-width:260px;padding:clamp(24px,3vw,36px);display:flex;flex-direction:column;gap:12px;justify-content:center;">
+          <span style="font-family:'Space Mono',monospace;font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:#1175BC;">From the VH Blog · October 2025</span>
+          <h3 style="font-weight:800;font-size:clamp(22px,2.6vw,30px);line-height:1.12;color:#051F3D;margin:0;">How Varsity Hype Simplifies Game Film Management for Leagues</h3>
+          <span style="font-weight:700;font-size:15px;color:#1175BC;">Read the article →</span>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <!-- ===== CLOSING CTA ===== -->
+  <section style="padding:clamp(56px,8vw,96px) clamp(18px,5vw,64px);background:#fff;">
+    <div style="max-width:880px;margin:0 auto;text-align:center;">
+      <div style="font-family:'Space Mono',monospace;font-size:12px;letter-spacing:0.22em;text-transform:uppercase;color:#1175BC;margin-bottom:18px;">Ready when you are</div>
+      <h2 style="font-weight:800;font-size:clamp(30px,4.4vw,52px);line-height:1.02;letter-spacing:-0.01em;color:#051F3D;text-transform:uppercase;margin:0 0 16px;">Build a league-wide streaming solution.</h2>
+      <p style="font-size:17px;line-height:1.6;color:#51606F;margin:0 auto 28px;max-width:560px;">See how Varsity Hype can stream, organize and protect every field in your league.</p>
+      <a href="Contact.dc.html" style="display:inline-block;background:#1175BC;color:#fff;font-weight:700;font-size:16px;padding:16px 32px;border-radius:12px;" style-hover="background:#0e6098;">Book Demo Now →</a>
+    </div>
+  </section>
+
+  <!-- ===== FAQ ===== -->
+  <section style="padding:clamp(56px,8vw,96px) clamp(18px,5vw,64px);background:#F4F7FA;border-top:1px solid #E4EAF1;">
+    <div style="max-width:880px;margin:0 auto;">
+      <div style="text-align:center;margin-bottom:clamp(28px,4vw,40px);">
+        <div style="font-family:'Space Mono',monospace;font-size:12px;letter-spacing:0.22em;text-transform:uppercase;color:#1175BC;margin-bottom:18px;">Questions</div>
+        <h2 style="font-weight:800;font-size:clamp(28px,4vw,44px);line-height:1.02;letter-spacing:-0.01em;color:#051F3D;text-transform:uppercase;margin:0;">Leagues FAQ</h2>
+      </div>
+      <div style="border-top:1px solid #D5DEE8;">
+        <sc-for list="{{ faqs }}" as="q" hint-placeholder-count="5">
+          <div style="border-bottom:1px solid #D5DEE8;">
+            <button type="button" onClick="{{ q.toggle }}" aria-expanded="{{ q.expanded }}" style="width:100%;display:flex;align-items:center;justify-content:space-between;gap:16px;background:none;border:none;cursor:pointer;text-align:left;padding:22px 4px;font-family:'Archivo',sans-serif;font-weight:700;font-size:18px;color:#051F3D;">
+              <span>{{ q.q }}</span>
+              <span aria-hidden="true" style="flex:none;width:30px;height:30px;border-radius:50%;background:#fff;border:1px solid #E4EAF1;color:#1175BC;display:flex;align-items:center;justify-content:center;font-size:18px;">{{ q.sign }}</span>
+            </button>
+            <sc-if value="{{ q.open }}" hint-placeholder-val="{{ false }}">
+              <p style="margin:0;padding:0 4px 22px;font-size:16px;line-height:1.65;color:#51606F;max-width:720px;">{{ q.a }}</p>
+            </sc-if>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+  </section>
+
+  <dc-import name="Footer" hint-size="100%,460px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{ "$preview": { "width": 1280, "height": 5600 } }'>
+class Component extends DCLogic {
+  state = { div: 0, faq: 0 };
+
+  renderVals() {
+    const badge = "font-family:'Space Mono',monospace;font-size:10px;font-weight:700;letter-spacing:0.08em;padding:5px 9px;border-radius:6px;flex:none;";
+    const B = {
+      live: ['● LIVE', badge + 'background:#E11D2E;color:#fff;'],
+      replay: ['▶ REPLAY', badge + 'background:#051F3D;color:#84CDEE;'],
+      next: ['UPCOMING', badge + 'background:#E8F5FC;color:#0E5F99;'],
+    };
+    const DIVS = [
+      { label: 'All', games: null },
+      { label: '8U', games: [['Field 1', 'Rockies vs Pirates', 'Coach pitch · 2nd inning', 'live'], ['Field 2', 'Cubs vs Mets', 'Coach pitch · Starts 11:30', 'next']] },
+      { label: '10U', games: [['Field 3', 'Astros vs Rangers', 'Bottom 3rd · 4–2', 'live'], ['Field 4', 'Padres vs Giants', 'Final · 7–5', 'replay']] },
+      { label: '12U', games: [['Field 5', 'Braves vs Dodgers', 'Top 5th · 3–3', 'live'], ['Field 5', 'Reds vs Twins', 'Starts 1:00', 'next']] },
+      { label: 'Tournament', games: [['Field 6', 'Spring Championship · Semifinal', '12U · Top 2nd · PPV', 'live'], ['Field 6', 'Spring Championship · Final', '12U · Starts 4:00 · PPV', 'next']] },
+    ];
+    const all = DIVS.slice(1).flatMap(d => d.games.map(g => [g[0], g[1], d.label + ' · ' + g[2], g[3]]));
+    const sel = this.state.div;
+    const list = sel === 0 ? all.filter(g => g[3] === 'live') : DIVS[sel].games;
+    const chip = "font-family:'Archivo',sans-serif;font-weight:700;font-size:13px;padding:8px 14px;border-radius:999px;cursor:pointer;";
+
+    const FAQS = [
+      { q: 'Can one system cover all of our fields and divisions?', a: 'Yes. Every field, division, team and tournament is managed from one dashboard, and it scales to leagues of any size.' },
+      { q: 'Is there a limit on how much we can stream?', a: 'No. There are no limits on streaming or video capture, so every game on every field can be covered.' },
+      { q: 'What is 24/7 field monitoring?', a: 'Administrators get full camera access and surveillance playback, so you can keep fields secure and verify incidents when something happens.' },
+      { q: 'How can our league earn revenue?', a: 'Run pay-per-view for tournaments and championship games, offer replay packages to families, and feature sponsors across your broadcasts.' },
+      { q: 'How do families get connected?', a: 'Families download the Varsity Hype app, join their team, and get live games, replays and schedules in one place.' },
+    ];
+
+    return {
+      liveCount: all.filter(g => g[3] === 'live').length,
+      divisions: DIVS.map((d, i) => ({
+        label: d.label === 'All' ? 'Live now' : d.label,
+        pressed: i === sel ? 'true' : 'false',
+        pick: () => this.setState({ div: i }),
+        style: chip + (i === sel ? 'background:#051F3D;color:#fff;border:1.5px solid #051F3D;' : 'background:#fff;color:#0B1A2B;border:1.5px solid #D5DEE8;'),
+      })),
+      games: list.map(([field, title, sub, k]) => ({ field: field.toUpperCase(), title, sub, badge: B[k][0], badgeStyle: B[k][1] })),
+      pillars: [
+        { icon: '▶', title: 'Live streaming management', body: 'Control live streams, archived video, highlights and schedules across every field from one dashboard.', dark: true },
+        { icon: '▦', title: 'Teams, divisions & events', body: 'Organize divisions, teams, tournaments and championship games in one central place.', dark: false },
+        { icon: '◐', title: '24/7 field monitoring', body: 'Full camera access and surveillance playback to keep fields secure and verify incidents.', dark: false },
+        { icon: '∞', title: 'Unlimited video', body: 'No limits on streaming or capture — built to scale with leagues of any size.', dark: true },
+      ].map(p => ({
+        ...p,
+        cardStyle: 'border-radius:20px;padding:30px;display:flex;flex-direction:column;gap:14px;min-height:190px;' + (p.dark ? 'background:#051F3D;color:#fff;' : 'background:#F4F7FA;border:1px solid #E4EAF1;color:#051F3D;'),
+        iconStyle: 'width:48px;height:48px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:21px;font-weight:800;flex:none;' + (p.dark ? 'background:#23A8E0;color:#051F3D;' : 'background:#051F3D;color:#23A8E0;'),
+        bodyStyle: 'font-size:16px;line-height:1.6;margin:0;' + (p.dark ? 'color:#C5D5E6;' : 'color:#51606F;'),
+      })),
+      features: ['Live Streaming', 'Video Archives', 'Tournament Coverage', 'Team Organization', 'Facility Monitoring', 'Multi-Field Management', 'Mobile App Access', 'Real-Time Video Playback'],
+      challenges: [
+        { num: '01', title: 'Many teams & locations', body: 'Divisions, fields and sites to keep in sync every weekend.' },
+        { num: '02', title: 'Families missing games', body: 'Parents and fans can’t make every game on every field.' },
+        { num: '03', title: 'Inconsistent video', body: 'Some games filmed on a phone, most not filmed at all.' },
+        { num: '04', title: 'Hard to monetize', body: 'Tournaments and big games bring no streaming revenue.' },
+        { num: '05', title: 'Fragmented tools', body: 'One app for schedules, another for video, a group text for everything else.' },
+      ],
+      solution: [
+        { icon: '▶', title: 'League-wide streaming & replay', body: 'Every game on every field, live and on demand.', href: 'Live-Stream.dc.html', cta: 'Live Stream' },
+        { icon: '▦', title: 'Centralized scheduling & video', body: 'Schedules, rosters and game film in one platform.', href: 'Team-Management.dc.html', cta: 'Team Management' },
+        { icon: '$', title: 'PPV & sponsor monetization', body: 'Pay-per-view, replay packages and sponsors that fund your league.', href: '', cta: '' },
+        { icon: '★', title: 'Consistent across teams', body: 'The same quality experience for every division and field.', href: '', cta: '' },
+        { icon: '☺', title: 'Easy for families', body: 'One app to join, watch, replay and share.', href: 'Parents-and-Fans.dc.html', cta: 'For families' },
+      ],
+      faqs: FAQS.map((x, i) => {
+        const open = this.state.faq === i;
+        return { ...x, open, expanded: open ? 'true' : 'false', sign: open ? '−' : '+', toggle: () => this.setState({ faq: open ? -1 : i }) };
+      }),
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,155 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "trailingSlash": false,
+  "rewrites": [
+    {
+      "source": "/",
+      "destination": "/Home.dc.html"
+    },
+    {
+      "source": "/live-stream",
+      "destination": "/Live-Stream.dc.html"
+    },
+    {
+      "source": "/on-demand",
+      "destination": "/On-Demand.dc.html"
+    },
+    {
+      "source": "/team-management",
+      "destination": "/Team-Management.dc.html"
+    },
+    {
+      "source": "/solutions",
+      "destination": "/Solutions.dc.html"
+    },
+    {
+      "source": "/sports-complexes-live-streaming",
+      "destination": "/Sport-Complexes.dc.html"
+    },
+    {
+      "source": "/parks-and-rec-live-streaming",
+      "destination": "/Parks-and-Rec.dc.html"
+    },
+    {
+      "source": "/school-sports-live-streaming",
+      "destination": "/Schools.dc.html"
+    },
+    {
+      "source": "/league-live-streaming",
+      "destination": "/Leagues.dc.html"
+    },
+    {
+      "source": "/live-streaming-for-coaches",
+      "destination": "/Coaches.dc.html"
+    },
+    {
+      "source": "/varsityhype-athletes",
+      "destination": "/Athletes.dc.html"
+    },
+    {
+      "source": "/parents-and-fans-live-streaming",
+      "destination": "/Parents-and-Fans.dc.html"
+    },
+    {
+      "source": "/football",
+      "destination": "/Football.dc.html"
+    },
+    {
+      "source": "/lacrosse",
+      "destination": "/Lacrosse.dc.html"
+    },
+    {
+      "source": "/youth-baseball-live-streaming",
+      "destination": "/Baseball.dc.html"
+    },
+    {
+      "source": "/softball",
+      "destination": "/Softball.dc.html"
+    },
+    {
+      "source": "/tennis-live-streaming",
+      "destination": "/Tennis.dc.html"
+    },
+    {
+      "source": "/about-varsityhype",
+      "destination": "/About.dc.html"
+    },
+    {
+      "source": "/contact",
+      "destination": "/Contact.dc.html"
+    },
+    {
+      "source": "/blog",
+      "destination": "/Blog.dc.html"
+    },
+    {
+      "source": "/learning-center",
+      "destination": "/Learning-Center.dc.html"
+    },
+    {
+      "source": "/download-varsityhypeapp",
+      "destination": "/Download-App.dc.html"
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/youth-sports-live-streaming-faq",
+      "destination": "/learning-center#faq",
+      "permanent": true
+    },
+    {
+      "source": "/tennis",
+      "destination": "/tennis-live-streaming",
+      "permanent": true
+    },
+    {
+      "source": "/baseball",
+      "destination": "/youth-baseball-live-streaming",
+      "permanent": true
+    },
+    {
+      "source": "/about",
+      "destination": "/about-varsityhype",
+      "permanent": true
+    },
+    {
+      "source": "/contact-us",
+      "destination": "/contact",
+      "permanent": true
+    },
+    {
+      "source": "/White-Label.dc.html",
+      "destination": "/contact",
+      "permanent": false
+    },
+    {
+      "source": "/white-label",
+      "destination": "/contact",
+      "permanent": false
+    }
+  ],
+  "headers": [
+    {
+      "source": "/assets/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=604800"
+        }
+      ]
+    },
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        }
+      ]
+    }
+  ]
+}

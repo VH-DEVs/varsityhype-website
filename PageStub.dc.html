@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>*{box-sizing:border-box;} a{text-decoration:none;color:inherit;}</style>
+</helmet>
+
+<div style="font-family:'Archivo',sans-serif;">
+  <!-- hero -->
+  <section style="background:linear-gradient(180deg,#051F3D 0%,#082a51 100%);color:#fff;padding:clamp(56px,8vw,104px) clamp(18px,5vw,64px);position:relative;overflow:hidden;">
+    <div style="position:absolute;top:-140px;right:-100px;width:480px;height:480px;border:1px solid rgba(132,205,238,0.13);border-radius:50%;"></div>
+    <div style="max-width:1180px;margin:0 auto;position:relative;display:flex;flex-wrap:wrap;gap:clamp(32px,5vw,56px);align-items:center;">
+      <div style="flex:1 1 420px;min-width:300px;">
+        <div style="display:inline-flex;align-items:center;gap:8px;background:rgba(132,205,238,0.12);border:1px solid rgba(132,205,238,0.3);border-radius:999px;padding:7px 14px;margin-bottom:22px;">
+          <span style="width:7px;height:7px;border-radius:50%;background:#23A8E0;"></span>
+          <span style="font-family:'Space Mono',monospace;font-size:11px;letter-spacing:0.14em;text-transform:uppercase;color:#84CDEE;">{{ kicker }}</span>
+        </div>
+        <h1 style="font-family:'Archivo',sans-serif;font-weight:800;font-size:clamp(36px,5.5vw,64px);line-height:0.98;letter-spacing:-0.015em;text-transform:uppercase;margin:0 0 22px;">{{ title }}</h1>
+        <p style="font-size:clamp(17px,1.6vw,20px);line-height:1.55;color:#C5D5E6;max-width:520px;margin:0 0 32px;">{{ summary }}</p>
+        <div style="display:flex;gap:14px;flex-wrap:wrap;">
+          <a href="Contact.dc.html" style="background:#23A8E0;color:#051F3D;font-weight:700;font-size:16px;padding:15px 28px;border-radius:12px;" style-hover="filter:brightness(1.07);">Book a Demo</a>
+          <a href="Home.dc.html" style="border:1.5px solid rgba(132,205,238,0.45);color:#fff;font-weight:700;font-size:16px;padding:15px 28px;border-radius:12px;" style-hover="background:rgba(132,205,238,0.1);">← Back Home</a>
+        </div>
+      </div>
+      <div style="flex:1 1 340px;min-width:280px;">
+        <div style="position:relative;border-radius:18px;overflow:hidden;border:1px solid rgba(132,205,238,0.25);aspect-ratio:4/3;background:repeating-linear-gradient(135deg,#0d2c52 0 16px,#103461 16px 32px);">
+          <span style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;font-family:'Space Mono',monospace;font-size:12px;letter-spacing:0.1em;color:#5E84AD;padding:0 28px;line-height:1.7;">{{ shot }}</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- planned content -->
+  <section style="padding:clamp(48px,7vw,88px) clamp(18px,5vw,64px);background:#fff;">
+    <div style="max-width:1180px;margin:0 auto;">
+      <div style="display:flex;align-items:center;gap:14px;margin-bottom:32px;">
+        <span style="font-family:'Space Mono',monospace;font-size:12px;letter-spacing:0.2em;text-transform:uppercase;color:#1175BC;">On this page</span>
+        <span style="flex:1;height:1px;background:#E4EAF1;"></span>
+        <span style="font-family:'Space Mono',monospace;font-size:11px;letter-spacing:0.14em;text-transform:uppercase;color:#8A97A5;">Full design — coming soon</span>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;">
+        <sc-for list="{{ sections }}" as="s" hint-placeholder-count="4">
+          <div style="background:#F4F7FA;border:1px solid #E4EAF1;border-radius:14px;padding:26px;display:flex;flex-direction:column;gap:12px;min-height:130px;">
+            <span style="font-family:'Space Mono',monospace;font-size:12px;font-weight:700;color:#23A8E0;">{{ s.num }}</span>
+            <span style="font-family:'Archivo',sans-serif;font-weight:700;font-size:18px;color:#051F3D;">{{ s.label }}</span>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+  </section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{
+  &quot;$preview&quot;: { &quot;width&quot;: 1280, &quot;height&quot;: 760 },
+  &quot;kicker&quot;: { &quot;editor&quot;: &quot;text&quot;, &quot;default&quot;: &quot;Who It's For&quot;, &quot;tsType&quot;: &quot;string&quot; },
+  &quot;title&quot;: { &quot;editor&quot;: &quot;text&quot;, &quot;default&quot;: &quot;Page Title&quot;, &quot;tsType&quot;: &quot;string&quot; },
+  &quot;summary&quot;: { &quot;editor&quot;: &quot;text&quot;, &quot;default&quot;: &quot;&quot;, &quot;tsType&quot;: &quot;string&quot; },
+  &quot;shot&quot;: { &quot;editor&quot;: &quot;text&quot;, &quot;default&quot;: &quot;&quot;, &quot;tsType&quot;: &quot;string&quot; },
+  &quot;sections&quot;: { &quot;editor&quot;: &quot;text&quot;, &quot;default&quot;: &quot;&quot;, &quot;tsType&quot;: &quot;string&quot; }
+}">
+class Component extends DCLogic {
+  renderVals() {
+    const raw = (this.props.sections ?? '').split('|').filter(Boolean);
+    return {
+      kicker: this.props.kicker ?? 'Varsity Hype',
+      title: this.props.title ?? 'Page',
+      summary: this.props.summary ?? '',
+      shot: this.props.shot ?? 'IMAGE PLACEHOLDER',
+      sections: raw.map((label, i) => ({ label, num: String(i + 1).padStart(2, '0') })),
+    };
+  }
+}
+</script>
+</body>
+</html>

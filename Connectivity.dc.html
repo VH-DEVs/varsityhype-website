@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Connectivity section</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>*{box-sizing:border-box;}</style>
+</helmet>
+
+<!-- Shared "No internet? No problem." section. Used on Sport Complexes, Schools and Parks & Rec. -->
+<section style="padding:clamp(56px,8vw,104px) clamp(18px,5vw,64px);font-family:'Archivo',sans-serif;background:{{ bg }};{{ borders }}">
+  <div style="max-width:1180px;margin:0 auto;display:flex;flex-wrap:wrap;gap:clamp(32px,5vw,64px);align-items:center;">
+    <div style="flex:1 1 380px;min-width:280px;">
+      <div style="font-family:'Space Mono',monospace;font-size:12px;letter-spacing:0.22em;text-transform:uppercase;color:#1175BC;margin-bottom:18px;">No internet? No problem.</div>
+      <h2 style="font-weight:800;font-size:clamp(28px,4vw,44px);line-height:1.02;letter-spacing:-0.01em;color:#051F3D;text-transform:uppercase;margin:0 0 18px;">We bring the connection to your field.</h2>
+      <p style="font-size:clamp(16px,1.5vw,18px);line-height:1.6;color:#51606F;margin:0;">Plenty of great fields sit far from a fast connection. We match every facility with the connection type that fits it — so the stream goes live no matter where you play.</p>
+    </div>
+    <div style="flex:1.1 1 440px;min-width:280px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;">
+      <div style="background:{{ cardBg }};border:1px solid #E4EAF1;border-radius:16px;padding:22px;display:flex;flex-direction:column;gap:8px;">
+        <span aria-hidden="true" style="font-size:24px;">🔌</span>
+        <span style="font-weight:800;font-size:18px;color:#051F3D;">Wired</span>
+        <span style="font-size:14px;line-height:1.5;color:#51606F;">Direct connection where your facility has it.</span>
+      </div>
+      <div style="background:{{ cardBg }};border:1px solid #E4EAF1;border-radius:16px;padding:22px;display:flex;flex-direction:column;gap:8px;">
+        <span aria-hidden="true" style="font-size:24px;">📶</span>
+        <span style="font-weight:800;font-size:18px;color:#051F3D;">Wi-Fi</span>
+        <span style="font-size:14px;line-height:1.5;color:#51606F;">Wireless coverage across your fields.</span>
+      </div>
+      <div style="background:{{ cardBg }};border:1px solid #E4EAF1;border-radius:16px;padding:22px;display:flex;flex-direction:column;gap:8px;">
+        <span aria-hidden="true" style="font-size:24px;">📡</span>
+        <span style="font-weight:800;font-size:18px;color:#051F3D;">Cellular</span>
+        <span style="font-size:14px;line-height:1.5;color:#51606F;">Streams over mobile networks where wiring isn’t practical.</span>
+      </div>
+      <div style="background:{{ cardBg }};border:1px solid #E4EAF1;border-radius:16px;padding:22px;display:flex;flex-direction:column;gap:8px;">
+        <span aria-hidden="true" style="font-size:24px;">🛰</span>
+        <span style="font-weight:800;font-size:18px;color:#051F3D;">Starlink</span>
+        <span style="font-size:14px;line-height:1.5;color:#51606F;">Satellite connectivity for the most remote fields.</span>
+      </div>
+    </div>
+  </div>
+</section>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{
+  "$preview": { "width": 1280, "height": 560 },
+  "tone": { "editor": "enum", "options": ["white", "gray"], "default": "white", "tsType": "string" }
+}'>
+class Component extends DCLogic {
+  renderVals() {
+    const gray = (this.props.tone ?? 'white') === 'gray';
+    return {
+      bg: gray ? '#F4F7FA' : '#fff',
+      cardBg: gray ? '#fff' : '#F4F7FA',
+      borders: gray ? 'border-top:1px solid #E4EAF1;border-bottom:1px solid #E4EAF1;' : '',
+    };
+  }
+}
+</script>
+</body>
+</html>

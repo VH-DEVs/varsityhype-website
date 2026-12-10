@@ -1,0 +1,6 @@
+{
+  "name": "varsityhype-website",
+  "private": true,
+  "description": "Varsity Hype marketing site (static pages + Vercel serverless form handlers)",
+  "engines": { "node": ">=18" }
+}

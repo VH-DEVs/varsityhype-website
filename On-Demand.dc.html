@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>On-Demand — Varsity Hype</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{background:#fff;font-family:'Archivo',sans-serif;-webkit-font-smoothing:antialiased;color:#0B1A2B;}
+  a{text-decoration:none;color:inherit;}
+  ::selection{background:#23A8E0;color:#051F3D;}
+</style>
+</helmet>
+
+<div data-screen-label="On-Demand" style="font-family:'Archivo',sans-serif;background:#fff;overflow-x:hidden;">
+  <dc-import name="Nav" active="solutions" hint-size="100%,72px" style="position:sticky;top:0;z-index:50;"></dc-import>
+
+  <!-- ===== HERO ===== -->
+  <section style="background:linear-gradient(180deg,#051F3D 0%,#082a51 100%);color:#fff;padding:clamp(56px,7vw,96px) clamp(18px,5vw,64px) clamp(56px,7vw,88px);position:relative;overflow:hidden;">
+    <div aria-hidden="true" style="position:absolute;top:-160px;right:-120px;width:560px;height:560px;border:1px solid rgba(132,205,238,0.14);border-radius:50%;"></div>
+    <div style="max-width:1180px;margin:0 auto;position:relative;display:flex;flex-wrap:wrap;gap:clamp(32px,5vw,64px);align-items:center;">
+      <div style="flex:1 1 420px;min-width:300px;">
+        <div style="display:inline-flex;align-items:center;gap:8px;background:rgba(132,205,238,0.12);border:1px solid rgba(132,205,238,0.3);border-radius:999px;padding:7px 14px;margin-bottom:22px;">
+          <span style="width:7px;height:7px;border-radius:50%;background:#23A8E0;"></span>
+          <span style="font-family:'Space Mono',monospace;font-size:11px;letter-spacing:0.14em;text-transform:uppercase;color:#84CDEE;">Solutions · On-Demand</span>
+        </div>
+        <h1 style="font-weight:800;font-size:clamp(40px,6vw,72px);line-height:0.96;letter-spacing:-0.015em;text-transform:uppercase;margin:0 0 24px;">Every game, saved.<br><span style="color:#23A8E0;">Every play, a click away.</span></h1>
+        <p style="font-size:clamp(17px,1.6vw,20px);line-height:1.55;color:#C5D5E6;max-width:500px;margin:0 0 34px;">The final whistle isn't the end. Every game lands in your on-demand library the moment it's over — ready to rewatch, tag, clip and share from any phone or computer.</p>
+        <div style="display:flex;gap:14px;flex-wrap:wrap;">
+          <a href="Contact.dc.html" style="background:#23A8E0;color:#051F3D;font-weight:700;font-size:16px;padding:16px 30px;border-radius:12px;" style-hover="filter:brightness(1.07);">Book a Demo</a>
+          <a href="#studio" style="border:1.5px solid rgba(132,205,238,0.45);color:#fff;font-weight:700;font-size:16px;padding:16px 30px;border-radius:12px;" style-hover="background:rgba(132,205,238,0.1);">Explore Creator Studio</a>
+        </div>
+      </div>
+
+      <!-- hero visual: replay player with tagged timeline -->
+      <div style="flex:1 1 460px;min-width:300px;">
+        <div style="background:#0B1A2B;border:1px solid rgba(132,205,238,0.25);border-radius:20px;padding:12px;box-shadow:0 40px 80px -24px rgba(0,0,0,0.6);">
+          <div style="position:relative;border-radius:12px;overflow:hidden;aspect-ratio:16/9;background:#0d2c52;">
+            <img src="assets/hero-field.png" alt="Replay of a youth baseball game" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:{{ moment.pos }};">
+            <div aria-hidden="true" style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,31,61,0) 55%,rgba(5,31,61,0.75) 100%);"></div>
+            <span style="position:absolute;top:14px;left:14px;font-family:'Space Mono',monospace;font-size:11px;font-weight:700;letter-spacing:0.12em;color:#051F3D;background:#23A8E0;padding:6px 11px;border-radius:7px;">ON DEMAND</span>
+            <span style="position:absolute;top:14px;right:14px;font-family:'Space Mono',monospace;font-size:11px;color:#fff;background:rgba(5,31,61,0.8);padding:6px 10px;border-radius:7px;">Eagles vs Hawks · Full game</span>
+            <div style="position:absolute;left:16px;right:16px;bottom:14px;color:#fff;">
+              <div style="font-family:'Space Mono',monospace;font-size:11px;letter-spacing:0.1em;color:#84CDEE;margin-bottom:4px;">{{ moment.time }} · {{ moment.inning }}</div>
+              <div style="font-weight:800;font-size:clamp(16px,2vw,20px);">{{ moment.label }}</div>
+            </div>
+          </div>
+          <!-- timeline -->
+          <div style="padding:16px 6px 6px;">
+            <div style="position:relative;height:6px;background:rgba(132,205,238,0.2);border-radius:3px;margin:12px 0 18px;">
+              <div style="position:absolute;left:0;top:0;bottom:0;width:{{ moment.pct }};background:#23A8E0;border-radius:3px;"></div>
+              <sc-for list="{{ moments }}" as="m" hint-placeholder-count="5">
+                <button type="button" onClick="{{ m.pick }}" aria-label="Jump to {{ m.label }}" aria-pressed="{{ m.pressed }}" style="{{ m.markerStyle }}"></button>
+              </sc-for>
+            </div>
+            <div role="group" aria-label="Tagged moments" style="display:flex;flex-wrap:wrap;gap:6px;">
+              <sc-for list="{{ moments }}" as="m" hint-placeholder-count="5">
+                <button type="button" onClick="{{ m.pick }}" aria-pressed="{{ m.pressed }}" style="{{ m.chipStyle }}">{{ m.tag }}</button>
+              </sc-for>
+            </div>
+          </div>
+        </div>
+        <div style="font-family:'Space Mono',monospace;font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:#84CDEE;margin-top:12px;text-align:center;">Tagged moments — tap one to jump straight to the play</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== UPLOAD / ARCHIVE / REPLAY ===== -->
+  <section style="padding:clamp(56px,8vw,104px) clamp(18px,5vw,64px);background:#fff;">
+    <div style="max-width:1180px;margin:0 auto;">
+      <div style="max-width:720px;margin-bottom:clamp(32px,4vw,48px);">
+        <div style="font-family:'Space Mono',monospace;font-size:12px;letter-spacing:0.22em;text-transform:uppercase;color:#1175BC;margin-bottom:18px;">Your video library</div>
+        <h2 style="font-weight:800;font-size:clamp(28px,4vw,46px);line-height:1.02;letter-spacing:-0.01em;color:#051F3D;text-transform:uppercase;margin:0 0 18px;">One home for every game you play.</h2>
+        <p style="font-size:clamp(16px,1.5vw,19px);line-height:1.6;color:#51606F;margin:0;">No more hunting through group chats and camera rolls. Games from your Varsity Hype cameras — and anything you upload — live together in one organized library for your team.</p>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px;">
+        <sc-for list="{{ pillars }}" as="p" hint-placeholder-count="3">
+          <div style="background:#F4F7FA;border:1px solid #E4EAF1;border-radius:18px;padding:32px;display:flex;flex-direction:column;gap:14px;">
+            <div style="display:flex;align-items:center;justify-content:space-between;">
+              <span aria-hidden="true" style="width:48px;height:48px;border-radius:12px;background:#051F3D;color:#23A8E0;display:flex;align-items:center;justify-content:center;font-size:22px;">{{ p.icon }}</span>
+              <span style="font-family:'Space Mono',monospace;font-size:12px;font-weight:700;color:#1175BC;">{{ p.num }}</span>
+            </div>
+            <h3 style="font-weight:800;font-size:24px;color:#051F3D;margin:6px 0 0;text-transform:uppercase;">{{ p.title }}</h3>
+            <p style="font-size:15px;line-height:1.6;color:#51606F;margin:0;">{{ p.body }}</p>
+            <div style="display:flex;flex-direction:column;gap:8px;margin-top:4px;">
+              <sc-for list="{{ p.points }}" as="pt" hint-placeholder-count="3">
+                <span style="display:flex;gap:10px;align-items:flex-start;font-size:14px;color:#0B1A2B;line-height:1.5;"><span aria-hidden="true" style="color:#1175BC;font-weight:800;">✓</span>{{ pt }}</span>
+              </sc-for>
+            </div>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CREATOR STUDIO ===== -->
+  <section id="studio" style="padding:clamp(56px,8vw,104px) clamp(18px,5vw,64px);background:#051F3D;color:#fff;scroll-margin-top:80px;">
+    <div style="max-width:1180px;margin:0 auto;">
+      <div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:20px;margin-bottom:clamp(32px,4vw,48px);">
+        <div style="max-width:640px;">
+          <div style="font-family:'Space Mono',monospace;font-size:12px;letter-spacing:0.22em;text-transform:uppercase;color:#23A8E0;margin-bottom:18px;">Creator Studio</div>
+          <h2 style="font-weight:800;font-size:clamp(28px,4vw,46px);line-height:1.02;letter-spacing:-0.01em;text-transform:uppercase;margin:0 0 16px;">Turn full games into moments worth sharing.</h2>
+          <p style="font-size:17px;line-height:1.6;color:#C5D5E6;margin:0;">Everything you need to find, mark up and share the plays that matter — built right into the app.</p>
+        </div>
+      </div>
+
+      <div style="display:flex;flex-wrap:wrap;gap:clamp(24px,4vw,40px);align-items:stretch;">
+        <!-- tool list -->
+        <div role="tablist" aria-label="Creator Studio tools" style="flex:1 1 320px;min-width:280px;display:flex;flex-direction:column;gap:10px;">
+          <sc-for list="{{ tools }}" as="t" hint-placeholder-count="5">
+            <button type="button" role="tab" onClick="{{ t.pick }}" aria-selected="{{ t.pressed }}" style="{{ t.style }}">
+              <span aria-hidden="true" style="{{ t.iconStyle }}">{{ t.icon }}</span>
+              <span style="display:flex;flex-direction:column;gap:3px;">
+                <span style="font-weight:800;font-size:17px;">{{ t.title }}</span>
+                <span style="font-size:14px;line-height:1.45;opacity:0.85;font-weight:500;">{{ t.short }}</span>
+              </span>
+            </button>
+          </sc-for>
+        </div>
+        <!-- tool detail -->
+        <div role="tabpanel" style="flex:1.4 1 440px;min-width:290px;background:#0B2647;border:1px solid rgba(132,205,238,0.18);border-radius:20px;padding:clamp(22px,3vw,32px);display:flex;flex-direction:column;gap:18px;">
+          <div style="position:relative;border-radius:14px;overflow:hidden;aspect-ratio:16/9;background:#0d2c52;">
+            <img src="{{ tool.thumb }}" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;">
+            <div aria-hidden="true" style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,31,61,0) 50%,rgba(5,31,61,0.75) 100%);"></div>
+            <span style="position:absolute;left:14px;bottom:12px;font-family:'Space Mono',monospace;font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:#fff;background:rgba(5,31,61,0.85);padding:5px 10px;border-radius:6px;">▶ Tutorial: {{ tool.video }}</span>
+          </div>
+          <div>
+            <h3 style="font-weight:800;font-size:24px;margin:0 0 10px;">{{ tool.title }}</h3>
+            <p style="font-size:16px;line-height:1.6;color:#C5D5E6;margin:0;">{{ tool.body }}</p>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:auto;">
+            <a href="{{ tool.url }}" target="_blank" rel="noopener" style="background:#23A8E0;color:#051F3D;font-weight:700;font-size:15px;padding:12px 20px;border-radius:10px;" style-hover="filter:brightness(1.07);">Watch the tutorial ↗</a>
+            <a href="Learning-Center.dc.html" style="border:1.5px solid rgba(132,205,238,0.45);color:#fff;font-weight:700;font-size:15px;padding:11px 20px;border-radius:10px;" style-hover="background:rgba(132,205,238,0.1);">All tutorials</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== BUILT FOR EVERYONE ===== -->
+  <section style="padding:clamp(56px,8vw,104px) clamp(18px,5vw,64px);background:#fff;">
+    <div style="max-width:1180px;margin:0 auto;">
+      <div style="text-align:center;max-width:720px;margin:0 auto clamp(28px,4vw,40px);">
+        <div style="font-family:'Space Mono',monospace;font-size:12px;letter-spacing:0.22em;text-transform:uppercase;color:#1175BC;margin-bottom:18px;">Built for everyone in the stands</div>
+        <h2 style="font-weight:800;font-size:clamp(28px,4vw,46px);line-height:1.02;letter-spacing:-0.01em;color:#051F3D;text-transform:uppercase;margin:0;">One game. Four ways to use it.</h2>
+      </div>
+      <div role="tablist" aria-label="Who uses on-demand video" style="display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-bottom:28px;">
+        <sc-for list="{{ audiences }}" as="a" hint-placeholder-count="4">
+          <button type="button" role="tab" onClick="{{ a.pick }}" aria-selected="{{ a.pressed }}" style="{{ a.style }}">{{ a.label }}</button>
+        </sc-for>
+      </div>
+      <div role="tabpanel" style="display:flex;flex-wrap:wrap;gap:clamp(24px,4vw,48px);align-items:center;background:#F4F7FA;border:1px solid #E4EAF1;border-radius:22px;padding:clamp(24px,4vw,48px);">
+        <div style="flex:1 1 380px;min-width:280px;">
+          <div style="font-family:'Space Mono',monospace;font-size:12px;letter-spacing:0.16em;text-transform:uppercase;color:#1175BC;margin-bottom:12px;">{{ audience.kicker }}</div>
+          <h3 style="font-weight:800;font-size:clamp(24px,3vw,34px);line-height:1.08;color:#051F3D;margin:0 0 14px;">{{ audience.title }}</h3>
+          <p style="font-size:16px;line-height:1.6;color:#51606F;margin:0 0 22px;">{{ audience.body }}</p>
+          <div style="display:flex;flex-direction:column;gap:10px;margin-bottom:24px;">
+            <sc-for list="{{ audience.points }}" as="pt" hint-placeholder-count="3">
+              <span style="display:flex;gap:12px;align-items:flex-start;font-size:16px;color:#0B1A2B;line-height:1.5;"><span aria-hidden="true" style="width:22px;height:22px;border-radius:50%;background:#1175BC;color:#fff;font-size:12px;display:flex;align-items:center;justify-content:center;flex:none;margin-top:1px;">✓</span>{{ pt }}</span>
+            </sc-for>
+          </div>
+          <a href="{{ audience.href }}" style="font-weight:700;font-size:15px;color:#1175BC;">{{ audience.cta }} →</a>
+        </div>
+        <div style="flex:0 1 300px;min-width:240px;display:flex;justify-content:center;">
+          <div style="width:240px;background:#0B1A2B;border-radius:34px;padding:9px;box-shadow:0 30px 60px -20px rgba(5,31,61,0.45);">
+            <div style="border-radius:26px;overflow:hidden;aspect-ratio:9/19;">
+              <img src="{{ audience.img }}" alt="{{ audience.imgAlt }}" style="display:block;width:100%;height:100%;object-fit:cover;object-position:top;">
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== REPLAY PACKAGES ===== -->
+  <section style="padding:0 clamp(18px,5vw,64px) clamp(56px,8vw,104px);background:#fff;">
+    <div style="max-width:1180px;margin:0 auto;background:linear-gradient(120deg,#051F3D 0%,#0B3A6E 100%);border-radius:22px;padding:clamp(28px,5vw,56px);color:#fff;display:flex;flex-wrap:wrap;gap:clamp(24px,4vw,48px);align-items:center;position:relative;overflow:hidden;">
+      <div aria-hidden="true" style="position:absolute;right:-80px;top:-80px;width:320px;height:320px;border:1px solid rgba(132,205,238,0.15);border-radius:50%;"></div>
+      <div style="flex:1 1 420px;min-width:280px;position:relative;">
+        <div style="font-family:'Space Mono',monospace;font-size:12px;letter-spacing:0.22em;text-transform:uppercase;color:#23A8E0;margin-bottom:16px;">For organizations</div>
+        <h2 style="font-weight:800;font-size:clamp(26px,3.4vw,40px);line-height:1.04;text-transform:uppercase;margin:0 0 16px;">Your archive is an asset. Monetize it.</h2>
+        <p style="font-size:17px;line-height:1.6;color:#C5D5E6;margin:0;">Offer replay packages so families and teams can purchase the games they care about — a new revenue stream from video you're already capturing.</p>
+      </div>
+      <div style="display:flex;gap:12px;flex-wrap:wrap;position:relative;">
+        <a href="Contact.dc.html" style="background:#23A8E0;color:#051F3D;font-weight:700;font-size:16px;padding:15px 28px;border-radius:12px;" style-hover="filter:brightness(1.07);">Book a Demo</a>
+        <a href="Live-Stream.dc.html" style="border:1.5px solid rgba(132,205,238,0.45);color:#fff;font-weight:700;font-size:16px;padding:15px 28px;border-radius:12px;" style-hover="background:rgba(132,205,238,0.1);">Pair with Live Stream</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FAQ ===== -->
+  <section style="padding:clamp(56px,8vw,96px) clamp(18px,5vw,64px);background:#F4F7FA;border-top:1px solid #E4EAF1;">
+    <div style="max-width:880px;margin:0 auto;">
+      <div style="text-align:center;margin-bottom:clamp(28px,4vw,40px);">
+        <div style="font-family:'Space Mono',monospace;font-size:12px;letter-spacing:0.22em;text-transform:uppercase;color:#1175BC;margin-bottom:18px;">Questions</div>
+        <h2 style="font-weight:800;font-size:clamp(28px,4vw,44px);line-height:1.02;letter-spacing:-0.01em;color:#051F3D;text-transform:uppercase;margin:0;">On-demand FAQ</h2>
+      </div>
+      <div style="border-top:1px solid #D5DEE8;">
+        <sc-for list="{{ faqs }}" as="q" hint-placeholder-count="5">
+          <div style="border-bottom:1px solid #D5DEE8;">
+            <button type="button" onClick="{{ q.toggle }}" aria-expanded="{{ q.expanded }}" style="width:100%;display:flex;align-items:center;justify-content:space-between;gap:16px;background:none;border:none;cursor:pointer;text-align:left;padding:22px 4px;font-family:'Archivo',sans-serif;font-weight:700;font-size:18px;color:#051F3D;">
+              <span>{{ q.q }}</span>
+              <span aria-hidden="true" style="flex:none;width:30px;height:30px;border-radius:50%;background:#fff;border:1px solid #E4EAF1;color:#1175BC;display:flex;align-items:center;justify-content:center;font-size:18px;">{{ q.sign }}</span>
+            </button>
+            <sc-if value="{{ q.open }}" hint-placeholder-val="{{ false }}">
+              <p style="margin:0;padding:0 4px 22px;font-size:16px;line-height:1.65;color:#51606F;max-width:720px;">{{ q.a }}</p>
+            </sc-if>
+          </div>
+        </sc-for>
+      </div>
+      <p style="text-align:center;font-size:15px;color:#51606F;margin:28px 0 0;">Want a walkthrough? Visit the <a href="Learning-Center.dc.html" style="color:#1175BC;font-weight:700;">Learning Center</a>.</p>
+    </div>
+  </section>
+
+  <dc-import name="Footer" hint-size="100%,460px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{ "$preview": { "width": 1280, "height": 5000 } }'>
+class Component extends DCLogic {
+  state = { moment: 1, tool: 0, audience: 0, faq: 0 };
+
+  renderVals() {
+    const yt = (id) => ({ url: 'https://youtu.be/' + id, thumb: 'https://i.ytimg.com/vi/' + id + '/hqdefault.jpg' });
+
+    const MOMENTS = [
+      { tag: 'Strikeout', label: 'Strikeout to end the 1st', time: '0:14:32', inning: 'Bottom 1st', pct: '12%', pos: '40% 50%' },
+      { tag: 'Double', label: 'Line-drive double to the gap', time: '0:41:08', inning: 'Top 3rd', pct: '34%', pos: '55% 45%' },
+      { tag: 'Diving catch', label: 'Diving catch in center field', time: '1:02:51', inning: 'Bottom 4th', pct: '52%', pos: '70% 40%' },
+      { tag: 'Home run', label: 'Two-run homer to left', time: '1:24:17', inning: 'Top 5th', pct: '70%', pos: '30% 55%' },
+      { tag: 'Final out', label: 'Game-ending double play', time: '1:51:40', inning: 'Bottom 7th', pct: '93%', pos: '50% 60%' },
+    ];
+    const m = MOMENTS[this.state.moment];
+
+    const TOOLS = [
+      { icon: '✂', title: 'Clips', short: 'Capture and share the best plays.', video: 'How to Create Clips', ...yt('rgDlG1O8ow4'),
+        body: 'Trim any moment from a full game into a short clip, then keep it, share it, or collect your best clips into a highlight reel — no editing software required.' },
+      { icon: '#', title: 'Tags', short: 'Mark moments so anyone can find them.', video: 'How to Use the Tag Feature', ...yt('2ZFXPHcCXEc'),
+        body: 'Tag the plays that matter as you watch. Tagged moments become jump points, so nobody has to scrub through a two-hour game again.' },
+      { icon: '✎', title: 'Annotator', short: 'Draw on the play to teach it.', video: 'How to Use the Annotator Feature', ...yt('e88uIC4ZnQI'),
+        body: 'Mark up game video to break down positioning, technique and decisions — the fastest way for coaches to turn film into feedback.' },
+      { icon: '▶', title: 'Playback', short: 'Rewatch, pause and break down any play.', video: 'How to Use Video Playback Features', ...yt('aPEsR5ooh9M'),
+        body: 'Full playback controls let you rewatch, pause and step through the plays that matter — on your phone, tablet or computer.' },
+      { icon: '↗', title: 'Share', short: 'Send any game or moment anywhere.', video: 'How to Use the Share Feature', ...yt('uhdLFRnU_cQ'),
+        body: 'Share full games, clips and highlights with grandparents across the country, teammates, or recruiters in a couple of taps.' },
+    ];
+    const t = TOOLS[this.state.tool];
+    const toolBtn = "display:flex;align-items:center;gap:14px;text-align:left;padding:16px 18px;border-radius:14px;cursor:pointer;font-family:'Archivo',sans-serif;width:100%;";
+    const toolOn = toolBtn + 'background:#fff;color:#051F3D;border:1.5px solid #fff;';
+    const toolOff = toolBtn + 'background:rgba(255,255,255,0.03);color:#fff;border:1.5px solid rgba(132,205,238,0.2);';
+
+    const AUD = [
+      { label: 'Coaches', kicker: 'For coaches', title: 'Game film without the camera duty.', href: 'Coaches.dc.html', cta: 'See Varsity Hype for coaches',
+        body: 'Every game is already filmed and waiting in your library. Spend your time teaching, not chasing footage.',
+        points: ['Review full games and opponents anytime', 'Annotate plays to coach technique and positioning', 'Tag moments and build playlists for your team'],
+        img: 'assets/app-watch-footage.png', imgAlt: 'Watching game footage in the Varsity Hype app' },
+      { label: 'Athletes', kicker: 'For athletes', title: 'Your best plays, ready for recruiters.', href: 'Athletes.dc.html', cta: 'See Varsity Hype for athletes',
+        body: 'Every rep you play is on film. Pull your top moments into highlight reels and put them in front of the people who matter.',
+        points: ['Clip and collect your own highlights', 'Build reels from a game or a whole season', 'Share with coaches and recruiters'],
+        img: 'assets/app-watch-footage.png', imgAlt: 'Watching game highlights in the Varsity Hype app' },
+      { label: 'Parents & Fans', kicker: 'For parents & fans', title: 'Missed the game? Watch it tonight.', href: 'Parents-and-Fans.dc.html', cta: 'See Varsity Hype for families',
+        body: 'Work, travel and siblings’ games happen. On-demand means you never actually miss one.',
+        points: ['Rewatch full games from your phone or computer', 'Jump straight to tagged moments', 'Clip and share with family anywhere'],
+        img: 'assets/app-watch-footage.png', imgAlt: 'Replaying a game in the Varsity Hype app' },
+      { label: 'Admins', kicker: 'For leagues & facilities', title: 'Every field’s video, organized for you.', href: 'Leagues.dc.html', cta: 'See Varsity Hype for leagues',
+        body: 'Games from every field land in one library automatically, organized by team — and you can upload anything filmed elsewhere.',
+        points: ['Manage all video from the Media tab', 'Upload and store games filmed elsewhere', 'Offer replay packages to families'],
+        img: 'assets/app-league-profile.png', imgAlt: 'League profile in the Varsity Hype app' },
+    ];
+    const a = AUD[this.state.audience];
+    const pill = "font-family:'Archivo',sans-serif;font-weight:700;font-size:15px;padding:11px 20px;border-radius:999px;cursor:pointer;";
+    const pillOn = pill + 'background:#051F3D;color:#fff;border:1.5px solid #051F3D;';
+    const pillOff = pill + 'background:#fff;color:#0B1A2B;border:1.5px solid #D5DEE8;';
+
+    const FAQS = [
+      { q: 'How soon is a game available on demand?', a: 'Games recorded on Varsity Hype cameras land in your on-demand library as soon as they end — no uploading or processing on your side.' },
+      { q: 'Can we add games we filmed ourselves?', a: 'Yes. You can upload and save game videos to your library, so everything lives in one place alongside games from your Varsity Hype cameras.' },
+      { q: 'Where can people watch on-demand games?', a: 'On the web and in the Varsity Hype app for iOS and Android.' },
+      { q: 'Who can create clips and highlights?', a: 'Fans, athletes and coaches can create clips, tag moments, annotate plays and share them right from the app.' },
+      { q: 'Can our organization earn revenue from replays?', a: 'Yes. Replay packages let families and teams purchase the games they care about. Book a demo and we will walk through the options for your organization.' },
+    ];
+
+    return {
+      moment: m,
+      moments: MOMENTS.map((x, i) => {
+        const on = i === this.state.moment;
+        return {
+          ...x,
+          pressed: on ? 'true' : 'false',
+          pick: () => this.setState({ moment: i }),
+          markerStyle: 'position:absolute;top:50%;left:' + x.pct + ';transform:translate(-50%,-50%);width:' + (on ? 18 : 12) + 'px;height:' + (on ? 18 : 12) + 'px;border-radius:50%;cursor:pointer;padding:0;' + (on ? 'background:#fff;border:3px solid #23A8E0;' : 'background:#23A8E0;border:2px solid #0B1A2B;'),
+          chipStyle: "font-family:'Space Mono',monospace;font-size:11px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;padding:7px 11px;border-radius:999px;cursor:pointer;" + (on ? 'background:#23A8E0;color:#051F3D;border:1px solid #23A8E0;' : 'background:transparent;color:#84CDEE;border:1px solid rgba(132,205,238,0.35);'),
+        };
+      }),
+      pillars: [
+        { icon: '⇪', num: '01', title: 'Upload', body: 'Bring in games filmed anywhere and keep them alongside everything your cameras capture.',
+          points: ['Upload and save game videos', 'One library per team', 'Managed from the Media tab'] },
+        { icon: '▤', num: '02', title: 'Archive', body: 'Every game from your Varsity Hype cameras is saved automatically — season after season.',
+          points: ['On demand as soon as the game ends', 'Organized by team and game', 'Revisit any game, anytime'] },
+        { icon: '↺', num: '03', title: 'Replay', body: 'Rewatch to analyze strategy, review performance, or just relive the big moments.',
+          points: ['Full playback controls', 'Jump to tagged moments', 'Web, iOS and Android'] },
+      ],
+      tools: TOOLS.map((x, i) => {
+        const on = i === this.state.tool;
+        return {
+          ...x,
+          pressed: on ? 'true' : 'false',
+          style: on ? toolOn : toolOff,
+          iconStyle: 'width:42px;height:42px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:18px;flex:none;' + (on ? 'background:#051F3D;color:#23A8E0;' : 'background:rgba(132,205,238,0.12);color:#84CDEE;'),
+          pick: () => this.setState({ tool: i }),
+        };
+      }),
+      tool: t,
+      audiences: AUD.map((x, i) => ({ ...x, pressed: i === this.state.audience ? 'true' : 'false', style: i === this.state.audience ? pillOn : pillOff, pick: () => this.setState({ audience: i }) })),
+      audience: a,
+      faqs: FAQS.map((x, i) => {
+        const open = this.state.faq === i;
+        return { ...x, open, expanded: open ? 'true' : 'false', sign: open ? '−' : '+', toggle: () => this.setState({ faq: open ? -1 : i }) };
+      }),
+    };
+  }
+}
+</script>
+</body>
+</html>

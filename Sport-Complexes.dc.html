@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sport Complexes — Varsity Hype</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{background:#fff;font-family:'Archivo',sans-serif;-webkit-font-smoothing:antialiased;color:#0B1A2B;}
+  a{text-decoration:none;color:inherit;}
+  ::selection{background:#23A8E0;color:#051F3D;}
+  @keyframes vhpulse{0%,100%{opacity:1;}50%{opacity:0.35;}}
+</style>
+</helmet>
+
+<div data-screen-label="Sport Complexes" style="font-family:'Archivo',sans-serif;background:#fff;overflow-x:hidden;">
+  <dc-import name="Nav" active="for" hint-size="100%,72px" style="position:sticky;top:0;z-index:50;"></dc-import>
+
+  <!-- ===== HERO ===== -->
+  <section style="background:linear-gradient(180deg,#051F3D 0%,#082a51 100%);color:#fff;padding:clamp(56px,7vw,96px) clamp(18px,5vw,64px) clamp(48px,6vw,72px);position:relative;overflow:hidden;">
+    <div aria-hidden="true" style="position:absolute;top:-160px;right:-120px;width:560px;height:560px;border:1px solid rgba(132,205,238,0.14);border-radius:50%;"></div>
+    <div style="max-width:1180px;margin:0 auto;position:relative;display:flex;flex-wrap:wrap;gap:clamp(32px,5vw,64px);align-items:center;">
+      <div style="flex:1 1 420px;min-width:300px;">
+        <div style="display:inline-flex;align-items:center;gap:8px;background:rgba(132,205,238,0.12);border:1px solid rgba(132,205,238,0.3);border-radius:999px;padding:7px 14px;margin-bottom:22px;">
+          <span style="width:7px;height:7px;border-radius:50%;background:#23A8E0;"></span>
+          <span style="font-family:'Space Mono',monospace;font-size:11px;letter-spacing:0.14em;text-transform:uppercase;color:#84CDEE;">Who It's For · Sport Complexes</span>
+        </div>
+        <h1 style="font-weight:800;font-size:clamp(40px,6vw,72px);line-height:0.96;letter-spacing:-0.015em;text-transform:uppercase;margin:0 0 24px;">Every field.<br>Every game.<br><span style="color:#23A8E0;">Streaming automatically.</span></h1>
+        <p style="font-size:clamp(17px,1.6vw,20px);line-height:1.55;color:#C5D5E6;max-width:500px;margin:0 0 34px;">Permanent cameras on every field of your complex — live streaming, replays and pay-per-view for every tournament, with no staff, volunteers or camera operators.</p>
+        <div style="display:flex;gap:14px;flex-wrap:wrap;">
+          <a href="Contact.dc.html" style="background:#23A8E0;color:#051F3D;font-weight:700;font-size:16px;padding:16px 30px;border-radius:12px;" style-hover="filter:brightness(1.07);">Book a Demo</a>
+          <a href="#case-study" style="border:1.5px solid rgba(132,205,238,0.45);color:#fff;font-weight:700;font-size:16px;padding:16px 30px;border-radius:12px;" style-hover="background:rgba(132,205,238,0.1);">See the Publix Sports Park story</a>
+        </div>
+      </div>
+
+      <!-- hero visual: complex control view -->
+      <div style="flex:1 1 460px;min-width:300px;">
+        <div style="background:#0B1A2B;border:1px solid rgba(132,205,238,0.25);border-radius:20px;padding:16px;box-shadow:0 40px 80px -24px rgba(0,0,0,0.6);">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px;flex-wrap:wrap;">
+            <div>
+              <div style="font-weight:800;font-size:16px;">Your Complex</div>
+              <div style="font-family:'Space Mono',monospace;font-size:11px;letter-spacing:0.08em;color:#84CDEE;">{{ modeSub }}</div>
+            </div>
+            <div role="group" aria-label="View mode" style="display:inline-flex;background:rgba(255,255,255,0.06);border:1px solid rgba(132,205,238,0.25);border-radius:10px;padding:3px;gap:3px;">
+              <sc-for list="{{ modes }}" as="m" hint-placeholder-count="2">
+                <button type="button" onClick="{{ m.pick }}" aria-pressed="{{ m.pressed }}" style="{{ m.style }}">{{ m.label }}</button>
+              </sc-for>
+            </div>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;">
+            <sc-for list="{{ fields }}" as="f" hint-placeholder-count="8">
+              <button type="button" onClick="{{ f.pick }}" aria-pressed="{{ f.pressed }}" aria-label="{{ f.name }}: {{ f.status }}" style="{{ f.style }}">
+                <span aria-hidden="true" style="{{ f.diamondStyle }}"></span>
+                <span style="font-weight:800;font-size:13px;">{{ f.short }}</span>
+                <span style="{{ f.statusStyle }}">{{ f.status }}</span>
+              </button>
+            </sc-for>
+          </div>
+          <div style="margin-top:12px;background:#051F3D;border:1px solid rgba(132,205,238,0.2);border-radius:12px;padding:14px 16px;display:flex;align-items:center;gap:14px;">
+            <span style="{{ sel.dotStyle }}"></span>
+            <div style="flex:1;min-width:0;">
+              <div style="font-weight:800;font-size:15px;">{{ sel.name }} · {{ sel.status }}</div>
+              <div style="font-size:13px;color:#C5D5E6;margin-top:2px;">{{ sel.detail }}</div>
+            </div>
+            <span style="font-family:'Space Mono',monospace;font-size:10px;letter-spacing:0.08em;color:#84CDEE;border:1px solid rgba(132,205,238,0.35);border-radius:6px;padding:4px 8px;flex:none;">{{ sel.tag }}</span>
+          </div>
+        </div>
+        <div style="font-family:'Space Mono',monospace;font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:#84CDEE;margin-top:12px;text-align:center;">Tap a field — or switch to after-hours surveillance</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CHALLENGE ===== -->
+  <section style="padding:clamp(56px,8vw,104px) clamp(18px,5vw,64px);background:#fff;">
+    <div style="max-width:1180px;margin:0 auto;">
+      <div style="max-width:720px;margin-bottom:clamp(32px,4vw,48px);">
+        <div style="font-family:'Space Mono',monospace;font-size:12px;letter-spacing:0.22em;text-transform:uppercase;color:#1175BC;margin-bottom:18px;">The challenge</div>
+        <h2 style="font-weight:800;font-size:clamp(28px,4vw,46px);line-height:1.02;letter-spacing:-0.01em;color:#051F3D;text-transform:uppercase;margin:0 0 18px;">More fields than people to cover them.</h2>
+        <p style="font-size:clamp(16px,1.5vw,19px);line-height:1.6;color:#51606F;margin:0;">Running a multi-field complex means juggling dozens of games at once with a lean team. Streaming every one of them — consistently — has been out of reach.</p>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;">
+        <sc-for list="{{ challenges }}" as="c" hint-placeholder-count="5">
+          <div style="background:#F4F7FA;border:1px solid #E4EAF1;border-radius:16px;padding:24px;display:flex;flex-direction:column;gap:10px;">
+            <span style="font-family:'Space Mono',monospace;font-size:12px;font-weight:700;color:#1175BC;">{{ c.num }}</span>
+            <h3 style="font-weight:800;font-size:18px;line-height:1.2;color:#051F3D;margin:0;">{{ c.title }}</h3>
+            <p style="font-size:14px;line-height:1.55;color:#51606F;margin:0;">{{ c.body }}</p>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SOLUTION ===== -->
+  <section style="padding:clamp(56px,8vw,104px) clamp(18px,5vw,64px);background:#051F3D;color:#fff;">
+    <div style="max-width:1180px;margin:0 auto;display:flex;flex-wrap:wrap;gap:clamp(32px,5vw,64px);align-items:flex-start;">
+      <div style="flex:1 1 380px;min-width:290px;">
+        <div style="font-family:'Space Mono',monospace;font-size:12px;letter-spacing:0.22em;text-transform:uppercase;color:#23A8E0;margin-bottom:18px;">The solution</div>
+        <h2 style="font-weight:800;font-size:clamp(28px,4vw,46px);line-height:1.02;letter-spacing:-0.01em;text-transform:uppercase;margin:0 0 18px;">Automated.<br>Zero added workload.</h2>
+        <p style="font-size:17px;line-height:1.6;color:#C5D5E6;margin:0 0 28px;">Varsity Hype installs and manages everything. Your team does nothing different — games go live automatically and land in the on-demand archive the moment they end.</p>
+        <button type="button" onClick="{{ openForm }}" aria-haspopup="dialog" style="display:inline-block;background:#23A8E0;color:#051F3D;font-family:'Archivo',sans-serif;font-weight:700;font-size:16px;padding:15px 28px;border-radius:12px;border:none;cursor:pointer;" style-hover="filter:brightness(1.07);">Plan your complex</button>
+      </div>
+      <div style="flex:1.3 1 460px;min-width:290px;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;">
+        <sc-for list="{{ solution }}" as="s" hint-placeholder-count="6">
+          <div style="background:#0B2647;border:1px solid rgba(132,205,238,0.18);border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:8px;">
+            <span aria-hidden="true" style="width:40px;height:40px;border-radius:10px;background:rgba(35,168,224,0.15);color:#23A8E0;display:flex;align-items:center;justify-content:center;font-size:18px;">{{ s.icon }}</span>
+            <h3 style="font-weight:700;font-size:17px;margin:6px 0 0;">{{ s.title }}</h3>
+            <p style="font-size:14px;line-height:1.55;color:#C5D5E6;margin:0;">{{ s.body }}</p>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CASE STUDY ===== -->
+  <section id="case-study" style="padding:clamp(56px,8vw,104px) clamp(18px,5vw,64px);background:#F4F7FA;border-bottom:1px solid #E4EAF1;scroll-margin-top:80px;">
+    <div style="max-width:1180px;margin:0 auto;">
+      <div style="display:flex;flex-wrap:wrap;align-items:center;gap:20px;margin-bottom:clamp(28px,4vw,40px);">
+        <span style="background:#fff;border:1px solid #E4EAF1;border-radius:12px;padding:14px 20px;display:flex;align-items:center;"><img src="assets/complex-publix-sports-park.svg" alt="Publix Sports Park" style="height:44px;width:auto;display:block;"></span>
+        <div>
+          <div style="font-family:'Space Mono',monospace;font-size:12px;letter-spacing:0.22em;text-transform:uppercase;color:#1175BC;margin-bottom:8px;">Customer story · Panama City Beach, FL</div>
+          <h2 style="font-weight:800;font-size:clamp(24px,3.4vw,40px);line-height:1.04;letter-spacing:-0.01em;color:#051F3D;text-transform:uppercase;margin:0;">13 diamonds. Zero added staff.</h2>
+        </div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-bottom:clamp(28px,4vw,40px);">
+        <div style="background:#051F3D;color:#fff;border-radius:18px;padding:28px;"><div style="font-weight:800;font-size:clamp(48px,6vw,68px);line-height:1;color:#23A8E0;">13</div><div style="font-size:15px;line-height:1.5;color:#C5D5E6;margin-top:10px;">Diamonds covered with permanent automated cameras</div></div>
+        <div style="background:#051F3D;color:#fff;border-radius:18px;padding:28px;"><div style="font-weight:800;font-size:clamp(48px,6vw,68px);line-height:1;color:#23A8E0;">0</div><div style="font-size:15px;line-height:1.5;color:#C5D5E6;margin-top:10px;">Additional staff or volunteers required to operate</div></div>
+        <div style="background:#051F3D;color:#fff;border-radius:18px;padding:28px;"><div style="font-weight:800;font-size:clamp(48px,6vw,68px);line-height:1;color:#23A8E0;">100%</div><div style="font-size:15px;line-height:1.5;color:#C5D5E6;margin-top:10px;">Of tournaments receive full pay-per-view live streaming</div></div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px;">
+        <div style="background:#fff;border:1px solid #E4EAF1;border-radius:18px;padding:clamp(24px,3vw,32px);">
+          <div style="font-family:'Space Mono',monospace;font-size:12px;letter-spacing:0.16em;text-transform:uppercase;color:#1175BC;margin-bottom:12px;">The challenge</div>
+          <p style="font-size:16px;line-height:1.65;color:#0B1A2B;margin:0;">Publix Sports Park is one of the premier youth baseball and softball destinations in the country, hosting hundreds of regional and national tournaments a year with thousands of athletes and families on site every weekend. Consistent streaming across every diamond was out of reach: volunteer camera operators are unreliable at scale, and a production crew for 13 simultaneous fields isn't feasible.</p>
+        </div>
+        <div style="background:#fff;border:1px solid #E4EAF1;border-left:4px solid #23A8E0;border-radius:18px;padding:clamp(24px,3vw,32px);">
+          <div style="font-family:'Space Mono',monospace;font-size:12px;letter-spacing:0.16em;text-transform:uppercase;color:#1175BC;margin-bottom:12px;">The outcome</div>
+          <p style="font-size:16px;line-height:1.65;color:#0B1A2B;margin:0;">Varsity Hype expanded its partnership to cover all 13 diamonds — Fields 1–12 plus a championship showcase field. Every tournament now gets full pay-per-view streaming with no added staff burden. Games go live automatically and are on demand the moment they end, and coaches and scouts use the footage for player development and recruiting.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== BENEFITS ===== -->
+  <section style="padding:clamp(56px,8vw,104px) clamp(18px,5vw,64px);background:#fff;">
+    <div style="max-width:1180px;margin:0 auto;">
+      <div style="text-align:center;max-width:720px;margin:0 auto clamp(32px,4vw,48px);">
+        <div style="font-family:'Space Mono',monospace;font-size:12px;letter-spacing:0.22em;text-transform:uppercase;color:#1175BC;margin-bottom:18px;">What this means for your complex</div>
+        <h2 style="font-weight:800;font-size:clamp(28px,4vw,46px);line-height:1.02;letter-spacing:-0.01em;color:#051F3D;text-transform:uppercase;margin:0;">Proven, scalable, and built around your brand.</h2>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:2px;background:#E4EAF1;border:1px solid #E4EAF1;border-radius:18px;overflow:hidden;">
+        <sc-for list="{{ benefits }}" as="b" hint-placeholder-count="4">
+          <div style="background:#fff;padding:30px;display:flex;flex-direction:column;gap:10px;">
+            <span style="font-family:'Space Mono',monospace;font-size:12px;font-weight:700;color:#23A8E0;">{{ b.num }}</span>
+            <h3 style="font-weight:800;font-size:19px;color:#051F3D;margin:0;">{{ b.title }}</h3>
+            <p style="font-size:15px;line-height:1.6;color:#51606F;margin:0;">{{ b.body }}</p>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CONNECTIVITY (shared) ===== -->
+  <dc-import name="Connectivity" tone="gray" hint-size="100%,560px"></dc-import>
+
+  <!-- ===== HOW IT WORKS ===== -->
+  <section style="padding:clamp(56px,8vw,104px) clamp(18px,5vw,64px);background:#051F3D;color:#fff;">
+    <div style="max-width:1180px;margin:0 auto;">
+      <div style="max-width:680px;margin-bottom:clamp(32px,4vw,48px);">
+        <div style="font-family:'Space Mono',monospace;font-size:12px;letter-spacing:0.22em;text-transform:uppercase;color:#23A8E0;margin-bottom:18px;">How it works</div>
+        <h2 style="font-weight:800;font-size:clamp(28px,4vw,46px);line-height:1.02;letter-spacing:-0.01em;text-transform:uppercase;margin:0;">Three steps to a fully streamed complex.</h2>
+      </div>
+      <ol style="list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;">
+        <li style="background:#0B2647;border:1px solid rgba(132,205,238,0.18);border-radius:16px;padding:32px;"><div style="font-weight:800;font-size:56px;line-height:1;color:#23A8E0;margin-bottom:16px;">1</div><h3 style="font-weight:700;font-size:21px;margin:0 0 10px;">Design a multi-field plan</h3><p style="font-size:15px;line-height:1.6;color:#C5D5E6;margin:0;">We map every field, confirm coverage and build a streaming plan around your tournament calendar.</p></li>
+        <li style="background:#0B2647;border:1px solid rgba(132,205,238,0.18);border-radius:16px;padding:32px;"><div style="font-weight:800;font-size:56px;line-height:1;color:#23A8E0;margin-bottom:16px;">2</div><h3 style="font-weight:700;font-size:21px;margin:0 0 10px;">We install and manage everything</h3><p style="font-size:15px;line-height:1.6;color:#C5D5E6;margin:0;">Cameras, equipment and technology are installed and maintained by our team — not yours.</p></li>
+        <li style="background:#0B2647;border:1px solid rgba(132,205,238,0.18);border-radius:16px;padding:32px;"><div style="font-weight:800;font-size:56px;line-height:1;color:#23A8E0;margin-bottom:16px;">3</div><h3 style="font-weight:700;font-size:21px;margin:0 0 10px;">Go live across the complex</h3><p style="font-size:15px;line-height:1.6;color:#C5D5E6;margin:0;">Every field streams automatically, every game lands on demand, and every tournament can run pay-per-view.</p></li>
+      </ol>
+      <div style="margin-top:32px;display:flex;flex-wrap:wrap;align-items:center;gap:18px;">
+        <a href="Contact.dc.html" style="background:#23A8E0;color:#051F3D;font-weight:700;font-size:16px;padding:16px 30px;border-radius:12px;" style-hover="filter:brightness(1.07);">Book a Demo →</a>
+        <span style="font-size:15px;color:#C5D5E6;">See how Varsity Hype scales across your complex.</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FAQ ===== -->
+  <section style="padding:clamp(56px,8vw,96px) clamp(18px,5vw,64px);background:#F4F7FA;">
+    <div style="max-width:880px;margin:0 auto;">
+      <div style="text-align:center;margin-bottom:clamp(28px,4vw,40px);">
+        <div style="font-family:'Space Mono',monospace;font-size:12px;letter-spacing:0.22em;text-transform:uppercase;color:#1175BC;margin-bottom:18px;">Questions</div>
+        <h2 style="font-weight:800;font-size:clamp(28px,4vw,44px);line-height:1.02;letter-spacing:-0.01em;color:#051F3D;text-transform:uppercase;margin:0;">Sport complex FAQ</h2>
+      </div>
+      <div style="border-top:1px solid #D5DEE8;">
+        <sc-for list="{{ faqs }}" as="q" hint-placeholder-count="5">
+          <div style="border-bottom:1px solid #D5DEE8;">
+            <button type="button" onClick="{{ q.toggle }}" aria-expanded="{{ q.expanded }}" style="width:100%;display:flex;align-items:center;justify-content:space-between;gap:16px;background:none;border:none;cursor:pointer;text-align:left;padding:22px 4px;font-family:'Archivo',sans-serif;font-weight:700;font-size:18px;color:#051F3D;">
+              <span>{{ q.q }}</span>
+              <span aria-hidden="true" style="flex:none;width:30px;height:30px;border-radius:50%;background:#fff;border:1px solid #E4EAF1;color:#1175BC;display:flex;align-items:center;justify-content:center;font-size:18px;">{{ q.sign }}</span>
+            </button>
+            <sc-if value="{{ q.open }}" hint-placeholder-val="{{ false }}">
+              <p style="margin:0;padding:0 4px 22px;font-size:16px;line-height:1.65;color:#51606F;max-width:720px;">{{ q.a }}</p>
+            </sc-if>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+  </section>
+
+  <dc-import name="Footer" hint-size="100%,460px"></dc-import>
+
+  <!-- ===== PLAN YOUR COMPLEX — FORM MODAL ===== -->
+  <sc-if value="{{ formOpen }}" hint-placeholder-val="{{ false }}">
+    <div role="dialog" aria-modal="true" aria-labelledby="plan-title" style="position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;padding:clamp(12px,3vw,32px);">
+      <button type="button" onClick="{{ closeForm }}" aria-label="Close form" style="position:absolute;inset:0;width:100%;height:100%;border:none;background:rgba(3,18,36,0.82);backdrop-filter:blur(6px);cursor:pointer;"></button>
+      <div style="position:relative;width:min(680px,100%);max-height:calc(100vh - 32px);overflow-y:auto;background:#fff;border-radius:20px;box-shadow:0 40px 80px -20px rgba(0,0,0,0.55);">
+        <div style="background:linear-gradient(120deg,#051F3D 0%,#0B3A6E 100%);color:#fff;padding:26px clamp(22px,4vw,34px);display:flex;align-items:flex-start;justify-content:space-between;gap:16px;">
+          <div>
+            <div style="font-family:'Space Mono',monospace;font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:#23A8E0;margin-bottom:8px;">Sport complexes</div>
+            <h2 id="plan-title" style="font-weight:800;font-size:clamp(22px,3vw,30px);line-height:1.05;text-transform:uppercase;margin:0 0 8px;">Plan your complex</h2>
+            <p style="font-size:15px;line-height:1.5;color:#C5D5E6;margin:0;">Tell us about your facility and we’ll design a multi-field streaming plan around it.</p>
+          </div>
+          <button type="button" onClick="{{ closeForm }}" aria-label="Close form" style="flex:none;width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,0.1);border:1px solid rgba(132,205,238,0.35);color:#fff;font-size:18px;cursor:pointer;">✕</button>
+        </div>
+
+        <sc-if value="{{ showFormBody }}" hint-placeholder-val="{{ true }}">
+          <div style="padding:clamp(22px,4vw,34px);display:flex;flex-direction:column;gap:22px;">
+            <fieldset style="border:none;margin:0;padding:0;display:flex;flex-direction:column;gap:14px;">
+              <legend style="font-family:'Space Mono',monospace;font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:#1175BC;margin-bottom:12px;padding:0;">About you</legend>
+              <label style="display:flex;flex-direction:column;gap:6px;font-weight:700;font-size:14px;color:#051F3D;">Full name <span style="color:#B42318;font-weight:600;">*</span>
+                <input type="text" name="fullName" autocomplete="name" value="{{ v.fullName }}" onChange="{{ on.fullName }}" aria-invalid="{{ inv.fullName }}" style="{{ st.fullName }}">
+                <sc-if value="{{ er.fullName }}" hint-placeholder-val="{{ false }}"><span style="font-weight:600;font-size:13px;color:#B42318;">{{ er.fullName }}</span></sc-if>
+              </label>
+              <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;">
+                <label style="display:flex;flex-direction:column;gap:6px;font-weight:700;font-size:14px;color:#051F3D;">Phone number <span style="color:#B42318;font-weight:600;">*</span>
+                  <input type="tel" name="phone" autocomplete="tel" value="{{ v.phone }}" onChange="{{ on.phone }}" aria-invalid="{{ inv.phone }}" style="{{ st.phone }}">
+                  <sc-if value="{{ er.phone }}" hint-placeholder-val="{{ false }}"><span style="font-weight:600;font-size:13px;color:#B42318;">{{ er.phone }}</span></sc-if>
+                </label>
+                <label style="display:flex;flex-direction:column;gap:6px;font-weight:700;font-size:14px;color:#051F3D;">Email <span style="color:#B42318;font-weight:600;">*</span>
+                  <input type="email" name="email" autocomplete="email" value="{{ v.email }}" onChange="{{ on.email }}" aria-invalid="{{ inv.email }}" style="{{ st.email }}">
+                  <sc-if value="{{ er.email }}" hint-placeholder-val="{{ false }}"><span style="font-weight:600;font-size:13px;color:#B42318;">{{ er.email }}</span></sc-if>
+                </label>
+              </div>
+            </fieldset>
+
+            <fieldset style="border:none;margin:0;padding:0;display:flex;flex-direction:column;gap:14px;">
+              <legend style="font-family:'Space Mono',monospace;font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:#1175BC;margin-bottom:12px;padding:0;">About your complex</legend>
+              <label style="display:flex;flex-direction:column;gap:6px;font-weight:700;font-size:14px;color:#051F3D;">Complex name <span style="color:#B42318;font-weight:600;">*</span>
+                <input type="text" name="complexName" autocomplete="organization" value="{{ v.complexName }}" onChange="{{ on.complexName }}" aria-invalid="{{ inv.complexName }}" style="{{ st.complexName }}">
+                <sc-if value="{{ er.complexName }}" hint-placeholder-val="{{ false }}"><span style="font-weight:600;font-size:13px;color:#B42318;">{{ er.complexName }}</span></sc-if>
+              </label>
+              <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;">
+                <label style="display:flex;flex-direction:column;gap:6px;font-weight:700;font-size:14px;color:#051F3D;">Complex location <span style="color:#B42318;font-weight:600;">*</span>
+                  <input type="text" name="location" placeholder="City, State" autocomplete="address-level2" value="{{ v.location }}" onChange="{{ on.location }}" aria-invalid="{{ inv.location }}" style="{{ st.location }}">
+                  <sc-if value="{{ er.location }}" hint-placeholder-val="{{ false }}"><span style="font-weight:600;font-size:13px;color:#B42318;">{{ er.location }}</span></sc-if>
+                </label>
+                <label style="display:flex;flex-direction:column;gap:6px;font-weight:700;font-size:14px;color:#051F3D;">Number of fields <span style="color:#B42318;font-weight:600;">*</span>
+                  <input type="number" name="fieldCount" min="1" max="200" step="1" inputmode="numeric" value="{{ v.fieldCount }}" onChange="{{ on.fieldCount }}" aria-invalid="{{ inv.fieldCount }}" style="{{ st.fieldCount }}">
+                  <sc-if value="{{ er.fieldCount }}" hint-placeholder-val="{{ false }}"><span style="font-weight:600;font-size:13px;color:#B42318;">{{ er.fieldCount }}</span></sc-if>
+                </label>
+              </div>
+              <label style="display:flex;flex-direction:column;gap:6px;font-weight:700;font-size:14px;color:#051F3D;">Additional notes <span style="font-weight:500;color:#51606F;">(optional)</span>
+                <textarea name="notes" rows="4" value="{{ v.notes }}" onChange="{{ on.notes }}" placeholder="Sports you host, tournament schedule, existing cameras, timeline…" style="{{ st.notes }}"></textarea>
+              </label>
+              <!-- spam honeypot: hidden from people, filled by bots -->
+              <div aria-hidden="true" style="position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden;">
+                <label>Website <input type="text" name="website" tabindex="-1" autocomplete="off" value="{{ v.website }}" onChange="{{ on.website }}"></label>
+              </div>
+            </fieldset>
+
+            <sc-if value="{{ submitError }}" hint-placeholder-val="{{ false }}">
+              <div role="alert" style="background:#FEF3F2;border:1px solid #FDA29B;border-radius:12px;padding:14px 16px;font-size:14px;line-height:1.5;color:#7A271A;">{{ submitError }} You can also email us at <a href="mailto:hello@varsityhype.com" style="font-weight:700;text-decoration:underline;">hello@varsityhype.com</a>.</div>
+            </sc-if>
+
+            <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;">
+              <span style="font-size:13px;color:#51606F;"><span style="color:#B42318;">*</span> Required</span>
+              <button type="button" onClick="{{ submit }}" disabled="{{ sending }}" style="{{ submitStyle }}">{{ submitLabel }}</button>
+            </div>
+          </div>
+        </sc-if>
+
+        <sc-if value="{{ sent }}" hint-placeholder-val="{{ false }}">
+          <div role="status" style="padding:clamp(32px,5vw,48px) clamp(22px,4vw,34px);text-align:center;display:flex;flex-direction:column;align-items:center;gap:14px;">
+            <span aria-hidden="true" style="width:64px;height:64px;border-radius:50%;background:#E8F5FC;color:#1175BC;display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:800;">✓</span>
+            <h3 style="font-weight:800;font-size:24px;color:#051F3D;margin:0;text-transform:uppercase;">Thanks, {{ firstName }}!</h3>
+            <p style="font-size:16px;line-height:1.6;color:#51606F;margin:0;max-width:460px;">Our team looks forward to helping you take your complex live. We will be with you shortly. If you need anything in the meantime, reach out to us at <a href="mailto:hello@varsityhype.com" style="color:#1175BC;font-weight:700;">hello@varsityhype.com</a>.</p>
+            <sc-if value="{{ previewOnly }}" hint-placeholder-val="{{ false }}">
+              <span style="font-family:'Space Mono',monospace;font-size:11px;letter-spacing:0.08em;color:#7A4B00;background:#FFF1D6;border-radius:6px;padding:5px 10px;">DESIGN PREVIEW — NOT SENT</span>
+            </sc-if>
+            <button type="button" onClick="{{ closeForm }}" style="margin-top:6px;background:#1175BC;color:#fff;border:none;cursor:pointer;font-family:'Archivo',sans-serif;font-weight:700;font-size:15px;padding:13px 24px;border-radius:10px;">Done</button>
+          </div>
+        </sc-if>
+      </div>
+    </div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{ "$preview": { "width": 1280, "height": 4800 } }'>
+class Component extends DCLogic {
+  state = {
+    mode: 'game', field: 0, faq: 0,
+    formOpen: false, status: 'idle', submitError: '', tried: false,
+    v: { fullName: '', phone: '', email: '', complexName: '', location: '', fieldCount: '', notes: '', website: '' },
+  };
+
+  // Vercel serverless function (see api/plan-your-complex.js)
+  static ENDPOINT = '/api/plan-your-complex';
+
+  componentDidMount() {
+    this._onKey = (e) => { if (e.key === 'Escape' && this.state.formOpen) this.closeForm(); };
+    window.addEventListener('keydown', this._onKey);
+  }
+  componentWillUnmount() {
+    window.removeEventListener('keydown', this._onKey);
+    try { document.body.style.overflow = ''; } catch (e) {}
+  }
+  openForm() {
+    this.setState({ formOpen: true });
+    try { document.body.style.overflow = 'hidden'; } catch (e) {}
+  }
+  closeForm() {
+    const done = this.state.status === 'sent';
+    this.setState(done
+      ? { formOpen: false, status: 'idle', tried: false, submitError: '', v: { fullName: '', phone: '', email: '', complexName: '', location: '', fieldCount: '', notes: '', website: '' } }
+      : { formOpen: false });
+    try { document.body.style.overflow = ''; } catch (e) {}
+  }
+
+  validate(v) {
+    const e = {};
+    if (!v.fullName.trim()) e.fullName = 'Please enter your name.';
+    const digits = v.phone.replace(/\D/g, '');
+    if (!digits) e.phone = 'Please enter a phone number.';
+    else if (digits.length < 10 || digits.length > 15) e.phone = 'Please enter a valid phone number.';
+    if (!v.email.trim()) e.email = 'Please enter your email.';
+    else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.email.trim())) e.email = 'Please enter a valid email address.';
+    if (!v.complexName.trim()) e.complexName = 'Please enter your complex’s name.';
+    if (!v.location.trim()) e.location = 'Please enter a city and state.';
+    const n = Number(v.fieldCount);
+    if (v.fieldCount === '') e.fieldCount = 'How many fields do you have?';
+    else if (!Number.isInteger(n) || n < 1 || n > 200) e.fieldCount = 'Enter a whole number from 1 to 200.';
+    return e;
+  }
+
+  // On the live site (Vercel / varsityhype.com / local dev) the form really posts.
+  // Anywhere else — e.g. this design canvas — it simulates success so the flow can be reviewed.
+  isLiveHost() {
+    try {
+      const h = window.location.hostname;
+      return /(^|\.)varsityhype\.com$/.test(h) || /\.vercel\.app$/.test(h) || h === 'localhost' || h === '127.0.0.1';
+    } catch (e) { return false; }
+  }
+
+  async submit() {
+    const v = this.state.v;
+    const errors = this.validate(v);
+    this.setState({ tried: true, submitError: '' });
+    if (Object.keys(errors).length) return;
+    if (!this.isLiveHost()) { this.setState({ status: 'sent', preview: true }); return; }
+
+    this.setState({ status: 'sending' });
+    try {
+      const res = await fetch(Component.ENDPOINT, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          fullName: v.fullName.trim(),
+          phone: v.phone.trim(),
+          email: v.email.trim(),
+          complexName: v.complexName.trim(),
+          location: v.location.trim(),
+          fieldCount: Number(v.fieldCount),
+          notes: v.notes.trim(),
+          website: v.website, // honeypot
+          source: 'sport-complexes/plan-your-complex',
+          page: window.location.href,
+        }),
+      });
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      this.setState({ status: 'sent', preview: false });
+    } catch (err) {
+      this.setState({ status: 'idle', submitError: 'Sorry — we couldn’t send your request just now. Please try again.' });
+    }
+  }
+
+  renderVals() {
+    const FORM_KEYS = ['fullName', 'phone', 'email', 'complexName', 'location', 'fieldCount', 'notes', 'website'];
+    const fv = this.state.v;
+    const ferr = this.state.tried ? this.validate(fv) : {};
+    const inputBase = "font-family:'Archivo',sans-serif;font-weight:500;font-size:16px;color:#0B1A2B;background:#fff;border-radius:10px;padding:12px 14px;width:100%;outline-offset:2px;";
+    const fieldStyle = (k) => inputBase + (ferr[k] ? 'border:1.5px solid #D92D20;' : 'border:1.5px solid #C9D4E0;') + (k === 'notes' ? 'resize:vertical;min-height:104px;line-height:1.5;' : '');
+    const formVals = {
+      formOpen: this.state.formOpen,
+      openForm: () => this.openForm(),
+      closeForm: () => this.closeForm(),
+      v: fv,
+      on: Object.fromEntries(FORM_KEYS.map(k => [k, (e) => { const val = e.target.value; this.setState(s => ({ v: { ...s.v, [k]: val } })); }])),
+      er: Object.fromEntries(FORM_KEYS.map(k => [k, ferr[k] || ''])),
+      inv: Object.fromEntries(FORM_KEYS.map(k => [k, ferr[k] ? 'true' : 'false'])),
+      st: Object.fromEntries(FORM_KEYS.map(k => [k, fieldStyle(k)])),
+      showFormBody: this.state.status !== 'sent',
+      sent: this.state.status === 'sent',
+      sending: this.state.status === 'sending',
+      previewOnly: !!this.state.preview,
+      submitError: this.state.submitError,
+      submit: () => this.submit(),
+      submitLabel: this.state.status === 'sending' ? 'Sending…' : 'Send my request →',
+      submitStyle: "font-family:'Archivo',sans-serif;font-weight:700;font-size:16px;padding:14px 26px;border-radius:11px;border:none;" + (this.state.status === 'sending' ? 'background:#7FB3D9;color:#fff;cursor:wait;' : 'background:#1175BC;color:#fff;cursor:pointer;'),
+      firstName: (fv.fullName.trim().split(/\s+/)[0]) || 'there',
+    };
+
+    const game = this.state.mode === 'game';
+    const FIELDS = game ? [
+      { status: 'LIVE', detail: '12U Spring Classic · Pool play', tag: 'PPV', kind: 'live' },
+      { status: 'LIVE', detail: '14U Spring Classic · Quarterfinal', tag: 'PPV', kind: 'live' },
+      { status: 'LIVE', detail: '10U Spring Classic · Pool play', tag: 'PPV', kind: 'live' },
+      { status: 'NEXT', detail: '12U Spring Classic · Starts in 20 min', tag: 'SCHEDULED', kind: 'next' },
+      { status: 'LIVE', detail: '16U Spring Classic · Semifinal', tag: 'PPV', kind: 'live' },
+      { status: 'REPLAY', detail: '14U Spring Classic · Final just ended', tag: 'ON DEMAND', kind: 'replay' },
+      { status: 'LIVE', detail: '10U Spring Classic · Pool play', tag: 'PPV', kind: 'live' },
+      { status: 'LIVE', detail: 'Championship field · 18U Final', tag: 'PPV', kind: 'live' },
+    ] : [0,1,2,3,4,5,6,7].map(() => ({ status: 'SECURE', detail: 'After hours · Surveillance mode on', tag: '24/7', kind: 'watch' }));
+
+    const COLORS = {
+      live: { dot: '#E11D2E', text: '#fff', bg: '#E11D2E' },
+      next: { dot: '#F2B33D', text: '#051F3D', bg: '#F2B33D' },
+      replay: { dot: '#23A8E0', text: '#051F3D', bg: '#23A8E0' },
+      watch: { dot: '#4FB477', text: '#051F3D', bg: '#4FB477' },
+    };
+    const sel = this.state.field;
+    const fbtn = "display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 6px 10px;border-radius:12px;cursor:pointer;font-family:'Archivo',sans-serif;color:#fff;";
+
+    const fields = FIELDS.map((f, i) => {
+      const c = COLORS[f.kind];
+      const on = i === sel;
+      const name = i === 7 ? 'Championship Field' : 'Field ' + (i + 1);
+      return {
+        ...f,
+        name,
+        short: i === 7 ? 'CHAMP' : 'F' + (i + 1),
+        pressed: on ? 'true' : 'false',
+        pick: () => this.setState({ field: i }),
+        style: fbtn + (on ? 'background:#123866;border:1.5px solid #23A8E0;' : 'background:#0F2A4D;border:1.5px solid rgba(132,205,238,0.15);'),
+        diamondStyle: 'width:22px;height:22px;transform:rotate(45deg);border-radius:3px;margin:4px 0 2px;background:' + (game ? '#2E7D4F' : '#1E3B2C') + ';border:2px solid ' + (game ? '#C9A26B' : '#4B5D52') + ';',
+        statusStyle: "font-family:'Space Mono',monospace;font-size:9px;font-weight:700;letter-spacing:0.06em;padding:2px 6px;border-radius:4px;background:" + c.bg + ';color:' + c.text + ';',
+        dotStyle: 'width:10px;height:10px;border-radius:50%;flex:none;background:' + c.dot + ';' + (f.kind === 'live' ? 'animation:vhpulse 1.4s infinite;' : ''),
+      };
+    });
+
+    const seg = "font-family:'Archivo',sans-serif;font-weight:700;font-size:12px;padding:7px 12px;border-radius:7px;cursor:pointer;border:none;";
+
+    const FAQS = [
+      { q: 'Do we need to add staff to run the cameras?', a: 'No. Varsity Hype installs and manages everything. Games go live automatically and move to the on-demand archive when they end — your team runs the same operation it does today.' },
+      { q: 'Can you cover every field at our complex?', a: 'Yes. We design a multi-field plan for your whole facility. Publix Sports Park streams all 13 of its diamonds, including its championship showcase field.' },
+      { q: 'What is surveillance mode?', a: 'Outside of game time, your cameras can switch to a 24/7 surveillance mode for administrators — giving you visibility into your fields after hours.' },
+      { q: 'Will fans see our brand or yours?', a: 'Yours. With white-label branding, fans interact with your facility’s platform, building loyalty to your complex with every stream.' },
+      { q: 'How does the complex make money?', a: 'Run pay-per-view for your tournaments, offer replay packages to families and teams, and sell sponsorships across your broadcasts. We will walk through partnership options during your demo.' },
+    ];
+
+    return {
+      ...formVals,
+      modeSub: game ? 'TOURNAMENT SATURDAY · 6 FIELDS LIVE' : 'AFTER HOURS · SURVEILLANCE MODE',
+      modes: [
+        { key: 'game', label: 'Game day' },
+        { key: 'watch', label: 'After hours' },
+      ].map(m => ({ ...m, pressed: this.state.mode === m.key ? 'true' : 'false', style: seg + (this.state.mode === m.key ? 'background:#23A8E0;color:#051F3D;' : 'background:transparent;color:#C5D5E6;'), pick: () => this.setState({ mode: m.key }) })),
+      fields,
+      sel: fields[sel],
+      challenges: [
+        { num: '01', title: 'Many fields, few staff', body: 'Dozens of games at once and a lean team to run them.' },
+        { num: '02', title: 'Families want access', body: 'Parents and relatives who can’t make the trip still want to watch.' },
+        { num: '03', title: 'No way to scale streaming', body: 'Volunteers and phones can’t cover every field, every weekend.' },
+        { num: '04', title: 'After-hours blind spots', body: 'Security and visibility once the lights go off.' },
+        { num: '05', title: 'Revenue left on the table', body: 'Every unstreamed game is a missed sponsorship and PPV opportunity.' },
+      ],
+      solution: [
+        { icon: '◉', title: 'Permanent cameras on every field', body: 'Professional coverage of every game, installed and maintained by us.' },
+        { icon: '▶', title: 'Facility-wide streaming & replays', body: 'Every field live at the same time, with instant replay.' },
+        { icon: '▤', title: 'Centralized video vault', body: 'Every game organized by event, field and team, on demand the moment it ends.' },
+        { icon: '◐', title: '24/7 surveillance mode', body: 'After-hours visibility across your fields for administrators.' },
+        { icon: '$', title: 'PPV, replays & sponsors', body: 'Pay-per-view for tournaments, replay packages, and sponsorships across every stream.' },
+        { icon: '★', title: 'Your brand, front and center', body: 'White-label branding so fans engage with your facility, not a third-party app.' },
+      ],
+      benefits: [
+        { num: '01', title: 'Proven at scale', body: 'Publix Sports Park’s full rollout across 13 diamonds shows this model works — no experimental risk.' },
+        { num: '02', title: 'Zero staffing impact', body: 'No new hires, no volunteer coordination, no production overhead. We handle everything else.' },
+        { num: '03', title: 'Your brand stays front and center', body: 'White-label branding means fans interact with your platform — building loyalty with every stream.' },
+        { num: '04', title: 'Win elite tournaments', body: 'Coach and scout access to footage is a competitive edge when tournaments choose a host venue.' },
+      ],
+      faqs: FAQS.map((x, i) => {
+        const open = this.state.faq === i;
+        return { ...x, open, expanded: open ? 'true' : 'false', sign: open ? '−' : '+', toggle: () => this.setState({ faq: open ? -1 : i }) };
+      }),
+    };
+  }
+}
+</script>
+</body>
+</html>

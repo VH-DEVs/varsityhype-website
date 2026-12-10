@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Team Management — Varsity Hype</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{background:#fff;font-family:'Archivo',sans-serif;-webkit-font-smoothing:antialiased;color:#0B1A2B;}
+  a{text-decoration:none;color:inherit;}
+  ::selection{background:#23A8E0;color:#051F3D;}
+  @keyframes vhpulse{0%,100%{opacity:1;}50%{opacity:0.35;}}
+</style>
+</helmet>
+
+<div data-screen-label="Team Management" style="font-family:'Archivo',sans-serif;background:#fff;overflow-x:hidden;">
+  <dc-import name="Nav" active="solutions" hint-size="100%,72px" style="position:sticky;top:0;z-index:50;"></dc-import>
+
+  <!-- ===== HERO ===== -->
+  <section style="background:linear-gradient(180deg,#051F3D 0%,#082a51 100%);color:#fff;padding:clamp(56px,7vw,96px) clamp(18px,5vw,64px) clamp(56px,7vw,88px);position:relative;overflow:hidden;">
+    <div aria-hidden="true" style="position:absolute;top:-160px;right:-120px;width:560px;height:560px;border:1px solid rgba(132,205,238,0.14);border-radius:50%;"></div>
+    <div style="max-width:1180px;margin:0 auto;position:relative;display:flex;flex-wrap:wrap;gap:clamp(32px,5vw,64px);align-items:center;">
+      <div style="flex:1 1 420px;min-width:300px;">
+        <div style="display:inline-flex;align-items:center;gap:8px;background:rgba(132,205,238,0.12);border:1px solid rgba(132,205,238,0.3);border-radius:999px;padding:7px 14px;margin-bottom:22px;">
+          <span style="width:7px;height:7px;border-radius:50%;background:#23A8E0;"></span>
+          <span style="font-family:'Space Mono',monospace;font-size:11px;letter-spacing:0.14em;text-transform:uppercase;color:#84CDEE;">Solutions · Team Management</span>
+        </div>
+        <h1 style="font-weight:800;font-size:clamp(40px,6vw,72px);line-height:0.96;letter-spacing:-0.015em;text-transform:uppercase;margin:0 0 24px;">Run the whole season.<br><span style="color:#23A8E0;">From one app.</span></h1>
+        <p style="font-size:clamp(17px,1.6vw,20px);line-height:1.55;color:#C5D5E6;max-width:500px;margin:0 0 34px;">Seasons, schedules, rosters, members, messaging and live scores — all in the same place your families already go to watch the game.</p>
+        <div style="display:flex;gap:14px;flex-wrap:wrap;">
+          <a href="Contact.dc.html" style="background:#23A8E0;color:#051F3D;font-weight:700;font-size:16px;padding:16px 30px;border-radius:12px;" style-hover="filter:brightness(1.07);">Book a Demo</a>
+          <a href="#admins" style="border:1.5px solid rgba(132,205,238,0.45);color:#fff;font-weight:700;font-size:16px;padding:16px 30px;border-radius:12px;" style-hover="background:rgba(132,205,238,0.1);">See how it works</a>
+        </div>
+      </div>
+
+      <!-- hero visual: team page mock with tabs -->
+      <div style="flex:1 1 440px;min-width:300px;">
+        <div style="background:#fff;color:#0B1A2B;border-radius:20px;overflow:hidden;box-shadow:0 40px 80px -24px rgba(0,0,0,0.6);">
+          <div style="background:#0B2647;padding:18px 20px;display:flex;align-items:center;gap:14px;">
+            <span aria-hidden="true" style="width:44px;height:44px;border-radius:12px;background:#23A8E0;color:#051F3D;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:16px;">E</span>
+            <div style="flex:1;min-width:0;">
+              <div style="font-weight:800;font-size:18px;color:#fff;">Eagles 12U</div>
+              <div style="font-family:'Space Mono',monospace;font-size:11px;letter-spacing:0.08em;color:#84CDEE;">SPRING SEASON · BASEBALL</div>
+            </div>
+            <span style="font-family:'Space Mono',monospace;font-size:11px;font-weight:700;color:#051F3D;background:#84CDEE;padding:5px 9px;border-radius:6px;">8–3</span>
+          </div>
+          <div role="tablist" aria-label="Team page sections" style="display:flex;border-bottom:1px solid #E4EAF1;background:#F8FAFC;">
+            <sc-for list="{{ tabs }}" as="t" hint-placeholder-count="4">
+              <button type="button" role="tab" onClick="{{ t.pick }}" aria-selected="{{ t.pressed }}" style="{{ t.style }}">{{ t.label }}</button>
+            </sc-for>
+          </div>
+          <div role="tabpanel" style="padding:16px 18px 18px;min-height:268px;">
+            <sc-if value="{{ showSchedule }}" hint-placeholder-val="{{ true }}">
+              <sc-for list="{{ games }}" as="g" hint-placeholder-count="4">
+                <div style="display:flex;align-items:center;gap:14px;padding:11px 0;border-bottom:1px solid #EEF2F6;">
+                  <div style="width:48px;text-align:center;flex:none;"><div style="font-family:'Space Mono',monospace;font-size:10px;color:#51606F;letter-spacing:0.08em;">{{ g.dow }}</div><div style="font-weight:800;font-size:18px;color:#051F3D;">{{ g.day }}</div></div>
+                  <div style="flex:1;min-width:0;"><div style="font-weight:700;font-size:15px;color:#051F3D;">{{ g.opp }}</div><div style="font-size:13px;color:#51606F;">{{ g.where }}</div></div>
+                  <span style="{{ g.badgeStyle }}">{{ g.badge }}</span>
+                </div>
+              </sc-for>
+            </sc-if>
+            <sc-if value="{{ showRoster }}" hint-placeholder-val="{{ false }}">
+              <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;">
+                <sc-for list="{{ roster }}" as="p" hint-placeholder-count="8">
+                  <div style="display:flex;align-items:center;gap:10px;padding:9px 10px;background:#F4F7FA;border-radius:10px;">
+                    <span style="width:30px;height:30px;border-radius:8px;background:#051F3D;color:#84CDEE;font-family:'Space Mono',monospace;font-weight:700;font-size:12px;display:flex;align-items:center;justify-content:center;flex:none;">{{ p.num }}</span>
+                    <div style="min-width:0;"><div style="font-weight:700;font-size:14px;color:#051F3D;">{{ p.name }}</div><div style="font-size:12px;color:#51606F;">{{ p.pos }}</div></div>
+                  </div>
+                </sc-for>
+              </div>
+            </sc-if>
+            <sc-if value="{{ showMessages }}" hint-placeholder-val="{{ false }}">
+              <sc-for list="{{ messages }}" as="m" hint-placeholder-count="3">
+                <div style="display:flex;gap:12px;padding:11px 0;border-bottom:1px solid #EEF2F6;">
+                  <span style="width:34px;height:34px;border-radius:50%;background:#E1F1FB;color:#0E5F99;font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center;flex:none;">{{ m.init }}</span>
+                  <div style="min-width:0;">
+                    <div style="display:flex;gap:8px;align-items:baseline;"><span style="font-weight:700;font-size:14px;color:#051F3D;">{{ m.from }}</span><span style="font-family:'Space Mono',monospace;font-size:11px;color:#51606F;">{{ m.when }}</span></div>
+                    <div style="font-size:14px;line-height:1.45;color:#0B1A2B;margin-top:2px;">{{ m.text }}</div>
+                  </div>
+                </div>
+              </sc-for>
+            </sc-if>
+            <sc-if value="{{ showScore }}" hint-placeholder-val="{{ false }}">
+              <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;">
+                <span style="display:flex;align-items:center;gap:6px;font-family:'Space Mono',monospace;font-size:11px;font-weight:700;color:#fff;background:#E11D2E;padding:5px 10px;border-radius:6px;"><span style="width:6px;height:6px;border-radius:50%;background:#fff;animation:vhpulse 1.4s infinite;"></span>LIVE · TOP 5</span>
+                <span style="font-family:'Space Mono',monospace;font-size:11px;color:#51606F;">Field 2</span>
+              </div>
+              <div style="background:#051F3D;border-radius:14px;padding:18px;color:#fff;margin-bottom:12px;">
+                <div style="display:flex;justify-content:space-between;align-items:center;padding:6px 0;"><span style="font-weight:700;">Eagles</span><span style="font-weight:800;font-size:28px;">{{ eagles }}</span></div>
+                <div style="display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-top:1px solid rgba(132,205,238,0.2);"><span style="font-weight:700;">Hawks</span><span style="font-weight:800;font-size:28px;">2</span></div>
+              </div>
+              <div style="display:flex;gap:8px;">
+                <button type="button" onClick="{{ addRun }}" style="flex:1;background:#1175BC;color:#fff;border:none;border-radius:10px;padding:11px;font-family:'Archivo',sans-serif;font-weight:700;font-size:14px;cursor:pointer;">+1 Eagles run</button>
+                <button type="button" onClick="{{ resetRuns }}" style="background:#fff;color:#1175BC;border:1.5px solid #1175BC;border-radius:10px;padding:10px 14px;font-family:'Archivo',sans-serif;font-weight:700;font-size:14px;cursor:pointer;">Reset</button>
+              </div>
+              <div style="font-size:13px;color:#51606F;margin-top:10px;text-align:center;">Score updates reach every family in real time.</div>
+            </sc-if>
+          </div>
+        </div>
+        <div style="font-family:'Space Mono',monospace;font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:#84CDEE;margin-top:12px;text-align:center;">A team page — tap the tabs to explore</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== REPLACE THE CHAOS ===== -->
+  <section style="padding:clamp(56px,8vw,104px) clamp(18px,5vw,64px);background:#fff;">
+    <div style="max-width:1180px;margin:0 auto;">
+      <div style="max-width:720px;margin-bottom:clamp(32px,4vw,48px);">
+        <div style="font-family:'Space Mono',monospace;font-size:12px;letter-spacing:0.22em;text-transform:uppercase;color:#1175BC;margin-bottom:18px;">One place for everything</div>
+        <h2 style="font-weight:800;font-size:clamp(28px,4vw,46px);line-height:1.02;letter-spacing:-0.01em;color:#051F3D;text-transform:uppercase;margin:0 0 18px;">Retire the spreadsheet and the group text.</h2>
+        <p style="font-size:clamp(16px,1.5vw,19px);line-height:1.6;color:#51606F;margin:0;">Most seasons run on a patchwork of spreadsheets, email chains and group texts — and somebody always misses the rainout. Varsity Hype puts it all in one app your teams and families already use.</p>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;">
+        <sc-for list="{{ pillars }}" as="p" hint-placeholder-count="4">
+          <div style="background:#F4F7FA;border:1px solid #E4EAF1;border-radius:18px;padding:28px;display:flex;flex-direction:column;gap:12px;">
+            <span aria-hidden="true" style="width:48px;height:48px;border-radius:12px;background:#051F3D;color:#23A8E0;display:flex;align-items:center;justify-content:center;font-size:21px;">{{ p.icon }}</span>
+            <div style="display:flex;flex-direction:column;gap:2px;margin-top:6px;">
+              <span style="font-family:'Space Mono',monospace;font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:#51606F;text-decoration:line-through;">{{ p.old }}</span>
+              <h3 style="font-weight:800;font-size:22px;color:#051F3D;margin:0;text-transform:uppercase;">{{ p.title }}</h3>
+            </div>
+            <p style="font-size:15px;line-height:1.6;color:#51606F;margin:0;">{{ p.body }}</p>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOR ADMINS ===== -->
+  <section id="admins" style="padding:clamp(56px,8vw,104px) clamp(18px,5vw,64px);background:#051F3D;color:#fff;scroll-margin-top:80px;">
+    <div style="max-width:1180px;margin:0 auto;">
+      <div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:20px;margin-bottom:clamp(32px,4vw,48px);">
+        <div style="max-width:640px;">
+          <div style="font-family:'Space Mono',monospace;font-size:12px;letter-spacing:0.22em;text-transform:uppercase;color:#23A8E0;margin-bottom:18px;">For league &amp; facility admins</div>
+          <h2 style="font-weight:800;font-size:clamp(28px,4vw,46px);line-height:1.02;letter-spacing:-0.01em;text-transform:uppercase;margin:0 0 16px;">Set up a season in five steps.</h2>
+          <p style="font-size:17px;line-height:1.6;color:#C5D5E6;margin:0;">Everything is managed from the admin dashboard — and every step has a short video walkthrough.</p>
+        </div>
+        <a href="Learning-Center.dc.html" style="font-weight:700;font-size:15px;color:#23A8E0;">All admin tutorials →</a>
+      </div>
+      <ol style="list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;">
+        <sc-for list="{{ adminSteps }}" as="s" hint-placeholder-count="5">
+          <li style="background:#0B2647;border:1px solid rgba(132,205,238,0.18);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;">
+            <a href="{{ s.url }}" target="_blank" rel="noopener" aria-label="Watch tutorial: {{ s.video }}" style="position:relative;display:block;aspect-ratio:16/9;background:#0d2c52;">
+              <img src="{{ s.thumb }}" alt="" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0.85;">
+              <span aria-hidden="true" style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:40px;height:40px;border-radius:50%;background:rgba(35,168,224,0.95);display:flex;align-items:center;justify-content:center;"><svg width="14" height="14" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="#051F3D"></path></svg></span>
+            </a>
+            <div style="padding:18px 18px 20px;display:flex;flex-direction:column;gap:8px;">
+              <span style="font-weight:800;font-size:30px;line-height:1;color:#23A8E0;">{{ s.num }}</span>
+              <h3 style="font-weight:700;font-size:18px;margin:0;">{{ s.title }}</h3>
+              <p style="font-size:14px;line-height:1.55;color:#C5D5E6;margin:0;">{{ s.body }}</p>
+            </div>
+          </li>
+        </sc-for>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ===== FOR FAMILIES ===== -->
+  <section style="padding:clamp(56px,8vw,104px) clamp(18px,5vw,64px);background:#fff;">
+    <div style="max-width:1180px;margin:0 auto;display:flex;flex-wrap:wrap;gap:clamp(32px,5vw,64px);align-items:center;">
+      <div style="flex:0 1 300px;min-width:240px;display:flex;justify-content:center;order:0;">
+        <div style="width:250px;background:#0B1A2B;border-radius:34px;padding:9px;box-shadow:0 30px 60px -20px rgba(5,31,61,0.45);">
+          <div style="border-radius:26px;overflow:hidden;aspect-ratio:9/19;">
+            <img src="assets/app-league-profile-real.png" alt="Team and league page in the Varsity Hype app" style="display:block;width:100%;height:100%;object-fit:cover;object-position:top;">
+          </div>
+        </div>
+      </div>
+      <div style="flex:1 1 440px;min-width:290px;">
+        <div style="font-family:'Space Mono',monospace;font-size:12px;letter-spacing:0.22em;text-transform:uppercase;color:#1175BC;margin-bottom:18px;">For players &amp; families</div>
+        <h2 style="font-weight:800;font-size:clamp(28px,4vw,44px);line-height:1.02;letter-spacing:-0.01em;color:#051F3D;text-transform:uppercase;margin:0 0 16px;">Everything families need, in their pocket.</h2>
+        <p style="font-size:clamp(16px,1.5vw,18px);line-height:1.6;color:#51606F;margin:0 0 26px;">Families join their team once and get the schedule, roster and updates in the same app where they watch every game.</p>
+        <div style="display:flex;flex-direction:column;border-top:1px solid #E4EAF1;">
+          <sc-for list="{{ fanSteps }}" as="f" hint-placeholder-count="5">
+            <a href="{{ f.url }}" target="_blank" rel="noopener" style="display:flex;align-items:center;gap:16px;padding:14px 4px;border-bottom:1px solid #E4EAF1;" style-hover="background:#F4F7FA;">
+              <span aria-hidden="true" style="width:40px;height:40px;border-radius:10px;background:#E8F5FC;color:#1175BC;display:flex;align-items:center;justify-content:center;font-size:17px;flex:none;">{{ f.icon }}</span>
+              <span style="flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;">
+                <span style="font-weight:700;font-size:16px;color:#051F3D;">{{ f.title }}</span>
+                <span style="font-size:14px;color:#51606F;line-height:1.45;">{{ f.body }}</span>
+              </span>
+              <span style="font-family:'Space Mono',monospace;font-size:11px;font-weight:700;letter-spacing:0.06em;color:#1175BC;flex:none;">▶ VIDEO</span>
+            </a>
+          </sc-for>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CONNECTED TO VIDEO ===== -->
+  <section style="padding:0 clamp(18px,5vw,64px) clamp(56px,8vw,104px);background:#fff;">
+    <div style="max-width:1180px;margin:0 auto;background:#F4F7FA;border:1px solid #E4EAF1;border-radius:22px;padding:clamp(28px,5vw,52px);">
+      <div style="text-align:center;max-width:720px;margin:0 auto clamp(28px,4vw,40px);">
+        <div style="font-family:'Space Mono',monospace;font-size:12px;letter-spacing:0.22em;text-transform:uppercase;color:#1175BC;margin-bottom:16px;">The Varsity Hype difference</div>
+        <h2 style="font-weight:800;font-size:clamp(26px,3.4vw,40px);line-height:1.04;color:#051F3D;text-transform:uppercase;margin:0 0 14px;">Team management that comes with the game film.</h2>
+        <p style="font-size:17px;line-height:1.6;color:#51606F;margin:0;">Most team apps stop at the schedule. Ours puts your schedule, roster and every game's video in the same place.</p>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;align-items:stretch;justify-content:center;gap:10px;">
+        <div style="flex:1 1 200px;background:#fff;border:1px solid #E4EAF1;border-radius:14px;padding:22px;text-align:center;"><div style="font-family:'Space Mono',monospace;font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:#1175BC;margin-bottom:8px;">Before</div><div style="font-weight:800;font-size:18px;color:#051F3D;margin-bottom:6px;">Check the schedule</div><div style="font-size:14px;color:#51606F;line-height:1.5;">Game time, field and opponent</div></div>
+        <div aria-hidden="true" style="display:flex;align-items:center;color:#1175BC;font-size:22px;font-weight:800;">→</div>
+        <div style="flex:1 1 200px;background:#051F3D;border-radius:14px;padding:22px;text-align:center;color:#fff;"><div style="font-family:'Space Mono',monospace;font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:#23A8E0;margin-bottom:8px;">During</div><div style="font-weight:800;font-size:18px;margin-bottom:6px;">Watch it live</div><div style="font-size:14px;color:#C5D5E6;line-height:1.5;">With the score updating in real time</div></div>
+        <div aria-hidden="true" style="display:flex;align-items:center;color:#1175BC;font-size:22px;font-weight:800;">→</div>
+        <div style="flex:1 1 200px;background:#fff;border:1px solid #E4EAF1;border-radius:14px;padding:22px;text-align:center;"><div style="font-family:'Space Mono',monospace;font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:#1175BC;margin-bottom:8px;">After</div><div style="font-weight:800;font-size:18px;color:#051F3D;margin-bottom:6px;">Replay &amp; clip it</div><div style="font-size:14px;color:#51606F;line-height:1.5;">On demand, ready to share</div></div>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:28px;">
+        <a href="Live-Stream.dc.html" style="background:#1175BC;color:#fff;font-weight:700;font-size:15px;padding:13px 22px;border-radius:10px;" style-hover="background:#0e6098;">Explore Live Stream</a>
+        <a href="On-Demand.dc.html" style="border:1.5px solid #1175BC;color:#1175BC;font-weight:700;font-size:15px;padding:12px 22px;border-radius:10px;" style-hover="background:#E8F5FC;">Explore On-Demand</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FAQ ===== -->
+  <section style="padding:clamp(56px,8vw,96px) clamp(18px,5vw,64px);background:#F4F7FA;border-top:1px solid #E4EAF1;">
+    <div style="max-width:880px;margin:0 auto;">
+      <div style="text-align:center;margin-bottom:clamp(28px,4vw,40px);">
+        <div style="font-family:'Space Mono',monospace;font-size:12px;letter-spacing:0.22em;text-transform:uppercase;color:#1175BC;margin-bottom:18px;">Questions</div>
+        <h2 style="font-weight:800;font-size:clamp(28px,4vw,44px);line-height:1.02;letter-spacing:-0.01em;color:#051F3D;text-transform:uppercase;margin:0;">Team management FAQ</h2>
+      </div>
+      <div style="border-top:1px solid #D5DEE8;">
+        <sc-for list="{{ faqs }}" as="q" hint-placeholder-count="5">
+          <div style="border-bottom:1px solid #D5DEE8;">
+            <button type="button" onClick="{{ q.toggle }}" aria-expanded="{{ q.expanded }}" style="width:100%;display:flex;align-items:center;justify-content:space-between;gap:16px;background:none;border:none;cursor:pointer;text-align:left;padding:22px 4px;font-family:'Archivo',sans-serif;font-weight:700;font-size:18px;color:#051F3D;">
+              <span>{{ q.q }}</span>
+              <span aria-hidden="true" style="flex:none;width:30px;height:30px;border-radius:50%;background:#fff;border:1px solid #E4EAF1;color:#1175BC;display:flex;align-items:center;justify-content:center;font-size:18px;">{{ q.sign }}</span>
+            </button>
+            <sc-if value="{{ q.open }}" hint-placeholder-val="{{ false }}">
+              <p style="margin:0;padding:0 4px 22px;font-size:16px;line-height:1.65;color:#51606F;max-width:720px;">{{ q.a }}</p>
+            </sc-if>
+          </div>
+        </sc-for>
+      </div>
+      <p style="text-align:center;font-size:15px;color:#51606F;margin:28px 0 0;">Want a walkthrough? Visit the <a href="Learning-Center.dc.html" style="color:#1175BC;font-weight:700;">Learning Center</a>.</p>
+    </div>
+  </section>
+
+  <dc-import name="Footer" hint-size="100%,460px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{ "$preview": { "width": 1280, "height": 4800 } }'>
+class Component extends DCLogic {
+  state = { tab: 0, eagles: 3, faq: 0 };
+
+  renderVals() {
+    const yt = (id) => ({ url: 'https://youtu.be/' + id, thumb: 'https://i.ytimg.com/vi/' + id + '/hqdefault.jpg' });
+    const TABS = ['Schedule', 'Roster', 'Messages', 'Live score'];
+    const tab = this.state.tab;
+    const tbtn = "flex:1;background:none;border:none;border-bottom:2.5px solid transparent;cursor:pointer;font-family:'Archivo',sans-serif;font-weight:700;font-size:14px;padding:13px 6px;";
+
+    const badge = "font-family:'Space Mono',monospace;font-size:10px;font-weight:700;letter-spacing:0.08em;padding:5px 9px;border-radius:6px;flex:none;";
+    const GAMES = [
+      { dow: 'SAT', day: '14', opp: 'vs Hawks', where: 'Field 2 · 10:00 AM', badge: '● LIVE', badgeStyle: badge + 'background:#E11D2E;color:#fff;' },
+      { dow: 'TUE', day: '17', opp: '@ Tigers', where: 'Field 4 · 6:30 PM', badge: 'UPCOMING', badgeStyle: badge + 'background:#E8F5FC;color:#0E5F99;' },
+      { dow: 'THU', day: '19', opp: 'Practice', where: 'Field 1 · 5:30 PM', badge: 'MOVED', badgeStyle: badge + 'background:#FFF1D6;color:#7A4B00;' },
+      { dow: 'SAT', day: '7', opp: 'vs Braves · W 6–4', where: 'Field 3', badge: '▶ REPLAY', badgeStyle: badge + 'background:#051F3D;color:#84CDEE;' },
+    ];
+    const ROSTER = [
+      { num: '2', name: 'M. Rivera', pos: 'SS' }, { num: '7', name: 'J. Carter', pos: 'P / OF' },
+      { num: '11', name: 'L. Nguyen', pos: 'C' }, { num: '14', name: 'D. Brooks', pos: '1B' },
+      { num: '18', name: 'A. Patel', pos: '2B' }, { num: '21', name: 'T. Ellis', pos: 'CF' },
+      { num: '24', name: 'R. Gomez', pos: '3B' }, { num: '33', name: 'K. Walsh', pos: 'P' },
+    ];
+    const MESSAGES = [
+      { init: 'CH', from: 'Coach Harris', when: '2h', text: 'Thursday practice moved to 5:30 on Field 1. Bring both gloves.' },
+      { init: 'EA', from: 'Eagles Admin', when: '1d', text: 'Spring photos are Saturday before the Hawks game — arrive by 9:15.' },
+      { init: 'CH', from: 'Coach Harris', when: '3d', text: 'Great win vs the Braves! Replay is up — check out the 4th inning.' },
+    ];
+
+    const ADMIN = [
+      { num: '01', title: 'Create the season', body: 'Open a new season and set it up for your league or facility.', video: 'How to Manage Seasons', ...yt('bik_koU_dGw') },
+      { num: '02', title: 'Add your teams', body: 'Create and organize every team from the Teams tab.', video: 'How to Navigate the Teams Tab', ...yt('fGDB3dEXs1c') },
+      { num: '03', title: 'Build schedules', body: 'Publish game schedules for each team and update them as plans change.', video: 'How to Manage Team Schedules', ...yt('LAc3QEJSc40') },
+      { num: '04', title: 'Set rosters', body: 'Add players to each roster and keep it current all season.', video: 'How to Manage Team Rosters', ...yt('v1UCS_Oj_4U') },
+      { num: '05', title: 'Invite members', body: 'Bring in coaches, players and families, and manage who belongs to each team.', video: 'How to Manage Team Members', ...yt('fGXp6dcQmHQ') },
+    ];
+    const FAN = [
+      { icon: '+', title: 'Join your team', body: 'Find your team in the app and join in a few taps.', ...yt('95WIQfkCTmg') },
+      { icon: '▦', title: 'See the schedule', body: 'Every game and practice, always up to date.', ...yt('QEiUrqpU7Jk') },
+      { icon: '#', title: 'View the roster', body: 'Know who is on the team.', ...yt('b2fBUt-Qrns') },
+      { icon: '⌂', title: 'Use the team page', body: 'Schedule, roster, members and media in one spot.', ...yt('85yQY77B2Q0') },
+      { icon: '☺', title: 'See team members', body: 'Find coaches, players and families from the Members tab.', ...yt('wFEZQ3SAAtM') },
+    ];
+
+    const FAQS = [
+      { q: 'Who sets up teams, schedules and rosters?', a: 'Your league or facility admins manage seasons, teams, schedules, rosters and members from the Varsity Hype admin dashboard. Each step has a short video walkthrough in our Learning Center.' },
+      { q: 'How do families get on their team?', a: 'Families download the Varsity Hype app and join their team. Once they are in, the schedule, roster and team page are all right there — alongside the game video.' },
+      { q: 'Can we run more than one season?', a: 'Yes. Seasons are managed from the admin dashboard, so you can set up each new season for your league or facility as it comes.' },
+      { q: 'How do coaches keep everyone updated?', a: 'Coaches and admins can send updates and coordinate schedules through the app, and schedule changes reach everyone in real time.' },
+      { q: 'Can we keep score during the game?', a: 'Yes. Scores can be updated in real time so families following along always see where the game stands. For baseball and softball, ask us about automated scoring.' },
+    ];
+
+    return {
+      tabs: TABS.map((label, i) => ({
+        label,
+        pressed: tab === i ? 'true' : 'false',
+        style: tbtn + (tab === i ? 'color:#051F3D;border-bottom-color:#1175BC;background:#fff;' : 'color:#51606F;'),
+        pick: () => this.setState({ tab: i }),
+      })),
+      showSchedule: tab === 0,
+      showRoster: tab === 1,
+      showMessages: tab === 2,
+      showScore: tab === 3,
+      games: GAMES,
+      roster: ROSTER,
+      messages: MESSAGES,
+      eagles: this.state.eagles,
+      addRun: () => this.setState(s => ({ eagles: s.eagles + 1 })),
+      resetRuns: () => this.setState({ eagles: 3 }),
+      pillars: [
+        { icon: '▦', old: 'Spreadsheets', title: 'Schedules', body: 'Share schedules with reminders and real-time updates, so a rainout or field change reaches everyone instantly.' },
+        { icon: '#', old: 'Paper rosters', title: 'Rosters & members', body: 'Keep every roster and member list in one place, up to date for coaches, players and families.' },
+        { icon: '✉', old: 'Group texts', title: 'Messaging', body: 'Send updates and coordinate with your whole team without chasing down phone numbers.' },
+        { icon: '◉', old: 'Whiteboards', title: 'Scorekeeping', body: 'Update scores in real time so families following along always know where the game stands.' },
+      ],
+      adminSteps: ADMIN,
+      fanSteps: FAN,
+      faqs: FAQS.map((x, i) => {
+        const open = this.state.faq === i;
+        return { ...x, open, expanded: open ? 'true' : 'false', sign: open ? '−' : '+', toggle: () => this.setState({ faq: open ? -1 : i }) };
+      }),
+    };
+  }
+}
+</script>
+</body>
+</html>

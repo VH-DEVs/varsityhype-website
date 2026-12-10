@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Parks &amp; Rec — Varsity Hype</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{background:#fff;font-family:'Archivo',sans-serif;-webkit-font-smoothing:antialiased;color:#0B1A2B;}
+  a{text-decoration:none;color:inherit;}
+  ::selection{background:#23A8E0;color:#051F3D;}
+  @keyframes vhpulse{0%,100%{opacity:1;}50%{opacity:0.35;}}
+</style>
+</helmet>
+
+<div data-screen-label="Parks &amp; Rec" style="font-family:'Archivo',sans-serif;background:#fff;overflow-x:hidden;">
+  <dc-import name="Nav" active="for" hint-size="100%,72px" style="position:sticky;top:0;z-index:50;"></dc-import>
+
+  <!-- ===== HERO ===== -->
+  <section style="background:linear-gradient(180deg,#051F3D 0%,#082a51 100%);color:#fff;padding:clamp(56px,7vw,96px) clamp(18px,5vw,64px) clamp(48px,6vw,72px);position:relative;overflow:hidden;">
+    <div aria-hidden="true" style="position:absolute;top:-160px;right:-120px;width:560px;height:560px;border:1px solid rgba(132,205,238,0.14);border-radius:50%;"></div>
+    <div style="max-width:1180px;margin:0 auto;position:relative;display:flex;flex-wrap:wrap;gap:clamp(32px,5vw,64px);align-items:center;">
+      <div style="flex:1 1 420px;min-width:300px;">
+        <div style="display:inline-flex;align-items:center;gap:8px;background:rgba(132,205,238,0.12);border:1px solid rgba(132,205,238,0.3);border-radius:999px;padding:7px 14px;margin-bottom:22px;">
+          <span style="width:7px;height:7px;border-radius:50%;background:#23A8E0;"></span>
+          <span style="font-family:'Space Mono',monospace;font-size:11px;letter-spacing:0.14em;text-transform:uppercase;color:#84CDEE;">Who It's For · Parks &amp; Rec</span>
+        </div>
+        <h1 style="font-weight:800;font-size:clamp(40px,6vw,72px);line-height:0.96;letter-spacing:-0.015em;text-transform:uppercase;margin:0 0 24px;">Built for Parks &amp; Recreation <span style="color:#23A8E0;">Departments.</span></h1>
+        <p style="font-size:clamp(17px,1.6vw,20px);line-height:1.55;color:#C5D5E6;max-width:500px;margin:0 0 34px;">Live streaming that serves your whole community — every park, every field — without adding to your team’s operational load.</p>
+        <div style="display:flex;gap:14px;flex-wrap:wrap;">
+          <a href="Contact.dc.html" style="background:#23A8E0;color:#051F3D;font-weight:700;font-size:16px;padding:16px 30px;border-radius:12px;" style-hover="filter:brightness(1.07);">Talk to our team</a>
+          <a href="#revenue" style="border:1.5px solid rgba(132,205,238,0.45);color:#fff;font-weight:700;font-size:16px;padding:16px 30px;border-radius:12px;" style-hover="background:rgba(132,205,238,0.1);">See how fields earn revenue</a>
+        </div>
+      </div>
+
+      <!-- hero visual: city parks network -->
+      <div style="flex:1 1 460px;min-width:300px;">
+        <div style="background:#0B1A2B;border:1px solid rgba(132,205,238,0.25);border-radius:20px;padding:16px;box-shadow:0 40px 80px -24px rgba(0,0,0,0.6);">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px;flex-wrap:wrap;">
+            <div>
+              <div style="font-weight:800;font-size:16px;">City Parks &amp; Recreation</div>
+              <div style="font-family:'Space Mono',monospace;font-size:11px;letter-spacing:0.08em;color:#84CDEE;">{{ modeSub }}</div>
+            </div>
+            <div role="group" aria-label="View mode" style="display:inline-flex;background:rgba(255,255,255,0.06);border:1px solid rgba(132,205,238,0.25);border-radius:10px;padding:3px;gap:3px;">
+              <sc-for list="{{ modes }}" as="m" hint-placeholder-count="2">
+                <button type="button" onClick="{{ m.pick }}" aria-pressed="{{ m.pressed }}" style="{{ m.style }}">{{ m.label }}</button>
+              </sc-for>
+            </div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:8px;">
+            <sc-for list="{{ parks }}" as="p" hint-placeholder-count="3">
+              <button type="button" onClick="{{ p.pick }}" aria-pressed="{{ p.pressed }}" style="{{ p.style }}">
+                <span aria-hidden="true" style="{{ p.pinStyle }}">⌖</span>
+                <span style="flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;text-align:left;">
+                  <span style="font-weight:800;font-size:15px;">{{ p.name }}</span>
+                  <span style="font-size:12px;color:#C5D5E6;">{{ p.sub }}</span>
+                </span>
+                <span style="display:flex;gap:4px;flex:none;">
+                  <sc-for list="{{ p.fields }}" as="f" hint-placeholder-count="4">
+                    <span title="{{ f.label }}" style="{{ f.style }}"></span>
+                  </sc-for>
+                </span>
+              </button>
+            </sc-for>
+          </div>
+          <div style="margin-top:12px;background:#051F3D;border:1px solid rgba(132,205,238,0.2);border-radius:12px;padding:14px 16px;">
+            <div style="font-family:'Space Mono',monospace;font-size:11px;letter-spacing:0.1em;color:#84CDEE;margin-bottom:8px;">{{ sel.name }}</div>
+            <sc-for list="{{ sel.fields }}" as="f" hint-placeholder-count="4">
+              <div style="display:flex;align-items:center;gap:10px;padding:5px 0;font-size:13px;">
+                <span style="{{ f.dotStyle }}"></span>
+                <span style="font-weight:700;min-width:62px;">{{ f.label }}</span>
+                <span style="color:#C5D5E6;flex:1;min-width:0;">{{ f.detail }}</span>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+        <div style="font-family:'Space Mono',monospace;font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:#84CDEE;margin-top:12px;text-align:center;">Every park in one view — tap a park, or switch to after hours</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CHALLENGES ===== -->
+  <section style="padding:clamp(56px,8vw,104px) clamp(18px,5vw,64px);background:#fff;">
+    <div style="max-width:1180px;margin:0 auto;">
+      <div style="max-width:720px;margin-bottom:clamp(32px,4vw,48px);">
+        <div style="font-family:'Space Mono',monospace;font-size:12px;letter-spacing:0.22em;text-transform:uppercase;color:#1175BC;margin-bottom:18px;">The challenge</div>
+        <h2 style="font-weight:800;font-size:clamp(28px,4vw,46px);line-height:1.02;letter-spacing:-0.01em;color:#051F3D;text-transform:uppercase;margin:0 0 18px;">The challenges you’re facing.</h2>
+        <p style="font-size:clamp(16px,1.5vw,19px);line-height:1.6;color:#51606F;margin:0;">Parks departments run some of the busiest fields in town — rec leagues, travel teams, tournaments and camps — usually with a small staff spread across multiple sites.</p>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;">
+        <sc-for list="{{ challenges }}" as="c" hint-placeholder-count="5">
+          <div style="background:#F4F7FA;border:1px solid #E4EAF1;border-radius:16px;padding:24px;display:flex;flex-direction:column;gap:10px;">
+            <span style="font-family:'Space Mono',monospace;font-size:12px;font-weight:700;color:#1175BC;">{{ c.num }}</span>
+            <h3 style="font-weight:800;font-size:18px;line-height:1.2;color:#051F3D;margin:0;">{{ c.title }}</h3>
+            <p style="font-size:14px;line-height:1.55;color:#51606F;margin:0;">{{ c.body }}</p>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SOLUTION ===== -->
+  <section style="padding:clamp(56px,8vw,104px) clamp(18px,5vw,64px);background:#051F3D;color:#fff;">
+    <div style="max-width:1180px;margin:0 auto;">
+      <div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:20px;margin-bottom:clamp(32px,4vw,48px);">
+        <div style="max-width:640px;">
+          <div style="font-family:'Space Mono',monospace;font-size:12px;letter-spacing:0.22em;text-transform:uppercase;color:#23A8E0;margin-bottom:18px;">The solution</div>
+          <h2 style="font-weight:800;font-size:clamp(28px,4vw,46px);line-height:1.02;letter-spacing:-0.01em;text-transform:uppercase;margin:0 0 16px;">The Varsity Hype solution.</h2>
+          <p style="font-size:17px;line-height:1.6;color:#C5D5E6;margin:0;">We install and manage the cameras and technology. Your staff keeps running programs — the games stream themselves.</p>
+        </div>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;">
+        <sc-for list="{{ solution }}" as="s" hint-placeholder-count="6">
+          <div style="background:#0B2647;border:1px solid rgba(132,205,238,0.18);border-radius:14px;padding:24px;display:flex;flex-direction:column;gap:8px;">
+            <span aria-hidden="true" style="width:42px;height:42px;border-radius:10px;background:rgba(35,168,224,0.15);color:#23A8E0;display:flex;align-items:center;justify-content:center;font-size:18px;">{{ s.icon }}</span>
+            <h3 style="font-weight:700;font-size:18px;margin:6px 0 0;">{{ s.title }}</h3>
+            <p style="font-size:14px;line-height:1.6;color:#C5D5E6;margin:0;">{{ s.body }}</p>
+            <sc-if value="{{ s.href }}" hint-placeholder-val="{{ false }}">
+              <a href="{{ s.href }}" style="font-weight:700;font-size:14px;color:#23A8E0;margin-top:4px;">{{ s.cta }} →</a>
+            </sc-if>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CONNECTIVITY (shared) ===== -->
+  <dc-import name="Connectivity" tone="gray" hint-size="100%,560px"></dc-import>
+
+  <!-- ===== REVENUE ===== -->
+  <section id="revenue" style="padding:clamp(56px,8vw,104px) clamp(18px,5vw,64px);background:#fff;scroll-margin-top:80px;">
+    <div style="max-width:1180px;margin:0 auto;display:flex;flex-wrap:wrap;gap:clamp(32px,5vw,64px);align-items:center;">
+      <div style="flex:1 1 400px;min-width:290px;">
+        <div style="font-family:'Space Mono',monospace;font-size:12px;letter-spacing:0.22em;text-transform:uppercase;color:#1175BC;margin-bottom:18px;">Revenue for your programs</div>
+        <h2 style="font-weight:800;font-size:clamp(28px,4vw,46px);line-height:1.02;letter-spacing:-0.01em;color:#051F3D;text-transform:uppercase;margin:0 0 18px;">Fields that help fund themselves.</h2>
+        <p style="font-size:clamp(16px,1.5vw,18px);line-height:1.6;color:#51606F;margin:0 0 26px;">Every tournament you host and every league game you stream is a chance to earn — revenue your department can put back into fields, equipment and programs.</p>
+        <a href="Contact.dc.html" style="display:inline-block;background:#1175BC;color:#fff;font-weight:700;font-size:16px;padding:15px 28px;border-radius:12px;" style-hover="background:#0e6098;">Talk through the options</a>
+      </div>
+      <div style="flex:1.2 1 440px;min-width:290px;">
+        <div style="display:flex;flex-direction:column;gap:10px;">
+          <sc-for list="{{ streams }}" as="r" hint-placeholder-count="4">
+            <div style="display:flex;align-items:center;gap:18px;background:#F4F7FA;border:1px solid #E4EAF1;border-radius:16px;padding:20px 22px;">
+              <span aria-hidden="true" style="width:48px;height:48px;border-radius:12px;background:#051F3D;color:#23A8E0;display:flex;align-items:center;justify-content:center;font-size:20px;flex:none;">{{ r.icon }}</span>
+              <div style="flex:1;min-width:0;">
+                <div style="font-weight:800;font-size:17px;color:#051F3D;margin-bottom:3px;">{{ r.title }}</div>
+                <div style="font-size:14px;line-height:1.5;color:#51606F;">{{ r.body }}</div>
+              </div>
+            </div>
+          </sc-for>
+          <div style="display:flex;align-items:center;gap:12px;padding:16px 22px;border-radius:16px;background:#051F3D;color:#fff;">
+            <span aria-hidden="true" style="font-size:20px;color:#23A8E0;">↻</span>
+            <span style="font-size:15px;line-height:1.5;"><strong>Reinvest in your community</strong> — new fields, equipment, scholarships and programs.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== PROOF ===== -->
+  <section style="padding:clamp(48px,6vw,80px) clamp(18px,5vw,64px);background:#F4F7FA;border-top:1px solid #E4EAF1;border-bottom:1px solid #E4EAF1;">
+    <div style="max-width:1180px;margin:0 auto;display:flex;flex-wrap:wrap;gap:clamp(24px,4vw,48px);align-items:center;justify-content:space-between;">
+      <div style="flex:1 1 360px;min-width:280px;">
+        <div style="font-family:'Space Mono',monospace;font-size:12px;letter-spacing:0.22em;text-transform:uppercase;color:#1175BC;margin-bottom:14px;">Trusted by communities nationwide</div>
+        <h2 style="font-weight:800;font-size:clamp(24px,3vw,34px);line-height:1.06;color:#051F3D;text-transform:uppercase;margin:0 0 20px;">Live in 19 states and growing.</h2>
+        <div style="display:flex;flex-wrap:wrap;gap:24px;">
+          <div><div style="font-weight:800;font-size:36px;line-height:1;color:#051F3D;">3,000<span style="color:#1175BC;">+</span></div><div style="font-family:'Space Mono',monospace;font-size:11px;letter-spacing:0.14em;text-transform:uppercase;color:#51606F;margin-top:6px;">Organizations</div></div>
+          <div><div style="font-weight:800;font-size:36px;line-height:1;color:#051F3D;">550<span style="color:#1175BC;">+</span></div><div style="font-family:'Space Mono',monospace;font-size:11px;letter-spacing:0.14em;text-transform:uppercase;color:#51606F;margin-top:6px;">Cameras installed</div></div>
+          <div><div style="font-weight:800;font-size:36px;line-height:1;color:#051F3D;">1M<span style="color:#1175BC;">+</span></div><div style="font-family:'Space Mono',monospace;font-size:11px;letter-spacing:0.14em;text-transform:uppercase;color:#51606F;margin-top:6px;">Videos captured</div></div>
+        </div>
+      </div>
+      <div style="flex:1 1 380px;min-width:280px;display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-start;">
+        <span style="background:#fff;border:1.5px solid #1175BC;border-radius:10px;padding:14px 22px;display:flex;align-items:center;"><img src="assets/park-loudoun-prcs.webp" alt="Loudoun County Parks, Recreation and Community Services" style="height:44px;width:auto;display:block;"></span>
+        <span style="background:#fff;border:1px solid #E4EAF1;border-radius:10px;padding:14px 22px;display:flex;align-items:center;"><img src="assets/complex-publix-sports-park.svg" alt="Publix Sports Park" style="height:44px;width:auto;display:block;"></span>
+        <span style="background:#fff;border:1px solid #E4EAF1;border-radius:10px;padding:14px 22px;display:flex;align-items:center;"><img src="assets/league-post-oak.png" alt="Post Oak Little League" style="height:44px;width:auto;display:block;"></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== HOW IT WORKS ===== -->
+  <section style="padding:clamp(56px,8vw,104px) clamp(18px,5vw,64px);background:#fff;">
+    <div style="max-width:1180px;margin:0 auto;">
+      <div style="max-width:680px;margin-bottom:clamp(32px,4vw,48px);">
+        <div style="font-family:'Space Mono',monospace;font-size:12px;letter-spacing:0.22em;text-transform:uppercase;color:#1175BC;margin-bottom:18px;">How it works</div>
+        <h2 style="font-weight:800;font-size:clamp(28px,4vw,46px);line-height:1.02;letter-spacing:-0.01em;color:#051F3D;text-transform:uppercase;margin:0;">From first call to first stream.</h2>
+      </div>
+      <ol style="list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;">
+        <li style="border:1px solid #E4EAF1;border-radius:16px;padding:30px;background:#F4F7FA;"><div style="font-weight:800;font-size:52px;line-height:1;color:#1175BC;margin-bottom:14px;">1</div><h3 style="font-weight:700;font-size:20px;color:#051F3D;margin:0 0 8px;">Assess your parks</h3><p style="font-size:15px;line-height:1.6;color:#51606F;margin:0;">We review your sites, fields and coverage needs and build a plan around your leagues and events.</p></li>
+        <li style="border:1px solid #E4EAF1;border-radius:16px;padding:30px;background:#F4F7FA;"><div style="font-weight:800;font-size:52px;line-height:1;color:#1175BC;margin-bottom:14px;">2</div><h3 style="font-weight:700;font-size:20px;color:#051F3D;margin:0 0 8px;">We deploy and manage it</h3><p style="font-size:15px;line-height:1.6;color:#51606F;margin:0;">Cameras, equipment and technology are installed, monitored and maintained by our team.</p></li>
+        <li style="border:1px solid #E4EAF1;border-radius:16px;padding:30px;background:#F4F7FA;"><div style="font-weight:800;font-size:52px;line-height:1;color:#1175BC;margin-bottom:14px;">3</div><h3 style="font-weight:700;font-size:20px;color:#051F3D;margin:0 0 8px;">Serve your community</h3><p style="font-size:15px;line-height:1.6;color:#51606F;margin:0;">From day one, games stream live and on demand — and your fields start earning for your programs.</p></li>
+      </ol>
+      <div style="margin-top:32px;display:flex;flex-wrap:wrap;align-items:center;gap:18px;">
+        <a href="Contact.dc.html" style="background:#1175BC;color:#fff;font-weight:700;font-size:16px;padding:16px 30px;border-radius:12px;" style-hover="background:#0e6098;">Request a Parks &amp; Rec Overview →</a>
+        <span style="font-size:15px;color:#51606F;">See what Varsity Hype could do for your parks.</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FAQ ===== -->
+  <section style="padding:clamp(56px,8vw,96px) clamp(18px,5vw,64px);background:#F4F7FA;border-top:1px solid #E4EAF1;">
+    <div style="max-width:880px;margin:0 auto;">
+      <div style="text-align:center;margin-bottom:clamp(28px,4vw,40px);">
+        <div style="font-family:'Space Mono',monospace;font-size:12px;letter-spacing:0.22em;text-transform:uppercase;color:#1175BC;margin-bottom:18px;">Questions</div>
+        <h2 style="font-weight:800;font-size:clamp(28px,4vw,44px);line-height:1.02;letter-spacing:-0.01em;color:#051F3D;text-transform:uppercase;margin:0;">Parks &amp; Rec FAQ</h2>
+      </div>
+      <div style="border-top:1px solid #D5DEE8;">
+        <sc-for list="{{ faqs }}" as="q" hint-placeholder-count="5">
+          <div style="border-bottom:1px solid #D5DEE8;">
+            <button type="button" onClick="{{ q.toggle }}" aria-expanded="{{ q.expanded }}" style="width:100%;display:flex;align-items:center;justify-content:space-between;gap:16px;background:none;border:none;cursor:pointer;text-align:left;padding:22px 4px;font-family:'Archivo',sans-serif;font-weight:700;font-size:18px;color:#051F3D;">
+              <span>{{ q.q }}</span>
+              <span aria-hidden="true" style="flex:none;width:30px;height:30px;border-radius:50%;background:#fff;border:1px solid #E4EAF1;color:#1175BC;display:flex;align-items:center;justify-content:center;font-size:18px;">{{ q.sign }}</span>
+            </button>
+            <sc-if value="{{ q.open }}" hint-placeholder-val="{{ false }}">
+              <p style="margin:0;padding:0 4px 22px;font-size:16px;line-height:1.65;color:#51606F;max-width:720px;">{{ q.a }}</p>
+            </sc-if>
+          </div>
+        </sc-for>
+      </div>
+      <p style="text-align:center;font-size:15px;color:#51606F;margin:28px 0 0;">Have a question we didn’t cover? <a href="Contact.dc.html" style="color:#1175BC;font-weight:700;">Contact us</a>.</p>
+    </div>
+  </section>
+
+  <dc-import name="Footer" hint-size="100%,460px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{ "$preview": { "width": 1280, "height": 5000 } }'>
+class Component extends DCLogic {
+  state = { mode: 'game', park: 0, faq: 0 };
+
+  renderVals() {
+    const game = this.state.mode === 'game';
+    const PARKS = [
+      { name: 'Riverside Park', sub: '4 diamonds · Rec baseball & softball',
+        game: [['live', 'Diamond 1', '10U Rec Baseball · Live'], ['live', 'Diamond 2', '12U Softball · Live'], ['next', 'Diamond 3', '8U Coach Pitch · Starts 6:00'], ['replay', 'Diamond 4', '14U Baseball · Replay ready']] },
+      { name: 'Oak Hollow Athletic Fields', sub: '3 fields · Youth football & lacrosse',
+        game: [['live', 'Field A', 'Youth Football · Live'], ['live', 'Field B', 'U12 Lacrosse · Live'], ['idle', 'Field C', 'No game scheduled']] },
+      { name: 'Memorial Sports Complex', sub: '4 fields · Weekend tournaments',
+        game: [['live', 'Field 1', 'Spring Invitational · PPV'], ['live', 'Field 2', 'Spring Invitational · PPV'], ['live', 'Field 3', 'Spring Invitational · PPV'], ['next', 'Field 4', 'Championship · Starts 4:30']] },
+    ];
+    const COLOR = { live: '#E11D2E', next: '#F2B33D', replay: '#23A8E0', idle: '#5B6B7C', watch: '#4FB477' };
+    const sel = this.state.park;
+
+    const parks = PARKS.map((p, i) => {
+      const on = i === sel;
+      const fields = p.game.map(([k, label, detail]) => {
+        const kind = game ? k : 'watch';
+        return {
+          label,
+          detail: game ? detail : 'After hours · Surveillance mode on',
+          style: 'display:block;width:10px;height:10px;border-radius:3px;background:' + COLOR[kind] + ';',
+          dotStyle: 'width:9px;height:9px;border-radius:50%;flex:none;background:' + COLOR[kind] + ';' + (kind === 'live' ? 'animation:vhpulse 1.4s infinite;' : ''),
+        };
+      });
+      return {
+        name: p.name,
+        sub: p.sub,
+        fields,
+        pressed: on ? 'true' : 'false',
+        pick: () => this.setState({ park: i }),
+        style: "display:flex;align-items:center;gap:12px;width:100%;padding:12px 14px;border-radius:12px;cursor:pointer;font-family:'Archivo',sans-serif;color:#fff;" + (on ? 'background:#123866;border:1.5px solid #23A8E0;' : 'background:#0F2A4D;border:1.5px solid rgba(132,205,238,0.15);'),
+        pinStyle: 'width:34px;height:34px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:16px;flex:none;' + (on ? 'background:#23A8E0;color:#051F3D;' : 'background:rgba(132,205,238,0.12);color:#84CDEE;'),
+      };
+    });
+
+    const liveCount = PARKS.reduce((n, p) => n + p.game.filter(g => g[0] === 'live').length, 0);
+    const seg = "font-family:'Archivo',sans-serif;font-weight:700;font-size:12px;padding:7px 12px;border-radius:7px;cursor:pointer;border:none;";
+
+    const FAQS = [
+      { q: 'Do we need staff to run the cameras?', a: 'No. Varsity Hype installs and manages everything, and games stream automatically. Your staff keeps running programs the way they do today.' },
+      { q: 'Can one system cover multiple parks?', a: 'Yes. We plan coverage across your sites, and every park and field is managed together — so your whole department works from one platform.' },
+      { q: 'Can the cameras help after hours?', a: 'Yes. Outside of game time, cameras can switch to a 24/7 surveillance mode for administrators, giving your team visibility into your fields after hours.' },
+      { q: 'Will residents see our department’s brand?', a: 'Yes. With white-label branding, families watch on a platform with your department’s name and look — not a third-party brand.' },
+      { q: 'How can our department earn revenue?', a: 'Run pay-per-view for tournaments you host, offer replay packages to families, and feature local sponsors on your broadcasts. We’ll walk through the partnership options during your demo.' },
+    ];
+
+    return {
+      modeSub: game ? 'SATURDAY · 3 PARKS · ' + liveCount + ' FIELDS LIVE' : 'AFTER HOURS · SURVEILLANCE MODE',
+      modes: [{ key: 'game', label: 'Game day' }, { key: 'watch', label: 'After hours' }].map(m => ({
+        ...m,
+        pressed: this.state.mode === m.key ? 'true' : 'false',
+        style: seg + (this.state.mode === m.key ? 'background:#23A8E0;color:#051F3D;' : 'background:transparent;color:#C5D5E6;'),
+        pick: () => this.setState({ mode: m.key }),
+      })),
+      parks,
+      sel: parks[sel],
+      challenges: [
+        { num: '01', title: 'Limited staff & budgets', body: 'Fields spread across town, a small team, and every new initiative competing for funding.' },
+        { num: '02', title: 'Community demand for access', body: 'Residents expect to watch — and expect transparency in how public facilities are used.' },
+        { num: '03', title: 'Inconsistent event coverage', body: 'Some games get filmed by a parent on a phone; most don’t get filmed at all.' },
+        { num: '04', title: 'Safety & after-hours monitoring', body: 'Limited visibility into parks once programs end for the day.' },
+        { num: '05', title: 'No standard across parks', body: 'Different sites, different equipment, no single system to manage it all.' },
+      ],
+      solution: [
+        { icon: '▣', title: 'One standardized program', body: 'A cost-effective, consistent system across every park — the same cameras, platform and experience everywhere.', href: '', cta: '' },
+        { icon: '▶', title: 'Live & on-demand for families', body: 'Every rec game and tournament streams live, then lands on demand the moment it ends.', href: 'Live-Stream.dc.html', cta: 'Live Stream' },
+        { icon: '⚙', title: 'Hands-off install & support', body: 'We install, monitor and maintain everything. Your staff keeps running programs.', href: '', cta: '' },
+        { icon: '◐', title: 'Remote camera access for admins', body: 'Check any field from anywhere — including 24/7 surveillance mode after hours.', href: '', cta: '' },
+        { icon: '⊕', title: 'Easy expansion across parks', body: 'Start with one park and add sites and fields as your program grows.', href: '', cta: '' },
+        { icon: '▦', title: 'Rec league management', body: 'Seasons, schedules, rosters and messaging in the same app families use to watch.', href: 'Team-Management.dc.html', cta: 'Team Management' },
+      ],
+      streams: [
+        { icon: '▶', title: 'Pay-per-view tournaments', body: 'Sell access to the tournaments and showcases you host.' },
+        { icon: '↺', title: 'Replay packages', body: 'Families purchase full-game replays of the games they care about.' },
+        { icon: '◆', title: 'Local sponsorships', body: 'Give local businesses a place on every broadcast across your parks.' },
+        { icon: '⚑', title: 'Attract more events', body: 'Streaming-ready fields make your parks a stronger choice for tournament organizers.' },
+      ],
+      faqs: FAQS.map((x, i) => {
+        const open = this.state.faq === i;
+        return { ...x, open, expanded: open ? 'true' : 'false', sign: open ? '−' : '+', toggle: () => this.setState({ faq: open ? -1 : i }) };
+      }),
+    };
+  }
+}
+</script>
+</body>
+</html>
