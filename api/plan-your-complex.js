@@ -11,7 +11,11 @@
 //
 //   LEAD_WEBHOOK_URL   Optional: POSTs the lead as JSON to Slack / Zapier / Make / HubSpot / Airtable, etc.
 //
+//   CONFIRMATION_EMAILS Optional: set to "off" to stop the automatic "we got your request" email to the submitter
+//
 //   ALLOWED_ORIGIN     Optional: e.g. https://www.varsityhype.com — rejects posts from other sites
+
+const { sendConfirmation } = require('./_confirmation');
 
 const MAX_LEN = { fullName: 120, phone: 40, email: 200, complexName: 160, location: 160, notes: 4000 };
 
@@ -139,6 +143,16 @@ module.exports = async function handler(req, res) {
     if (!delivered) {
       console.error('[plan-your-complex] No delivery method succeeded — check environment variables.');
       return res.status(502).json({ ok: false, error: 'Delivery failed' });
+    }
+    // Confirmation email to the person who submitted. A failure here never fails the request:
+    // their lead is already with the team.
+    try {
+      await sendConfirmation({
+        to: lead.email, fullName: lead.fullName, noun: 'complex',
+        summary: [['Complex', lead.complexName], ['Location', lead.location], ['Fields', String(lead.fieldCount)], ['Phone', lead.phone], ['Notes', lead.notes]],
+      });
+    } catch (e) {
+      console.error('[plan-your-complex] confirmation email failed', e);
     }
     return res.status(200).json({ ok: true });
   } catch (err) {
