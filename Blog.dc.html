@@ -113,7 +113,8 @@
     </div>
   </section>
 
-  <!-- ===== SERIES BAND ===== -->
+  <!-- ===== SERIES BAND (hidden while Hype Minute & Behind the Hype are archived; set showSeries: true to bring back) ===== -->
+  <sc-if value="{{ showSeries }}" hint-placeholder-val="{{ false }}">
   <section style="padding:0 clamp(18px,5vw,64px) clamp(56px,8vw,96px);background:#fff;">
     <div style="max-width:1180px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;">
       <a href="#articles" onClick="{{ pickHypeMinute }}" style="text-align:left;cursor:pointer;font-family:'Archivo',sans-serif;background:#051F3D;color:#fff;border:none;border-radius:20px;padding:30px;display:flex;flex-direction:column;gap:10px;">
@@ -130,6 +131,7 @@
       </a>
     </div>
   </section>
+  </sc-if>
 
   <!-- ===== CTA ===== -->
   <section style="padding:clamp(56px,8vw,96px) clamp(18px,5vw,64px);background:#F4F7FA;border-top:1px solid #E4EAF1;">
@@ -159,8 +161,8 @@ class Component extends DCLogic {
     ];
     const catLabel = Object.fromEntries(CATS.map(c => [c.key, c.label]));
     const base = 'https://www.varsityhype.com/post/';
-    // Cover images from each post on the current Wix site (16:9 crops via Wix's image service).
-    // TODO before cancelling Wix: download these and move them into assets/.
+    // Archived posts (archived: true) stay in this list but are hidden from the blog.
+    // They still point at Wix covers; move those into assets/blog/ before bringing a post back.
     const wix = (id) => 'https://static.wixstatic.com/media/' + id + '/v1/fill/w_1200,h_675,al_c,q_85/' + id;
     const POSTS = [
       { cat: 'news', date: 'Apr 29, 2026', img: 'assets/blog/publix-sports-park.jpg', series: '',
@@ -183,15 +185,15 @@ class Component extends DCLogic {
         title: 'Why Every Youth Sports League Should Be Live-streaming Games',
         excerpt: 'Streaming lets families and relatives who can’t make it to the field still watch every game.',
         url: base + 'why-every-youth-sports-league-should-be-live-streaming-games' },
-      { cat: 'tech', date: 'Jun 26, 2025', img: wix('f30e32_f121040655df46ae870f7e74962caab5~mv2.jpeg'), series: 'HYPE MINUTE',
+      { cat: 'tech', date: 'Jun 26, 2025', img: wix('f30e32_f121040655df46ae870f7e74962caab5~mv2.jpeg'), archived: true, series: 'HYPE MINUTE',
         title: 'Hype Minute: Big Field, Small Budget? We’ve Got a Camera for That.',
         excerpt: 'Camera options for every budget and field size.',
         url: base + 'hype-minute-big-field-small-budget-we-ve-got-a-camera-for-that' },
-      { cat: 'tech', date: 'Jun 19, 2025', img: wix('d0a8e4173846447b82803dcd0299e216.jpg'), series: 'HYPE MINUTE',
+      { cat: 'tech', date: 'Jun 19, 2025', img: wix('d0a8e4173846447b82803dcd0299e216.jpg'), archived: true, series: 'HYPE MINUTE',
         title: 'Hype Minute: No Internet? No Problem.',
         excerpt: 'A streaming setup that works at fields with no internet access.',
         url: base + 'hype-minute-no-internet-no-problem' },
-      { cat: 'company', date: 'Jun 3, 2025', img: wix('f30e32_a1a6ed832d2749f49f1fe436533c9e6a~mv2.jpeg'), series: 'BEHIND THE HYPE',
+      { cat: 'company', date: 'Jun 3, 2025', img: wix('f30e32_a1a6ed832d2749f49f1fe436533c9e6a~mv2.jpeg'), archived: true, series: 'BEHIND THE HYPE',
         title: 'Introducing: Behind the Hype',
         excerpt: 'Kicking off a series on how Varsity Hype started and how it’s growing.',
         url: base + 'introducing-behind-the-hype' },
@@ -203,7 +205,7 @@ class Component extends DCLogic {
         title: 'Varsity Hype Acquires Leading Live Streaming Company',
         excerpt: 'Varsity Hype acquires Sports Channel Media and Your Game Cam.',
         url: base + 'varsity-hype-acquires-leading-live-streaming-company' },
-    ].map(p => ({ ...p, catLabel: catLabel[p.cat] }));
+    ].filter(p => !p.archived).map(p => ({ ...p, catLabel: catLabel[p.cat] }));
 
     const { cat, q } = this.state;
     const query = q.trim().toLowerCase();
@@ -225,6 +227,7 @@ class Component extends DCLogic {
       posts: list,
       hasResults: list.length > 0,
       noResults: list.length === 0,
+      showSeries: false,
       resultLabel: (cat === 'hype' ? 'Hype Minute · ' : cat === 'behind' ? 'Behind the Hype · ' : '') + (filtering ? match.length : POSTS.length) + (((filtering ? match.length : POSTS.length) === 1) ? ' article' : ' articles'),
       pickHypeMinute: () => this.setState({ cat: 'hype', q: '' }),
       pickBehind: () => this.setState({ cat: 'behind', q: '' }),

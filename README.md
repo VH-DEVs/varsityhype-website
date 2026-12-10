@@ -43,7 +43,7 @@ Or, for the pages only: `python3 -m http.server` and open `/Home.dc.html`.
 ## To do before launch
 
 - [ ] **Replace placeholder images:** `assets/hero-field.png` (temporarily a softball frame) and `assets/web-platform.png` (a blank placeholder). The originals are in the design project but were too large to export.
-- [ ] **Rehost blog cover images:** `Blog.dc.html` hotlinks them from `static.wixstatic.com` (see the `wix()` helper). They'll break when the Wix site is cancelled. Download them into `assets/blog/` and update the paths.
+- [x] Blog covers are hosted in `assets/blog/`. Three posts (Hype Minute ×2, Behind the Hype) are archived in `Blog.dc.html` (`archived: true`); move their covers into `assets/blog/` before un-archiving, and set `showSeries: true` to bring back the series band.
 - [ ] **White Label example:** fill in the real Fort Worth Country Day details (colors, URL) in the `EXAMPLE` and `BRANDS` blocks of `White-Label.dc.html`.
 - [ ] **Confirm stats:** the site uses 1M+ / 3,000+ / 550+. The old app page said 4M+ / 5,000+ / 800+.
 - [ ] **SEO (optional):** pages render client-side. Consider prerendering later if search ranking matters.
