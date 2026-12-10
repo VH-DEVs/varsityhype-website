@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>White Label — Varsity Hype</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{background:#fff;font-family:'Archivo',sans-serif;-webkit-font-smoothing:antialiased;color:#0B1A2B;}
+  a{text-decoration:none;color:inherit;}
+  ::selection{background:#23A8E0;color:#051F3D;}
+  @keyframes vhpulse{0%,100%{opacity:1;}50%{opacity:0.35;}}
+</style>
+</helmet>
+
+<div data-screen-label="White Label" style="font-family:'Archivo',sans-serif;background:#fff;overflow-x:hidden;">
+  <dc-import name="Nav" active="solutions" hint-size="100%,72px" style="position:sticky;top:0;z-index:50;"></dc-import>
+
+  <!-- ===== HERO ===== -->
+  <section style="background:linear-gradient(180deg,#051F3D 0%,#082a51 100%);color:#fff;padding:clamp(56px,7vw,96px) clamp(18px,5vw,64px) clamp(56px,7vw,88px);position:relative;overflow:hidden;">
+    <div aria-hidden="true" style="position:absolute;top:-160px;right:-120px;width:560px;height:560px;border:1px solid rgba(132,205,238,0.14);border-radius:50%;"></div>
+    <div style="max-width:1180px;margin:0 auto;position:relative;display:flex;flex-wrap:wrap;gap:clamp(32px,5vw,64px);align-items:center;">
+      <div style="flex:1 1 400px;min-width:300px;">
+        <div style="display:inline-flex;align-items:center;gap:8px;background:rgba(132,205,238,0.12);border:1px solid rgba(132,205,238,0.3);border-radius:999px;padding:7px 14px;margin-bottom:22px;">
+          <span style="width:7px;height:7px;border-radius:50%;background:#23A8E0;"></span>
+          <span style="font-family:'Space Mono',monospace;font-size:11px;letter-spacing:0.14em;text-transform:uppercase;color:#84CDEE;">Solutions · White Label</span>
+        </div>
+        <h1 style="font-weight:800;font-size:clamp(40px,6vw,72px);line-height:0.96;letter-spacing:-0.015em;text-transform:uppercase;margin:0 0 24px;">Your brand.<br><span style="color:#23A8E0;">Our streaming.</span></h1>
+        <p style="font-size:clamp(17px,1.6vw,20px);line-height:1.55;color:#C5D5E6;max-width:520px;margin:0 0 34px;">Give your fans a streaming home that looks and feels like you. We run the cameras, the streams and the pay-per-view behind the scenes. Your school, complex or league gets the spotlight.</p>
+        <div style="display:flex;gap:14px;flex-wrap:wrap;">
+          <a href="Contact.dc.html" style="background:#23A8E0;color:#051F3D;font-weight:700;font-size:16px;padding:16px 30px;border-radius:12px;" style-hover="filter:brightness(1.07);">Book a Demo</a>
+          <a href="#example" style="border:1.5px solid rgba(132,205,238,0.45);color:#fff;font-weight:700;font-size:16px;padding:16px 30px;border-radius:12px;" style-hover="background:rgba(132,205,238,0.1);">See an example</a>
+        </div>
+      </div>
+
+      <!-- hero visual: branded watch site in a browser frame, with brand switcher -->
+      <div style="flex:1 1 480px;min-width:300px;">
+        <div role="group" aria-label="Preview a brand" style="display:flex;gap:6px;justify-content:center;margin-bottom:14px;">
+          <sc-for list="{{ brandBtns }}" as="b" hint-placeholder-count="2">
+            <button type="button" onClick="{{ b.pick }}" aria-pressed="{{ b.pressed }}" style="{{ b.style }}">{{ b.label }}</button>
+          </sc-for>
+        </div>
+        <div style="background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 40px 80px -24px rgba(0,0,0,0.6);">
+          <!-- browser chrome -->
+          <div style="background:#E9EEF3;padding:10px 14px;display:flex;align-items:center;gap:10px;">
+            <span aria-hidden="true" style="display:flex;gap:6px;"><span style="width:10px;height:10px;border-radius:50%;background:#F26B5E;"></span><span style="width:10px;height:10px;border-radius:50%;background:#F5BF4F;"></span><span style="width:10px;height:10px;border-radius:50%;background:#5FC454;"></span></span>
+            <span style="flex:1;min-width:0;background:#fff;border-radius:7px;padding:6px 12px;font-family:'Space Mono',monospace;font-size:11px;color:#51606F;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">🔒 {{ brand.domain }}</span>
+          </div>
+          <!-- branded header -->
+          <div style="{{ brand.headerStyle }}">
+            <span aria-hidden="true" style="{{ brand.markStyle }}">{{ brand.mark }}</span>
+            <div style="flex:1;min-width:0;">
+              <div style="font-weight:800;font-size:18px;line-height:1.1;">{{ brand.name }}</div>
+              <div style="font-family:'Space Mono',monospace;font-size:10px;letter-spacing:0.1em;opacity:0.8;">{{ brand.tagline }}</div>
+            </div>
+            <span style="{{ brand.ctaStyle }}">Get a pass</span>
+          </div>
+          <div style="padding:14px;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:12px;">
+            <!-- live player -->
+            <div style="position:relative;border-radius:10px;overflow:hidden;aspect-ratio:16/10;background:#0B1A2B;">
+              <img src="{{ brand.frame }}" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;">
+              <span style="position:absolute;top:8px;left:8px;display:flex;align-items:center;gap:5px;font-family:'Space Mono',monospace;font-size:9px;font-weight:700;color:#fff;background:#E11D2E;padding:3px 7px;border-radius:5px;"><span style="width:5px;height:5px;border-radius:50%;background:#fff;animation:vhpulse 1.4s infinite;"></span>LIVE</span>
+              <span style="{{ brand.bugStyle }}">{{ brand.bug }}</span>
+            </div>
+            <!-- schedule + pass -->
+            <div style="display:flex;flex-direction:column;gap:8px;min-width:0;">
+              <div style="font-family:'Space Mono',monospace;font-size:9px;letter-spacing:0.12em;color:#51606F;">THIS WEEK</div>
+              <sc-for list="{{ brand.games }}" as="g" hint-placeholder-count="3">
+                <div style="display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid #EEF2F6;">
+                  <div style="flex:1;min-width:0;"><div style="font-weight:700;font-size:12px;color:#0B1A2B;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">{{ g.title }}</div><div style="font-size:10px;color:#51606F;">{{ g.when }}</div></div>
+                  <span style="{{ g.badgeStyle }}">{{ g.badge }}</span>
+                </div>
+              </sc-for>
+              <div style="{{ brand.passStyle }}">
+                <div style="font-family:'Space Mono',monospace;font-size:9px;letter-spacing:0.12em;opacity:0.8;">SEASON PASS</div>
+                <div style="font-weight:800;font-size:13px;line-height:1.2;">{{ brand.pass }}</div>
+              </div>
+            </div>
+          </div>
+          <div style="padding:8px 14px 12px;font-family:'Space Mono',monospace;font-size:9px;letter-spacing:0.1em;color:#8A97A5;text-align:right;">POWERED BY VARSITY HYPE</div>
+        </div>
+        <div style="font-family:'Space Mono',monospace;font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:#84CDEE;margin-top:12px;text-align:center;">Same platform, your look. Switch brands to compare.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== WHAT'S YOURS ===== -->
+  <section style="padding:clamp(56px,8vw,104px) clamp(18px,5vw,64px);background:#fff;">
+    <div style="max-width:1180px;margin:0 auto;">
+      <div style="max-width:720px;margin-bottom:clamp(32px,4vw,48px);">
+        <div style="font-family:'Space Mono',monospace;font-size:12px;letter-spacing:0.22em;text-transform:uppercase;color:#1175BC;margin-bottom:18px;">What carries your name</div>
+        <h2 style="font-weight:800;font-size:clamp(28px,4vw,46px);line-height:1.02;letter-spacing:-0.01em;color:#051F3D;text-transform:uppercase;margin:0 0 18px;">Your fans see you. Not us.</h2>
+        <p style="font-size:clamp(16px,1.5vw,19px);line-height:1.6;color:#51606F;margin:0;">Your program has built its brand for years. Your streams should carry it too, from the first click to the final out.</p>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px;">
+        <sc-for list="{{ pillars }}" as="p" hint-placeholder-count="6">
+          <div style="background:#F4F7FA;border:1px solid #E4EAF1;border-radius:18px;padding:28px;display:flex;flex-direction:column;gap:12px;">
+            <span aria-hidden="true" style="width:48px;height:48px;border-radius:12px;background:#051F3D;color:#23A8E0;display:flex;align-items:center;justify-content:center;font-size:21px;">{{ p.icon }}</span>
+            <h3 style="font-weight:800;font-size:21px;color:#051F3D;margin:6px 0 0;text-transform:uppercase;">{{ p.title }}</h3>
+            <p style="font-size:15px;line-height:1.6;color:#51606F;margin:0;">{{ p.body }}</p>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== EXAMPLE: FWCD ===== -->
+  <section id="example" style="padding:clamp(56px,8vw,104px) clamp(18px,5vw,64px);background:#051F3D;color:#fff;scroll-margin-top:80px;">
+    <div style="max-width:1180px;margin:0 auto;display:flex;flex-wrap:wrap;gap:clamp(32px,5vw,64px);align-items:center;">
+      <div style="flex:1 1 440px;min-width:290px;">
+        <div style="font-family:'Space Mono',monospace;font-size:12px;letter-spacing:0.22em;text-transform:uppercase;color:#23A8E0;margin-bottom:18px;">Example · {{ ex.school }}</div>
+        <h2 style="font-weight:800;font-size:clamp(28px,4vw,46px);line-height:1.02;letter-spacing:-0.01em;text-transform:uppercase;margin:0 0 18px;">{{ ex.headline }}</h2>
+        <p style="font-size:17px;line-height:1.65;color:#C5D5E6;margin:0 0 26px;">{{ ex.summary }}</p>
+        <div style="display:flex;flex-direction:column;gap:12px;margin-bottom:28px;">
+          <sc-for list="{{ ex.points }}" as="pt" hint-placeholder-count="4">
+            <div style="display:flex;gap:12px;align-items:flex-start;">
+              <span aria-hidden="true" style="flex:none;width:24px;height:24px;border-radius:50%;background:#23A8E0;color:#051F3D;font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center;margin-top:1px;">✓</span>
+              <span style="font-size:16px;line-height:1.55;color:#fff;">{{ pt }}</span>
+            </div>
+          </sc-for>
+        </div>
+        <sc-if value="{{ ex.hasLink }}" hint-placeholder-val="{{ false }}">
+          <a href="{{ ex.url }}" target="_blank" rel="noopener" style="display:inline-block;border:1.5px solid rgba(132,205,238,0.45);color:#fff;font-weight:700;font-size:15px;padding:13px 22px;border-radius:10px;" style-hover="background:rgba(132,205,238,0.1);">Visit the {{ ex.short }} site →</a>
+        </sc-if>
+      </div>
+      <div style="flex:1 1 420px;min-width:290px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;">
+        <sc-for list="{{ ex.facts }}" as="f" hint-placeholder-count="4">
+          <div style="background:#0B2647;border:1px solid rgba(132,205,238,0.18);border-radius:16px;padding:22px;">
+            <div style="font-family:'Space Mono',monospace;font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:#84CDEE;margin-bottom:8px;">{{ f.label }}</div>
+            <div style="font-weight:800;font-size:clamp(18px,2vw,22px);line-height:1.2;">{{ f.value }}</div>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== HOW IT WORKS ===== -->
+  <section style="padding:clamp(56px,8vw,104px) clamp(18px,5vw,64px);background:#fff;">
+    <div style="max-width:1180px;margin:0 auto;">
+      <div style="text-align:center;max-width:720px;margin:0 auto clamp(32px,4vw,48px);">
+        <div style="font-family:'Space Mono',monospace;font-size:12px;letter-spacing:0.22em;text-transform:uppercase;color:#1175BC;margin-bottom:18px;">How it works</div>
+        <h2 style="font-weight:800;font-size:clamp(28px,4vw,46px);line-height:1.02;letter-spacing:-0.01em;color:#051F3D;text-transform:uppercase;margin:0;">From kickoff call to game day.</h2>
+      </div>
+      <ol style="list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;">
+        <sc-for list="{{ steps }}" as="s" hint-placeholder-count="4">
+          <li style="background:#F4F7FA;border:1px solid #E4EAF1;border-radius:18px;padding:26px;display:flex;flex-direction:column;gap:10px;">
+            <span style="font-weight:800;font-size:32px;line-height:1;color:#1175BC;">{{ s.num }}</span>
+            <h3 style="font-weight:800;font-size:19px;color:#051F3D;margin:0;text-transform:uppercase;">{{ s.title }}</h3>
+            <p style="font-size:15px;line-height:1.6;color:#51606F;margin:0;">{{ s.body }}</p>
+          </li>
+        </sc-for>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ===== WHO IT'S FOR ===== -->
+  <section style="padding:0 clamp(18px,5vw,64px) clamp(56px,8vw,104px);background:#fff;">
+    <div style="max-width:1180px;margin:0 auto;background:#F4F7FA;border:1px solid #E4EAF1;border-radius:22px;padding:clamp(28px,5vw,52px);">
+      <div style="text-align:center;max-width:720px;margin:0 auto clamp(28px,4vw,40px);">
+        <div style="font-family:'Space Mono',monospace;font-size:12px;letter-spacing:0.22em;text-transform:uppercase;color:#1175BC;margin-bottom:16px;">Built for organizations with a following</div>
+        <h2 style="font-weight:800;font-size:clamp(26px,3.4vw,40px);line-height:1.04;color:#051F3D;text-transform:uppercase;margin:0;">Who goes white label?</h2>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;">
+        <sc-for list="{{ audiences }}" as="a" hint-placeholder-count="3">
+          <a href="{{ a.url }}" style="background:#fff;border:1px solid #E4EAF1;border-radius:16px;padding:24px;display:flex;flex-direction:column;gap:8px;" style-hover="border-color:#1175BC;">
+            <h3 style="font-weight:800;font-size:19px;color:#051F3D;margin:0;text-transform:uppercase;">{{ a.title }}</h3>
+            <p style="font-size:15px;line-height:1.55;color:#51606F;margin:0;flex:1;">{{ a.body }}</p>
+            <span style="font-weight:700;font-size:14px;color:#1175BC;">{{ a.link }} →</span>
+          </a>
+        </sc-for>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FAQ ===== -->
+  <section style="padding:clamp(56px,8vw,96px) clamp(18px,5vw,64px);background:#F4F7FA;border-top:1px solid #E4EAF1;">
+    <div style="max-width:880px;margin:0 auto;">
+      <div style="text-align:center;margin-bottom:clamp(28px,4vw,40px);">
+        <div style="font-family:'Space Mono',monospace;font-size:12px;letter-spacing:0.22em;text-transform:uppercase;color:#1175BC;margin-bottom:18px;">Questions</div>
+        <h2 style="font-weight:800;font-size:clamp(28px,4vw,44px);line-height:1.02;letter-spacing:-0.01em;color:#051F3D;text-transform:uppercase;margin:0;">White label FAQ</h2>
+      </div>
+      <div style="border-top:1px solid #D5DEE8;">
+        <sc-for list="{{ faqs }}" as="q" hint-placeholder-count="5">
+          <div style="border-bottom:1px solid #D5DEE8;">
+            <button type="button" onClick="{{ q.toggle }}" aria-expanded="{{ q.expanded }}" style="width:100%;display:flex;align-items:center;justify-content:space-between;gap:16px;background:none;border:none;cursor:pointer;text-align:left;padding:22px 4px;font-family:'Archivo',sans-serif;font-weight:700;font-size:18px;color:#051F3D;">
+              <span>{{ q.q }}</span>
+              <span aria-hidden="true" style="flex:none;width:30px;height:30px;border-radius:50%;background:#fff;border:1px solid #E4EAF1;color:#1175BC;display:flex;align-items:center;justify-content:center;font-size:18px;">{{ q.sign }}</span>
+            </button>
+            <sc-if value="{{ q.open }}" hint-placeholder-val="{{ false }}">
+              <p style="margin:0;padding:0 4px 22px;font-size:16px;line-height:1.65;color:#51606F;max-width:720px;">{{ q.a }}</p>
+            </sc-if>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CTA ===== -->
+  <section style="padding:clamp(56px,8vw,96px) clamp(18px,5vw,64px);background:linear-gradient(180deg,#082a51 0%,#051F3D 100%);color:#fff;text-align:center;">
+    <div style="max-width:760px;margin:0 auto;">
+      <h2 style="font-weight:800;font-size:clamp(30px,4.4vw,52px);line-height:1;letter-spacing:-0.01em;text-transform:uppercase;margin:0 0 18px;">Put your name <span style="color:#23A8E0;">on every stream.</span></h2>
+      <p style="font-size:18px;line-height:1.6;color:#C5D5E6;margin:0 0 32px;">Tell us about your program and we'll show you what your own branded watch site could look like.</p>
+      <a href="Contact.dc.html" style="display:inline-block;background:#23A8E0;color:#051F3D;font-weight:700;font-size:16px;padding:16px 32px;border-radius:12px;" style-hover="filter:brightness(1.07);">Book a Demo</a>
+    </div>
+  </section>
+
+  <dc-import name="Footer" hint-size="100%,460px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{ "$preview": { "width": 1280, "height": 4600 } }'>
+class Component extends DCLogic {
+  state = { brand: 0, faq: 0 };
+
+  renderVals() {
+    // ---- EXAMPLE CLIENT: edit these to match the real Fort Worth Country Day build ----
+    // TODO(Jorge): confirm colors, domain, sports, and add the live URL.
+    const EXAMPLE = {
+      school: 'Fort Worth Country Day',
+      short: 'FWCD',
+      url: '', // e.g. 'https://…' — the "Visit the site" button appears once this is filled in
+      headline: 'Falcons athletics, on a site of their own.',
+      summary: 'We built Fort Worth Country Day a streaming site that carries the Falcons name and colors. Families get one familiar place to watch games live and catch replays, and Varsity Hype runs everything behind it.',
+      points: [
+        'Falcons branding across the watch site, passes and stream',
+        'Live games and replays in one place for Falcons families',
+        'Pay-per-view and replay packages sold under the school’s name',
+        'Cameras, streaming and support handled by Varsity Hype',
+      ],
+      facts: [
+        { label: 'Client', value: 'Fort Worth Country Day' },
+        { label: 'Location', value: 'Fort Worth, TX' },
+        { label: 'Type', value: 'Private school athletics' },
+        { label: 'Delivered', value: 'Branded watch site + passes' },
+      ],
+    };
+
+    const BRANDS = [
+      {
+        label: 'Fort Worth Country Day',
+        domain: 'falcons.example.org',
+        name: 'Falcons Live',
+        tagline: 'FORT WORTH COUNTRY DAY ATHLETICS',
+        mark: 'F', primary: '#B3122E', dark: '#1B1B1F', accent: '#FFFFFF',
+        frame: 'assets/wl-example-football.jpg',
+        bug: 'FWCD 14 · 7 Q3',
+        games: [
+          { title: 'Varsity Football', when: 'Fri · 7:00 PM', live: true },
+          { title: 'Girls Volleyball', when: 'Sat · 11:00 AM' },
+          { title: 'Field Hockey', when: 'Mon · 4:30 PM' },
+        ],
+        pass: 'Falcons Fall Season Pass',
+      },
+      {
+        label: 'Your brand',
+        domain: 'watch.yourprogram.com',
+        name: 'Your Program Live',
+        tagline: 'YOUR LOGO · YOUR COLORS',
+        mark: 'Y', primary: '#1F7A4D', dark: '#0F2A1E', accent: '#F5C542',
+        frame: 'assets/wl-example-softball.jpg',
+        bug: 'HOME 3 · 2 ▲5',
+        games: [
+          { title: 'Spring Showcase', when: 'Sat · 9:00 AM', live: true },
+          { title: '14U Pool Play', when: 'Sat · 1:30 PM' },
+          { title: 'Championship', when: 'Sun · 4:00 PM' },
+        ],
+        pass: 'Tournament Weekend Pass',
+      },
+    ];
+
+    const b = BRANDS[this.state.brand];
+    const badge = "font-family:'Space Mono',monospace;font-size:8px;font-weight:700;letter-spacing:0.06em;padding:3px 6px;border-radius:4px;flex:none;";
+    const brand = {
+      ...b,
+      headerStyle: `background:${b.dark};color:#fff;padding:14px 16px;display:flex;align-items:center;gap:12px;border-bottom:3px solid ${b.primary};`,
+      markStyle: `width:38px;height:38px;border-radius:10px;background:${b.primary};color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:18px;flex:none;`,
+      ctaStyle: `background:${b.primary};color:#fff;font-weight:700;font-size:11px;padding:7px 11px;border-radius:7px;flex:none;`,
+      bugStyle: `position:absolute;bottom:8px;right:8px;font-family:'Space Mono',monospace;font-size:9px;font-weight:700;color:#fff;background:${b.dark};border-left:3px solid ${b.primary};padding:4px 7px;border-radius:4px;`,
+      passStyle: `margin-top:auto;background:${b.primary};color:#fff;border-radius:9px;padding:10px;`,
+      games: b.games.map(g => ({
+        ...g,
+        badge: g.live ? '● LIVE' : 'UPCOMING',
+        badgeStyle: badge + (g.live ? 'background:#E11D2E;color:#fff;' : `background:#F1F4F7;color:${b.dark};`),
+      })),
+    };
+
+    const pill = "font-family:'Archivo',sans-serif;font-weight:700;font-size:13px;padding:8px 14px;border-radius:999px;cursor:pointer;";
+
+    const FAQS = [
+      { q: 'What does white label include?', a: 'A streaming site in your organization’s name, logo and colors, with your own passes and replay packages. Varsity Hype still runs the cameras, streaming and support behind the scenes.' },
+      { q: 'Can we sell passes under our own name?', a: 'Yes. Pay-per-view and replay packages are offered under your brand, so families buy from you. We’ll walk through the setup and terms that fit your program on a call.' },
+      { q: 'Do we need our own camera crew or IT staff?', a: 'No. We install and manage the cameras and handle the streaming, just like our standard service. Your team focuses on the games.' },
+      { q: 'Can sponsors appear on our streams?', a: 'Yes. Sponsor logos can appear on your streams, which gives local businesses a reason to support your program.' },
+      { q: 'How do we get started?', a: 'Book a demo. We’ll learn about your program, show you an example branded site, and map out a plan for your venues and season.' },
+    ];
+
+    return {
+      brandBtns: BRANDS.map((x, i) => ({
+        label: x.label,
+        pressed: this.state.brand === i ? 'true' : 'false',
+        style: pill + (this.state.brand === i ? 'background:#23A8E0;color:#051F3D;border:1.5px solid #23A8E0;' : 'background:transparent;color:#C5D5E6;border:1.5px solid rgba(132,205,238,0.35);'),
+        pick: () => this.setState({ brand: i }),
+      })),
+      brand,
+      ex: { ...EXAMPLE, hasLink: !!EXAMPLE.url },
+      pillars: [
+        { icon: '◎', title: 'Your logo & colors', body: 'The watch site, passes and on-stream graphics all carry your identity, not ours.' },
+        { icon: '⌂', title: 'Your watch site', body: 'One branded home where your fans find every live game and replay.' },
+        { icon: '$', title: 'Your passes', body: 'Monetize events through PPV and replay packages offered in your name.' },
+        { icon: '★', title: 'Your sponsors', body: 'Put local partners in front of your audience on every stream.' },
+        { icon: '▶', title: 'Live & on demand', body: 'The same live streaming and replays our partners rely on, under your banner.' },
+        { icon: '⚙', title: 'We run it', body: 'Cameras, streaming, uptime and support stay with Varsity Hype. No crew needed.' },
+      ],
+      steps: [
+        { num: '01', title: 'Kickoff call', body: 'We learn about your program, your venues and how your fans watch today.' },
+        { num: '02', title: 'Share your brand', body: 'Send your logo, colors and the sports and events you want to feature.' },
+        { num: '03', title: 'We build it', body: 'We set up your branded watch site, passes and stream graphics, and you review it.' },
+        { num: '04', title: 'Go live', body: 'Your fans start watching under your name. We keep everything running.' },
+      ],
+      audiences: [
+        { title: 'Schools', body: 'Athletic departments that want every Friday night and Saturday morning streamed under the school banner.', link: 'Schools', url: 'Schools.dc.html' },
+        { title: 'Sport complexes', body: 'Facilities that run their own tournaments and want branded streaming and passes for every event.', link: 'Sport complexes', url: 'Sport-Complexes.dc.html' },
+        { title: 'Leagues', body: 'Leagues that want one branded home where every family follows every team.', link: 'Leagues', url: 'Leagues.dc.html' },
+      ],
+      faqs: FAQS.map((x, i) => {
+        const open = this.state.faq === i;
+        return { ...x, open, expanded: open ? 'true' : 'false', sign: open ? '−' : '+', toggle: () => this.setState({ faq: open ? -1 : i }) };
+      }),
+    };
+  }
+}
+</script>
+</body>
+</html>

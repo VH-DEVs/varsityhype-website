@@ -89,6 +89,10 @@
     {
       "source": "/download-varsityhypeapp",
       "destination": "/Download-App.dc.html"
+    },
+    {
+      "source": "/white-label",
+      "destination": "/White-Label.dc.html"
     }
   ],
   "redirects": [
@@ -116,16 +120,6 @@
       "source": "/contact-us",
       "destination": "/contact",
       "permanent": true
-    },
-    {
-      "source": "/White-Label.dc.html",
-      "destination": "/contact",
-      "permanent": false
-    },
-    {
-      "source": "/white-label",
-      "destination": "/contact",
-      "permanent": false
     }
   ],
   "headers": [

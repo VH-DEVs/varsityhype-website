@@ -11,12 +11,12 @@ Marketing site for [varsityhype.com](https://www.varsityhype.com). It's static p
 | URL | Page |
 |---|---|
 | `/` | Home |
-| `/live-stream`, `/on-demand`, `/team-management`, `/solutions` | Solutions |
+| `/live-stream`, `/on-demand`, `/team-management`, `/white-label`, `/solutions` | Solutions |
 | `/sports-complexes-live-streaming`, `/parks-and-rec-live-streaming`, `/school-sports-live-streaming`, `/league-live-streaming`, `/live-streaming-for-coaches`, `/varsityhype-athletes`, `/parents-and-fans-live-streaming` | Who it's for |
 | `/football`, `/lacrosse`, `/youth-baseball-live-streaming`, `/softball`, `/tennis-live-streaming` | Sports |
 | `/about-varsityhype`, `/contact`, `/blog`, `/learning-center`, `/download-varsityhypeapp` | Resources |
 
-Redirects: `/youth-sports-live-streaming-faq` → `/learning-center#faq`. White Label links go to `/contact` until that page exists.
+Redirects: `/youth-sports-live-streaming-faq` → `/learning-center#faq`.
 
 ## Deploy on Vercel
 
@@ -44,6 +44,6 @@ Or, for the pages only: `python3 -m http.server` and open `/Home.dc.html`.
 
 - [ ] **Replace placeholder images:** `assets/hero-field.png` (temporarily a softball frame) and `assets/web-platform.png` (a blank placeholder). The originals are in the design project but were too large to export.
 - [ ] **Rehost blog cover images:** `Blog.dc.html` hotlinks them from `static.wixstatic.com` (see the `wix()` helper). They'll break when the Wix site is cancelled. Download them into `assets/blog/` and update the paths.
-- [ ] **White Label page:** linked from the nav and some pages; it redirects to `/contact` for now.
+- [ ] **White Label example:** fill in the real Fort Worth Country Day details (colors, URL) in the `EXAMPLE` and `BRANDS` blocks of `White-Label.dc.html`.
 - [ ] **Confirm stats:** the site uses 1M+ / 3,000+ / 550+. The old app page said 4M+ / 5,000+ / 800+.
 - [ ] **SEO (optional):** pages render client-side. Consider prerendering later if search ranking matters.
