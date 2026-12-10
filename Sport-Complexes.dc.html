@@ -269,7 +269,7 @@
               </label>
               <!-- spam honeypot: hidden from people, filled by bots -->
               <div aria-hidden="true" style="position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden;">
-                <label>Website <input type="text" name="website" tabindex="-1" autocomplete="off" value="{{ v.website }}" onChange="{{ on.website }}"></label>
+                <label>Leave this field empty <input type="text" name="vh_trap" tabindex="-1" autocomplete="new-password" data-lpignore="true" data-1p-ignore="true" data-form-type="other" value="{{ v.website }}" onChange="{{ on.website }}"></label>
               </div>
             </fieldset>
 
@@ -376,7 +376,7 @@ class Component extends DCLogic {
           location: v.location.trim(),
           fieldCount: Number(v.fieldCount),
           notes: v.notes.trim(),
-          website: v.website, // honeypot
+          vh_trap: v.website, // honeypot
           source: 'sport-complexes/plan-your-complex',
           page: window.location.href,
         }),

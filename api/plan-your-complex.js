@@ -134,8 +134,12 @@ module.exports = async function handler(req, res) {
   }
   body = body || {};
 
-  // Honeypot: real people never fill the hidden "website" field. Pretend success for bots.
-  if (body.website) return res.status(200).json({ ok: true });
+  // Honeypot: real people never fill the hidden "vh_trap" field. Pretend success for bots, but log it
+  // so a false positive (e.g. a browser autofilling the field) shows up in Vercel's logs.
+  if (body.vh_trap) {
+    console.warn('[plan-your-complex] honeypot field was filled; treated as spam. email domain:', String(body.email || '').split('@')[1] || '?');
+    return res.status(200).json({ ok: true });
+  }
 
   const { lead, errors } = validate(body);
   if (Object.keys(errors).length) return res.status(422).json({ ok: false, errors });
