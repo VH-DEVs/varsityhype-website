@@ -10,6 +10,14 @@ function escapeHtml(s) {
   return String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 }
 
+// Where the logo image is served from. Vercel sets VERCEL_PROJECT_PRODUCTION_URL automatically
+// (your custom domain once it's connected, otherwise the .vercel.app address). SITE_URL overrides it.
+function siteUrl() {
+  if (process.env.SITE_URL) return process.env.SITE_URL.replace(/\/$/, '');
+  if (process.env.VERCEL_PROJECT_PRODUCTION_URL) return 'https://' + process.env.VERCEL_PROJECT_PRODUCTION_URL;
+  return 'https://www.varsityhype.com';
+}
+
 function firstNameOf(fullName) {
   return String(fullName || '').trim().split(/\s+/)[0] || 'there';
 }
@@ -30,8 +38,7 @@ function buildEmail({ fullName, noun, summary }) {
 <table width="100%" cellpadding="0" cellspacing="0" style="background:#F4F7FA;"><tr><td align="center" style="padding:32px 16px;">
 <table width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;background:#ffffff;border-radius:14px;overflow:hidden;">
   <tr><td style="background:${NAVY};padding:26px 32px;">
-    <span style="font:800 22px Arial Black,Arial,sans-serif;letter-spacing:1px;color:#ffffff;">VARSITY</span>
-    <span style="font:800 22px Arial Black,Arial,sans-serif;letter-spacing:1px;color:${BLUE};">&nbsp;HYPE</span>
+    <img src="${siteUrl()}/assets/email/logo.png" width="240" height="29" alt="VARSITY HYPE" style="display:block;border:0;outline:none;width:240px;height:auto;font:800 22px Arial Black,Arial,sans-serif;letter-spacing:1px;color:#ffffff;">
   </td></tr>
   <tr><td style="padding:32px 32px 8px;">
     <h1 style="margin:0 0 14px;font:800 24px Arial,sans-serif;color:${NAVY};text-transform:uppercase;">Thanks, ${first}!</h1>
@@ -86,4 +93,4 @@ async function sendConfirmation({ to, fullName, noun, summary }) {
   return true;
 }
 
-module.exports = { sendConfirmation, buildEmail };
+module.exports = { sendConfirmation, buildEmail, siteUrl };
