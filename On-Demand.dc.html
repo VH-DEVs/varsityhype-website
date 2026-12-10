@@ -39,35 +39,37 @@
         </div>
       </div>
 
-      <!-- hero visual: replay player with tagged timeline -->
-      <div style="flex:1 1 460px;min-width:300px;">
-        <div style="background:#0B1A2B;border:1px solid rgba(132,205,238,0.25);border-radius:20px;padding:12px;box-shadow:0 40px 80px -24px rgba(0,0,0,0.6);">
-          <div style="position:relative;border-radius:12px;overflow:hidden;aspect-ratio:16/9;background:#0d2c52;">
-            <img src="assets/hero-field.png" alt="Replay of a youth baseball game" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:{{ moment.pos }};">
-            <div aria-hidden="true" style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,31,61,0) 55%,rgba(5,31,61,0.75) 100%);"></div>
-            <span style="position:absolute;top:14px;left:14px;font-family:'Space Mono',monospace;font-size:11px;font-weight:700;letter-spacing:0.12em;color:#051F3D;background:#23A8E0;padding:6px 11px;border-radius:7px;">ON DEMAND</span>
-            <span style="position:absolute;top:14px;right:14px;font-family:'Space Mono',monospace;font-size:11px;color:#fff;background:rgba(5,31,61,0.8);padding:6px 10px;border-radius:7px;">Eagles vs Hawks · Full game</span>
-            <div style="position:absolute;left:16px;right:16px;bottom:14px;color:#fff;">
-              <div style="font-family:'Space Mono',monospace;font-size:11px;letter-spacing:0.1em;color:#84CDEE;margin-bottom:4px;">{{ moment.time }} · {{ moment.inning }}</div>
-              <div style="font-weight:800;font-size:clamp(16px,2vw,20px);">{{ moment.label }}</div>
-            </div>
+      <!-- hero visual: interactive tour of the real app -->
+      <div style="flex:1.2 1 520px;min-width:300px;">
+        <div role="tablist" aria-label="Library views" style="display:flex;gap:6px;margin-bottom:12px;flex-wrap:wrap;">
+          <sc-for list="{{ views }}" as="v" hint-placeholder-count="3">
+            <button type="button" role="tab" onClick="{{ v.pick }}" aria-selected="{{ v.pressed }}" style="{{ v.tabStyle }}"><span style="font-family:'Space Mono',monospace;font-size:10px;letter-spacing:0.12em;opacity:0.75;display:block;">{{ v.kicker }}</span>{{ v.label }}</button>
+          </sc-for>
+        </div>
+        <div style="background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 40px 80px -24px rgba(0,0,0,0.6);">
+          <div style="background:#E9EEF3;padding:9px 14px;display:flex;align-items:center;gap:10px;">
+            <span aria-hidden="true" style="display:flex;gap:6px;"><span style="width:9px;height:9px;border-radius:50%;background:#F26B5E;"></span><span style="width:9px;height:9px;border-radius:50%;background:#F5BF4F;"></span><span style="width:9px;height:9px;border-radius:50%;background:#5FC454;"></span></span>
+            <span style="flex:1;min-width:0;background:#fff;border-radius:7px;padding:5px 12px;font-family:'Space Mono',monospace;font-size:11px;color:#51606F;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">app.varsityhype.com · {{ view.where }}</span>
           </div>
-          <!-- timeline -->
-          <div style="padding:16px 6px 6px;">
-            <div style="position:relative;height:6px;background:rgba(132,205,238,0.2);border-radius:3px;margin:12px 0 18px;">
-              <div style="position:absolute;left:0;top:0;bottom:0;width:{{ moment.pct }};background:#23A8E0;border-radius:3px;"></div>
-              <sc-for list="{{ moments }}" as="m" hint-placeholder-count="5">
-                <button type="button" onClick="{{ m.pick }}" aria-label="Jump to {{ m.label }}" aria-pressed="{{ m.pressed }}" style="{{ m.markerStyle }}"></button>
-              </sc-for>
-            </div>
-            <div role="group" aria-label="Tagged moments" style="display:flex;flex-wrap:wrap;gap:6px;">
-              <sc-for list="{{ moments }}" as="m" hint-placeholder-count="5">
-                <button type="button" onClick="{{ m.pick }}" aria-pressed="{{ m.pressed }}" style="{{ m.chipStyle }}">{{ m.tag }}</button>
-              </sc-for>
-            </div>
+          <div style="position:relative;aspect-ratio:1400/1197;background:#F4F7FA;">
+            <img src="{{ view.img }}" alt="{{ view.alt }}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;">
+            <sc-for list="{{ view.spots }}" as="h" hint-placeholder-count="3">
+              <button type="button" onClick="{{ h.pick }}" onMouseEnter="{{ h.pick }}" aria-label="{{ h.title }}" aria-pressed="{{ h.pressed }}" style="{{ h.dotStyle }}">{{ h.num }}</button>
+            </sc-for>
           </div>
         </div>
-        <div style="font-family:'Space Mono',monospace;font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:#84CDEE;margin-top:12px;text-align:center;">Tagged moments — tap one to jump straight to the play</div>
+        <ol style="list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;">
+          <sc-for list="{{ view.spots }}" as="h" hint-placeholder-count="3">
+            <li><button type="button" onClick="{{ h.pick }}" onMouseEnter="{{ h.pick }}" aria-pressed="{{ h.pressed }}" style="{{ h.cardStyle }}">
+              <span style="{{ h.badgeStyle }}">{{ h.num }}</span>
+              <span style="display:flex;flex-direction:column;gap:2px;min-width:0;text-align:left;">
+                <span style="font-weight:700;font-size:14px;line-height:1.25;">{{ h.title }}</span>
+                <span style="font-size:12px;line-height:1.4;opacity:0.75;">{{ h.body }}</span>
+              </span>
+            </button></li>
+          </sc-for>
+        </ol>
+        <div style="font-family:'Space Mono',monospace;font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:#84CDEE;margin-top:12px;text-align:center;">The real Varsity Hype app — tap a view, then a number</div>
       </div>
     </div>
   </section>
@@ -224,11 +226,51 @@
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{ "$preview": { "width": 1280, "height": 5000 } }'>
 class Component extends DCLogic {
-  state = { moment: 1, tool: 0, audience: 0, faq: 0 };
+  state = { moment: 1, tool: 0, audience: 0, faq: 0, view: 0, spot: 0 };
 
   renderVals() {
     const yt = (id) => ({ url: 'https://youtu.be/' + id, thumb: 'https://i.ytimg.com/vi/' + id + '/hqdefault.jpg' });
 
+    const VIEWS = [
+      { kicker: 'FACILITY', label: 'Video vault', where: 'Bayou Nation Sports Complex', img: 'assets/od-vault.jpg',
+        alt: 'Video vault for Bayou Nation Sports Complex in the Varsity Hype app, with a field camera recording and saved clips',
+        spots: [
+          { x: 32.4, y: 60.3, title: 'Every game, recorded', body: 'Field cameras record automatically. No one has to press record.' },
+          { x: 48.9, y: 84.8, title: 'Clip any moment', body: 'Trim a highlight right from the player.' },
+          { x: 83.5, y: 44.4, title: 'Browse by date', body: 'Pull up any day’s recordings in seconds.' },
+          { x: 62, y: 68, title: 'Saved clips', body: 'Rename, download or share every clip.' },
+        ] },
+      { kicker: 'LEAGUE', label: 'Every team', where: 'Bellaire Little League', img: 'assets/od-league.jpg',
+        alt: 'Bellaire Little League page in the Varsity Hype app, showing divisions and teams',
+        spots: [
+          { x: 22.5, y: 34.5, title: 'League video library', body: 'Every game from every field in one place.' },
+          { x: 10.4, y: 46.7, title: 'Organized by division', body: 'From Tee Ball to the Texas League.' },
+          { x: 43.4, y: 53.6, title: 'A page for every team', body: 'Each team gets its own schedule and film.' },
+        ] },
+      { kicker: 'TEAM', label: 'Game film', where: 'AL Astros', img: 'assets/od-team.jpg',
+        alt: 'AL Astros team schedule in the Varsity Hype app, with Watch Footage buttons on past games',
+        spots: [
+          { x: 21, y: 54.1, title: 'Every past game', body: 'The season’s results, listed by date.' },
+          { x: 77.5, y: 71.2, title: 'Watch Footage', body: 'One tap from the schedule to the full game.' },
+          { x: 60.8, y: 34.5, title: 'Team media', body: 'Clips and highlights live with the team.' },
+        ] },
+    ];
+    const vi = Math.min(this.state.view, VIEWS.length - 1);
+    const V = VIEWS[vi];
+    const tabBase = "font-family:'Archivo',sans-serif;font-weight:700;font-size:14px;padding:9px 16px;border-radius:12px;cursor:pointer;text-align:left;line-height:1.2;";
+    const view = {
+      ...V,
+      spots: V.spots.map((h, i) => {
+        const on = i === this.state.spot;
+        return {
+          ...h, num: String(i + 1), pressed: on ? 'true' : 'false',
+          pick: () => this.setState({ spot: i }),
+          dotStyle: `position:absolute;left:${h.x}%;top:${h.y}%;transform:translate(-50%,-50%) scale(${on ? 1.15 : 1});width:28px;height:28px;border-radius:50%;border:2px solid #fff;cursor:pointer;font-family:'Archivo',sans-serif;font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center;transition:transform .15s,background .15s;` + (on ? 'background:#23A8E0;color:#051F3D;box-shadow:0 0 0 6px rgba(35,168,224,0.35),0 6px 16px rgba(0,0,0,0.35);' : 'background:#051F3D;color:#fff;box-shadow:0 4px 12px rgba(0,0,0,0.35);'),
+          cardStyle: "width:100%;height:100%;display:flex;gap:10px;align-items:flex-start;padding:11px 12px;border-radius:12px;cursor:pointer;font-family:'Archivo',sans-serif;" + (on ? 'background:#23A8E0;color:#051F3D;border:1px solid #23A8E0;' : 'background:rgba(132,205,238,0.08);color:#fff;border:1px solid rgba(132,205,238,0.22);'),
+          badgeStyle: 'flex:none;width:22px;height:22px;border-radius:50%;font-weight:800;font-size:12px;display:flex;align-items:center;justify-content:center;' + (on ? 'background:#051F3D;color:#fff;' : 'background:#23A8E0;color:#051F3D;'),
+        };
+      }),
+    };
     const MOMENTS = [
       { tag: 'Strikeout', label: 'Strikeout to end the 1st', time: '0:14:32', inning: 'Bottom 1st', pct: '12%', pos: '40% 50%' },
       { tag: 'Double', label: 'Line-drive double to the gap', time: '0:41:08', inning: 'Top 3rd', pct: '34%', pos: '55% 45%' },
@@ -287,6 +329,13 @@ class Component extends DCLogic {
     ];
 
     return {
+      views: VIEWS.map((x, i) => ({
+        kicker: x.kicker, label: x.label,
+        pressed: i === vi ? 'true' : 'false',
+        tabStyle: tabBase + (i === vi ? 'background:#23A8E0;color:#051F3D;border:1.5px solid #23A8E0;' : 'background:transparent;color:#C5D5E6;border:1.5px solid rgba(132,205,238,0.35);'),
+        pick: () => this.setState({ view: i, spot: 0 }),
+      })),
+      view,
       moment: m,
       moments: MOMENTS.map((x, i) => {
         const on = i === this.state.moment;
