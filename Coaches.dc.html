@@ -40,52 +40,15 @@
         </div>
       </div>
 
-      <!-- hero visual: film room / annotator -->
+      <!-- hero visual: coach photo -->
       <div style="flex:1.15 1 480px;min-width:300px;">
-        <div style="background:#0B1A2B;border:1px solid rgba(132,205,238,0.25);border-radius:20px;padding:12px;box-shadow:0 40px 80px -24px rgba(0,0,0,0.6);">
-          <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:4px 6px 12px;">
-            <span style="font-weight:800;font-size:15px;">Film Room · Eagles vs Hawks</span>
-            <span style="font-family:'Space Mono',monospace;font-size:10px;letter-spacing:0.1em;color:#051F3D;background:#23A8E0;border-radius:5px;padding:4px 8px;">ANNOTATOR</span>
-          </div>
-          <div style="position:relative;border-radius:12px;overflow:hidden;aspect-ratio:16/9;background:#0d2c52;">
-            <img src="assets/hero-field.png" alt="Game film frame: {{ play.title }}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:{{ play.pos }};">
-            <sc-if value="{{ play.isA }}" hint-placeholder-val="{{ true }}"><svg aria-hidden="true" viewBox="0 0 160 90" preserveAspectRatio="none" style="position:absolute;inset:0;width:100%;height:100%;">
-                <ellipse cx="52" cy="58" rx="10" ry="6" fill="none" stroke="#F2B33D" stroke-width="1.2"></ellipse>
-                <path d="M62 56 Q 88 38 112 40" fill="none" stroke="#F2B33D" stroke-width="1.2" stroke-dasharray="3 2"></path>
-                <path d="M108 37 L113 40 L108 43" fill="none" stroke="#F2B33D" stroke-width="1.2"></path>
-              </svg></sc-if>
-<sc-if value="{{ play.isB }}" hint-placeholder-val="{{ false }}"><svg aria-hidden="true" viewBox="0 0 160 90" preserveAspectRatio="none" style="position:absolute;inset:0;width:100%;height:100%;">
-                <line x1="40" y1="70" x2="120" y2="30" stroke="#23A8E0" stroke-width="1.2"></line>
-                <circle cx="120" cy="30" r="6" fill="none" stroke="#23A8E0" stroke-width="1.2"></circle>
-                <circle cx="40" cy="70" r="4" fill="#23A8E0"></circle>
-              </svg></sc-if>
-<sc-if value="{{ play.isC }}" hint-placeholder-val="{{ false }}"><svg aria-hidden="true" viewBox="0 0 160 90" preserveAspectRatio="none" style="position:absolute;inset:0;width:100%;height:100%;">
-                <rect x="70" y="34" width="34" height="28" fill="none" stroke="#E11D2E" stroke-width="1.2"></rect>
-                <path d="M60 22 L72 36" fill="none" stroke="#E11D2E" stroke-width="1.2"></path>
-                <path d="M68 36 L72 36 L72 32" fill="none" stroke="#E11D2E" stroke-width="1.2"></path>
-              </svg></sc-if>
-            <div style="position:absolute;left:12px;right:12px;bottom:12px;display:flex;align-items:flex-end;justify-content:space-between;gap:12px;">
-              <div style="background:rgba(5,31,61,0.88);border-radius:10px;padding:10px 12px;max-width:70%;">
-                <div style="font-family:'Space Mono',monospace;font-size:10px;letter-spacing:0.08em;color:#84CDEE;margin-bottom:3px;">COACH NOTE · {{ play.time }}</div>
-                <div style="font-size:13px;line-height:1.4;">{{ play.note }}</div>
-              </div>
-              <span style="font-family:'Space Mono',monospace;font-size:10px;color:#fff;background:rgba(5,31,61,0.88);border-radius:6px;padding:5px 8px;">{{ play.tag }}</span>
-            </div>
-          </div>
-          <div role="tablist" aria-label="Tagged plays" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px;">
-            <sc-for list="{{ plays }}" as="p" hint-placeholder-count="3">
-              <button type="button" role="tab" onClick="{{ p.pick }}" aria-selected="{{ p.pressed }}" style="{{ p.style }}">
-                <span style="font-family:'Space Mono',monospace;font-size:10px;letter-spacing:0.08em;opacity:0.85;">{{ p.tag }}</span>
-                <span style="font-weight:700;font-size:13px;line-height:1.25;">{{ p.title }}</span>
-              </button>
-            </sc-for>
-          </div>
-          <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px;padding:10px 6px 2px;border-top:1px solid rgba(132,205,238,0.15);">
-            <span style="font-size:13px;color:#C5D5E6;">Playlist: <strong style="color:#fff;">Friday film session</strong> · 3 plays</span>
-            <button type="button" onClick="{{ share }}" style="{{ shareStyle }}">{{ shareLabel }}</button>
+        <div style="position:relative;border-radius:20px;overflow:hidden;aspect-ratio:10/7;box-shadow:0 40px 80px -24px rgba(0,0,0,0.6);border:1px solid rgba(132,205,238,0.25);">
+          <img src="assets/coaches-hero.jpg" alt="A coach holding a clipboard with a baseball field diagram while players huddle around" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;">
+          <div style="position:absolute;left:14px;bottom:14px;display:flex;align-items:center;gap:8px;background:rgba(5,31,61,0.88);border-radius:10px;padding:10px 14px;">
+            <span style="width:7px;height:7px;border-radius:50%;background:#23A8E0;"></span>
+            <span style="font-family:'Space Mono',monospace;font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:#fff;">Every game captured automatically</span>
           </div>
         </div>
-        <div style="font-family:'Space Mono',monospace;font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:#84CDEE;margin-top:12px;text-align:center;">Tap a tagged play to see the breakdown</div>
       </div>
     </div>
   </section>
