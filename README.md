@@ -12,7 +12,8 @@ Marketing site for [varsityhype.com](https://www.varsityhype.com). It's static p
 1. The page checks the fields, then posts to the function. A hidden honeypot field drops spam bots.
 2. The function validates everything again and emails the lead to `LEAD_TO_EMAIL` (hello@varsityhype.com) through Resend. Hitting Reply answers the person directly. If `LEAD_WEBHOOK_URL` is set, the lead is also posted there.
 3. The person gets a branded "We got your request" confirmation email (`api/_confirmation.js`). Replies go to hello@. If this email fails, the request still succeeds.
-4. The page shows the on-screen "Thanks, [first name]!" message. If delivery fails, it asks them to try again or email hello@.
+4. The lead is added as a row in the private **Varsity Hype — Website Leads** Google Sheet (Stage dropdown: Contacted / Active / Closed / Lost, plus a Notes column). Setup steps are at the top of `integrations/google-sheet-leads.gs`.
+5. The page shows the on-screen "Thanks, [first name]!" message. If delivery fails, it asks them to try again or email hello@.
 
 | URL | Page |
 |---|---|
@@ -32,7 +33,8 @@ Redirects: `/youth-sports-live-streaming-faq` → `/learning-center#faq`.
    - `RESEND_API_KEY`: [Resend](https://resend.com) key for emailing leads
    - `LEAD_TO_EMAIL`: where leads go, e.g. `hello@varsityhype.com`
    - `LEAD_FROM_EMAIL`: a verified sender, e.g. `Varsity Hype <leads@varsityhype.com>`
-   - `LEAD_WEBHOOK_URL`: optional; posts each lead as JSON to Slack, Zapier, HubSpot, etc.
+   - `LEAD_WEBHOOK_URL`: the Google Sheet script's Web app URL (see `integrations/google-sheet-leads.gs`)
+   - `LEAD_WEBHOOK_SECRET`: the password that script checks (same value as its `WEBHOOK_SECRET`)
    - `ALLOWED_ORIGIN`: optional; e.g. `https://www.varsityhype.com`
    - `CONFIRMATION_EMAILS`: optional; set to `off` to stop the automatic confirmation email to submitters
 

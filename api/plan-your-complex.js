@@ -9,7 +9,9 @@
 //   LEAD_TO_EMAIL      Where lead emails go, e.g. hello@varsityhype.com
 //   LEAD_FROM_EMAIL    Verified sender, e.g. "Varsity Hype <leads@varsityhype.com>"
 //
-//   LEAD_WEBHOOK_URL   Optional: POSTs the lead as JSON to Slack / Zapier / Make / HubSpot / Airtable, etc.
+//   LEAD_WEBHOOK_URL   Optional: POSTs the lead as JSON. Used for the "Website Leads" Google Sheet
+//                      (integrations/google-sheet-leads.gs); also works with Zapier / Make / HubSpot.
+//   LEAD_WEBHOOK_SECRET Password sent with each webhook post; must match WEBHOOK_SECRET in the sheet's script.
 //
 //   CONFIRMATION_EMAILS Optional: set to "off" to stop the automatic "we got your request" email to the submitter
 //
@@ -91,6 +93,7 @@ async function sendWebhook(lead, meta) {
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({
       type: 'plan-your-complex',
+      secret: process.env.LEAD_WEBHOOK_SECRET || undefined,
       ...lead,
       source: meta.source,
       page: meta.page,
@@ -100,6 +103,9 @@ async function sendWebhook(lead, meta) {
     }),
   });
   if (!res.ok) throw new Error(`Webhook ${res.status}`);
+  // The Google Sheet script answers {"ok": false} (with a 200) when it rejects a post.
+  const reply = await res.text();
+  if (/"ok"\s*:\s*false/.test(reply)) throw new Error(`Webhook rejected: ${reply.slice(0, 200)}`);
   return true;
 }
 
