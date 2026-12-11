@@ -17,6 +17,7 @@
  * and the sheet itself stays private to the people you share it with.
  */
 
+const SHEET_ID = '1W557EMKQng2Nz52uaI8u--rBd4HpnZI_QSu9TgiKJE4'; // the "Varsity Hype — Sales" sheet
 const SHEET_NAME = 'Leads';
 const FORM_NAMES = { 'contact': 'Book a Demo', 'plan-your-complex': 'Plan your complex' };
 const TYPE_NAMES = { league: 'League', school: 'School', complex: 'Complex', other: 'Other' };
@@ -32,7 +33,8 @@ function doPost(e) {
   const secret = PropertiesService.getScriptProperties().getProperty('WEBHOOK_SECRET');
   if (!secret || data.secret !== secret) return reply({ ok: false, error: 'unauthorized' });
 
-  const sheet = SpreadsheetApp.getActive().getSheetByName(SHEET_NAME);
+  // Open the sheet by its ID so this works whether the script lives inside the sheet or on its own.
+  const sheet = SpreadsheetApp.openById(SHEET_ID).getSheetByName(SHEET_NAME);
   if (!sheet) return reply({ ok: false, error: 'missing Leads tab' });
 
   const isComplex = data.type === 'plan-your-complex';
