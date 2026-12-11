@@ -1,17 +1,142 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Solutions — Varsity Hype</title>
+<meta name="description" content="Live streaming, on-demand replays, team management and white-label streaming — the Varsity Hype platform for sports complexes, schools, leagues and parks.">
 <script src="./support.js"></script>
 </head>
 <body>
 <x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{background:#fff;font-family:'Archivo',sans-serif;-webkit-font-smoothing:antialiased;color:#0B1A2B;}
+  a{text-decoration:none;color:inherit;}
+  ::selection{background:#23A8E0;color:#051F3D;}
+</style>
+</helmet>
+
 <div data-screen-label="Solutions" style="font-family:'Archivo',sans-serif;background:#fff;overflow-x:hidden;">
   <dc-import name="Nav" active="solutions" hint-size="100%,72px" style="position:sticky;top:0;z-index:50;"></dc-import>
-  <dc-import name="PageStub" kicker="The Platform" title="One platform, every play" summary="Live streaming, on-demand replays, and team management — the complete Varsity Hype platform, purpose-built for sports organizations." shot="PLATFORM UI — web + mobile side by side, live game with scorebug, clip tool, and team dashboard" sections="Live Stream|On-Demand & Replay|Team Management|Highlights & Clipping" hint-size="100%,760px"></dc-import>
+
+  <!-- ===== HERO ===== -->
+  <section style="background:linear-gradient(180deg,#051F3D 0%,#082a51 100%);color:#fff;padding:clamp(56px,7vw,96px) clamp(18px,5vw,64px) clamp(56px,7vw,88px);position:relative;overflow:hidden;">
+    <div aria-hidden="true" style="position:absolute;top:-180px;right:-140px;width:600px;height:600px;border:1px solid rgba(132,205,238,0.14);border-radius:50%;"></div>
+    <div style="max-width:1180px;margin:0 auto;position:relative;">
+      <div style="display:inline-flex;align-items:center;gap:8px;background:rgba(132,205,238,0.12);border:1px solid rgba(132,205,238,0.3);border-radius:999px;padding:7px 14px;margin-bottom:22px;">
+        <span style="width:7px;height:7px;border-radius:50%;background:#23A8E0;"></span>
+        <span style="font-family:'Space Mono',monospace;font-size:11px;letter-spacing:0.14em;text-transform:uppercase;color:#84CDEE;">The platform</span>
+      </div>
+      <h1 style="font-weight:800;font-size:clamp(44px,7vw,84px);line-height:0.94;letter-spacing:-0.015em;text-transform:uppercase;margin:0 0 22px;max-width:900px;">One platform.<br><span style="color:#23A8E0;">Every play.</span></h1>
+      <p style="font-size:clamp(17px,1.6vw,20px);line-height:1.55;color:#C5D5E6;max-width:660px;margin:0 0 32px;">Permanent cameras that stream every game on their own, a library of every game the moment it ends, and the tools to run your season and grow revenue — all under one login.</p>
+      <div style="display:flex;flex-wrap:wrap;gap:12px;">
+        <a href="Contact.dc.html" style="background:#23A8E0;color:#051F3D;font-weight:700;font-size:16px;padding:15px 28px;border-radius:12px;" style-hover="background:#4dbbe9;">Book a Demo →</a>
+        <a href="#solutions" style="border:1.5px solid rgba(132,205,238,0.45);color:#fff;font-weight:700;font-size:16px;padding:14px 26px;border-radius:12px;" style-hover="border-color:#23A8E0;">See what's included</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SOLUTIONS ===== -->
+  <section id="solutions" style="scroll-margin-top:80px;padding:clamp(56px,7vw,96px) clamp(18px,5vw,64px);background:#fff;">
+    <div style="max-width:1180px;margin:0 auto;">
+      <div style="font-family:'Space Mono',monospace;font-size:12px;letter-spacing:0.22em;text-transform:uppercase;color:#1175BC;margin-bottom:14px;">What's included</div>
+      <h2 style="font-weight:800;font-size:clamp(30px,4vw,48px);line-height:1;letter-spacing:-0.01em;text-transform:uppercase;color:#051F3D;margin:0 0 clamp(32px,4vw,48px);max-width:760px;">Four pieces that work as one.</h2>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,520px),1fr));gap:22px;">
+        <sc-for list="{{ items }}" as="s" hint-placeholder-count="4">
+          <a href="{{ s.href }}" style="display:flex;flex-direction:column;border:1px solid #E4EAF1;border-radius:22px;overflow:hidden;background:#fff;" style-hover="border-color:#1175BC;box-shadow:0 24px 50px -24px rgba(5,31,61,0.3);">
+            <div style="position:relative;aspect-ratio:16/9;background:#0d2c52;overflow:hidden;">
+              <img src="{{ s.img }}" alt="{{ s.alt }}" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:{{ s.pos }};">
+              <span style="position:absolute;top:16px;left:16px;font-family:'Space Mono',monospace;font-size:11px;font-weight:700;letter-spacing:0.12em;color:#051F3D;background:#23A8E0;padding:6px 11px;border-radius:7px;">{{ s.num }}</span>
+            </div>
+            <div style="padding:clamp(22px,3vw,32px);display:flex;flex-direction:column;gap:12px;flex:1;">
+              <h3 style="font-weight:800;font-size:clamp(24px,2.6vw,30px);line-height:1.05;text-transform:uppercase;color:#051F3D;margin:0;">{{ s.title }}</h3>
+              <p style="font-size:16px;line-height:1.6;color:#51606F;margin:0;">{{ s.text }}</p>
+              <ul style="list-style:none;margin:4px 0 0;padding:0;display:grid;gap:8px;">
+                <sc-for list="{{ s.points }}" as="pt" hint-placeholder-count="3">
+                  <li style="display:flex;gap:10px;align-items:flex-start;font-size:15px;line-height:1.45;color:#22313F;"><span aria-hidden="true" style="color:#1175BC;font-weight:800;">✓</span><span>{{ pt }}</span></li>
+                </sc-for>
+              </ul>
+              <span style="margin-top:auto;padding-top:10px;font-weight:700;font-size:15px;color:#1175BC;">Explore {{ s.title }} →</span>
+            </div>
+          </a>
+        </sc-for>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== HOW IT WORKS ===== -->
+  <section style="padding:clamp(56px,7vw,96px) clamp(18px,5vw,64px);background:#F4F7FA;border-top:1px solid #E4EAF1;border-bottom:1px solid #E4EAF1;">
+    <div style="max-width:1180px;margin:0 auto;">
+      <div style="font-family:'Space Mono',monospace;font-size:12px;letter-spacing:0.22em;text-transform:uppercase;color:#1175BC;margin-bottom:14px;">How it works</div>
+      <h2 style="font-weight:800;font-size:clamp(30px,4vw,48px);line-height:1;letter-spacing:-0.01em;text-transform:uppercase;color:#051F3D;margin:0 0 clamp(32px,4vw,44px);">We run it. You play.</h2>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;">
+        <sc-for list="{{ steps }}" as="st" hint-placeholder-count="3">
+          <div style="background:#fff;border:1px solid #E4EAF1;border-radius:18px;padding:26px;">
+            <div style="width:40px;height:40px;border-radius:50%;background:#051F3D;color:#23A8E0;font-weight:800;display:flex;align-items:center;justify-content:center;margin-bottom:16px;">{{ st.n }}</div>
+            <h3 style="font-weight:800;font-size:20px;color:#051F3D;margin:0 0 8px;">{{ st.title }}</h3>
+            <p style="font-size:15.5px;line-height:1.6;color:#51606F;margin:0;">{{ st.text }}</p>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== WHO IT'S FOR ===== -->
+  <section style="padding:clamp(56px,7vw,96px) clamp(18px,5vw,64px);background:#fff;">
+    <div style="max-width:1180px;margin:0 auto;">
+      <div style="font-family:'Space Mono',monospace;font-size:12px;letter-spacing:0.22em;text-transform:uppercase;color:#1175BC;margin-bottom:14px;">Who it's for</div>
+      <h2 style="font-weight:800;font-size:clamp(30px,4vw,48px);line-height:1;letter-spacing:-0.01em;text-transform:uppercase;color:#051F3D;margin:0 0 clamp(28px,4vw,40px);">Built for whoever runs the fields.</h2>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;">
+        <sc-for list="{{ audiences }}" as="a" hint-placeholder-count="4">
+          <a href="{{ a.href }}" style="display:flex;flex-direction:column;gap:6px;border:1.5px solid #E4EAF1;border-radius:16px;padding:22px;" style-hover="border-color:#1175BC;background:#F7FBFE;">
+            <span style="font-weight:800;font-size:18px;color:#051F3D;">{{ a.label }}</span>
+            <span style="font-size:15px;line-height:1.5;color:#51606F;">{{ a.text }}</span>
+            <span style="font-weight:700;font-size:14px;color:#1175BC;margin-top:6px;">Learn more →</span>
+          </a>
+        </sc-for>
+      </div>
+    </div>
+  </section>
+
   <dc-import name="Footer" hint-size="100%,460px"></dc-import>
 </div>
 </x-dc>
+<script type="text/x-dc" data-dc-script data-props='{ "$preview": { "width": 1280, "height": 3400 } }'>
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      items: [
+        { num: '01', title: 'Live Stream', href: 'Live-Stream.dc.html', img: 'assets/live-publix-field10.jpg', pos: 'center', alt: 'Live baseball game streamed from a permanent field camera',
+          text: 'Permanent field cameras that broadcast every game automatically. No camera crew. No volunteers.',
+          points: ['Games go live on their own and save the moment they end', 'Watch on any phone, tablet or computer', 'Monetize events through PPV and replay packages'] },
+        { num: '02', title: 'On-Demand', href: 'On-Demand.dc.html', img: 'assets/od-vault.jpg', pos: 'top left', alt: 'The Varsity Hype video vault showing recorded games',
+          text: 'Every game lands in your library the moment it’s over, ready to rewatch, clip and share.',
+          points: ['Organized by league, division, team and field', 'Clip highlights and build playlists', 'Download full games for film review'] },
+        { num: '03', title: 'Team Management', href: 'Team-Management.dc.html', img: 'assets/app-league-profile-real.png', pos: 'top center', alt: 'A league profile in the Varsity Hype app',
+          text: 'Seasons, schedules, rosters, members and messaging, in the same app families already use to watch.',
+          points: ['Schedules and rosters in one place', 'Message teams and families', 'Live scores alongside the stream'] },
+        { num: '04', title: 'White Label', href: 'White-Label.dc.html', img: 'assets/wl-fwcd-site.jpg', pos: 'top center', alt: 'A white-labeled streaming site for a school',
+          text: 'A streaming home with your name, colors and sponsors. We run the cameras and streams behind the scenes.',
+          points: ['Your logo and colors on every page', 'Passes sold under your name', 'Room for your sponsors'] },
+      ],
+      steps: [
+        { n: '1', title: 'We install', text: 'We plan coverage for each field and install permanent cameras and connectivity that fits your site, from hardwired internet to cellular or Starlink.' },
+        { n: '2', title: 'Games stream themselves', text: 'Every game goes live on schedule and is saved on demand the moment it ends. No one has to press record.' },
+        { n: '3', title: 'Families watch, you grow', text: 'Fans watch live or later, clip their athlete’s plays, and you earn from passes, replays and sponsors.' },
+      ],
+      audiences: [
+        { label: 'Sport Complexes', text: 'Multi-field coverage for every tournament.', href: 'Sport-Complexes.dc.html' },
+        { label: 'Schools', text: 'Every home game on air, no added staff.', href: 'Schools.dc.html' },
+        { label: 'Leagues', text: 'Streaming plus film for every division.', href: 'Leagues.dc.html' },
+        { label: 'Parks & Rec', text: 'Modern coverage for municipal fields.', href: 'Parks-and-Rec.dc.html' },
+      ],
+    };
+  }
+}
+</script>
 </body>
 </html>

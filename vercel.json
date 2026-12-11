@@ -93,6 +93,10 @@
     {
       "source": "/white-label",
       "destination": "/White-Label.dc.html"
+    },
+    {
+      "source": "/post/:slug",
+      "destination": "/post-:slug.dc.html"
     }
   ],
   "redirects": [
