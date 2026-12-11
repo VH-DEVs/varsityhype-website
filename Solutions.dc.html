@@ -37,7 +37,7 @@
       <h1 style="font-weight:800;font-size:clamp(44px,7vw,84px);line-height:0.94;letter-spacing:-0.015em;text-transform:uppercase;margin:0 0 22px;max-width:900px;">One platform.<br><span style="color:#23A8E0;">Every play.</span></h1>
       <p style="font-size:clamp(17px,1.6vw,20px);line-height:1.55;color:#C5D5E6;max-width:660px;margin:0 0 32px;">Permanent cameras that stream every game on their own, a library of every game the moment it ends, and the tools to run your season and grow revenue — all under one login.</p>
       <div style="display:flex;flex-wrap:wrap;gap:12px;">
-        <a href="Contact.dc.html" style="background:#23A8E0;color:#051F3D;font-weight:700;font-size:16px;padding:15px 28px;border-radius:12px;" style-hover="background:#4dbbe9;">Book a Demo →</a>
+        <a href="/contact" style="background:#23A8E0;color:#051F3D;font-weight:700;font-size:16px;padding:15px 28px;border-radius:12px;" style-hover="background:#4dbbe9;">Book a Demo →</a>
         <a href="#solutions" style="border:1.5px solid rgba(132,205,238,0.45);color:#fff;font-weight:700;font-size:16px;padding:14px 26px;border-radius:12px;" style-hover="border-color:#23A8E0;">See what's included</a>
       </div>
     </div>
@@ -113,16 +113,16 @@ class Component extends DCLogic {
   renderVals() {
     return {
       items: [
-        { num: '01', title: 'Live Stream', href: 'Live-Stream.dc.html', img: 'assets/live-publix-field10.jpg', pos: 'center', alt: 'Live baseball game streamed from a permanent field camera',
+        { num: '01', title: 'Live Stream', href: '/live-stream', img: 'assets/live-publix-field10.jpg', pos: 'center', alt: 'Live baseball game streamed from a permanent field camera',
           text: 'Permanent field cameras that broadcast every game automatically. No camera crew. No volunteers.',
           points: ['Games go live on their own and save the moment they end', 'Watch on any phone, tablet or computer', 'Monetize events through PPV and replay packages'] },
-        { num: '02', title: 'On-Demand', href: 'On-Demand.dc.html', img: 'assets/od-vault.jpg', pos: 'top left', alt: 'The Varsity Hype video vault showing recorded games',
+        { num: '02', title: 'On-Demand', href: '/on-demand', img: 'assets/od-vault.jpg', pos: 'top left', alt: 'The Varsity Hype video vault showing recorded games',
           text: 'Every game lands in your library the moment it’s over, ready to rewatch, clip and share.',
           points: ['Organized by league, division, team and field', 'Clip highlights and build playlists', 'Download full games for film review'] },
-        { num: '03', title: 'Team Management', href: 'Team-Management.dc.html', img: 'assets/app-league-profile-real.png', pos: 'top center', alt: 'A league profile in the Varsity Hype app',
+        { num: '03', title: 'Team Management', href: '/team-management', img: 'assets/app-league-profile-real.png', pos: 'top center', alt: 'A league profile in the Varsity Hype app',
           text: 'Seasons, schedules, rosters, members and messaging, in the same app families already use to watch.',
           points: ['Schedules and rosters in one place', 'Message teams and families', 'Live scores alongside the stream'] },
-        { num: '04', title: 'White Label', href: 'White-Label.dc.html', img: 'assets/wl-fwcd-site.jpg', pos: 'top center', alt: 'A white-labeled streaming site for a school',
+        { num: '04', title: 'White Label', href: '/white-label', img: 'assets/wl-fwcd-site.jpg', pos: 'top center', alt: 'A white-labeled streaming site for a school',
           text: 'A streaming home with your name, colors and sponsors. We run the cameras and streams behind the scenes.',
           points: ['Your logo and colors on every page', 'Passes sold under your name', 'Room for your sponsors'] },
       ],
@@ -132,10 +132,10 @@ class Component extends DCLogic {
         { n: '3', title: 'Families watch, you grow', text: 'Fans watch live or later, clip their athlete’s plays, and you earn from passes, replays and sponsors.' },
       ],
       audiences: [
-        { label: 'Sport Complexes', text: 'Multi-field coverage for every tournament.', href: 'Sport-Complexes.dc.html' },
-        { label: 'Schools', text: 'Every home game on air, no added staff.', href: 'Schools.dc.html' },
-        { label: 'Leagues', text: 'Streaming plus film for every division.', href: 'Leagues.dc.html' },
-        { label: 'Parks & Rec', text: 'Modern coverage for municipal fields.', href: 'Parks-and-Rec.dc.html' },
+        { label: 'Sport Complexes', text: 'Multi-field coverage for every tournament.', href: '/sports-complexes-live-streaming' },
+        { label: 'Schools', text: 'Every home game on air, no added staff.', href: '/school-sports-live-streaming' },
+        { label: 'Leagues', text: 'Streaming plus film for every division.', href: '/league-live-streaming' },
+        { label: 'Parks & Rec', text: 'Modern coverage for municipal fields.', href: '/parks-and-rec-live-streaming' },
       ],
     };
   }

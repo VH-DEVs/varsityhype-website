@@ -37,7 +37,7 @@
         <h1 style="font-weight:800;font-size:clamp(40px,6vw,72px);line-height:0.96;letter-spacing:-0.015em;text-transform:uppercase;margin:0 0 24px;">Every game, saved.<br><span style="color:#23A8E0;">Every play, a click away.</span></h1>
         <p style="font-size:clamp(17px,1.6vw,20px);line-height:1.55;color:#C5D5E6;max-width:500px;margin:0 0 34px;">The final whistle isn't the end. Every game lands in your on-demand library the moment it's over — ready to rewatch, tag, clip and share from any phone or computer.</p>
         <div style="display:flex;gap:14px;flex-wrap:wrap;">
-          <a href="Contact.dc.html" style="background:#23A8E0;color:#051F3D;font-weight:700;font-size:16px;padding:16px 30px;border-radius:12px;" style-hover="filter:brightness(1.07);">Book a Demo</a>
+          <a href="/contact" style="background:#23A8E0;color:#051F3D;font-weight:700;font-size:16px;padding:16px 30px;border-radius:12px;" style-hover="filter:brightness(1.07);">Book a Demo</a>
           <a href="#studio" style="border:1.5px solid rgba(132,205,238,0.45);color:#fff;font-weight:700;font-size:16px;padding:16px 30px;border-radius:12px;" style-hover="background:rgba(132,205,238,0.1);">Explore Creator Studio</a>
         </div>
       </div>
@@ -142,7 +142,7 @@
           </div>
           <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:auto;">
             <a href="{{ tool.url }}" target="_blank" rel="noopener" style="background:#23A8E0;color:#051F3D;font-weight:700;font-size:15px;padding:12px 20px;border-radius:10px;" style-hover="filter:brightness(1.07);">Watch the tutorial ↗</a>
-            <a href="Learning-Center.dc.html" style="border:1.5px solid rgba(132,205,238,0.45);color:#fff;font-weight:700;font-size:15px;padding:11px 20px;border-radius:10px;" style-hover="background:rgba(132,205,238,0.1);">All tutorials</a>
+            <a href="/learning-center" style="border:1.5px solid rgba(132,205,238,0.45);color:#fff;font-weight:700;font-size:15px;padding:11px 20px;border-radius:10px;" style-hover="background:rgba(132,205,238,0.1);">All tutorials</a>
           </div>
         </div>
       </div>
@@ -194,8 +194,8 @@
         <p style="font-size:17px;line-height:1.6;color:#C5D5E6;margin:0;">Offer replay packages so families and teams can purchase the games they care about — a new revenue stream from video you're already capturing.</p>
       </div>
       <div style="display:flex;gap:12px;flex-wrap:wrap;position:relative;">
-        <a href="Contact.dc.html" style="background:#23A8E0;color:#051F3D;font-weight:700;font-size:16px;padding:15px 28px;border-radius:12px;" style-hover="filter:brightness(1.07);">Book a Demo</a>
-        <a href="Live-Stream.dc.html" style="border:1.5px solid rgba(132,205,238,0.45);color:#fff;font-weight:700;font-size:16px;padding:15px 28px;border-radius:12px;" style-hover="background:rgba(132,205,238,0.1);">Pair with Live Stream</a>
+        <a href="/contact" style="background:#23A8E0;color:#051F3D;font-weight:700;font-size:16px;padding:15px 28px;border-radius:12px;" style-hover="filter:brightness(1.07);">Book a Demo</a>
+        <a href="/live-stream" style="border:1.5px solid rgba(132,205,238,0.45);color:#fff;font-weight:700;font-size:16px;padding:15px 28px;border-radius:12px;" style-hover="background:rgba(132,205,238,0.1);">Pair with Live Stream</a>
       </div>
     </div>
   </section>
@@ -220,7 +220,7 @@
           </div>
         </sc-for>
       </div>
-      <p style="text-align:center;font-size:15px;color:#51606F;margin:28px 0 0;">Want a walkthrough? Visit the <a href="Learning-Center.dc.html" style="color:#1175BC;font-weight:700;">Learning Center</a>.</p>
+      <p style="text-align:center;font-size:15px;color:#51606F;margin:28px 0 0;">Want a walkthrough? Visit the <a href="/learning-center" style="color:#1175BC;font-weight:700;">Learning Center</a>.</p>
     </div>
   </section>
 
@@ -301,19 +301,19 @@ class Component extends DCLogic {
     const toolOff = toolBtn + 'background:rgba(255,255,255,0.03);color:#fff;border:1.5px solid rgba(132,205,238,0.2);';
 
     const AUD = [
-      { label: 'Coaches', kicker: 'For coaches', title: 'Game film without the camera duty.', href: 'Coaches.dc.html', cta: 'See Varsity Hype for coaches',
+      { label: 'Coaches', kicker: 'For coaches', title: 'Game film without the camera duty.', href: '/live-streaming-for-coaches', cta: 'See Varsity Hype for coaches',
         body: 'Every game is already filmed and waiting in your library. Spend your time teaching, not chasing footage.',
         points: ['Review full games and opponents anytime', 'Annotate plays to coach technique and positioning', 'Tag moments and build playlists for your team'],
         img: 'assets/app-watch-footage.png', imgAlt: 'Watching game footage in the Varsity Hype app' },
-      { label: 'Athletes', kicker: 'For athletes', title: 'Your best plays, ready for recruiters.', href: 'Athletes.dc.html', cta: 'See Varsity Hype for athletes',
+      { label: 'Athletes', kicker: 'For athletes', title: 'Your best plays, ready for recruiters.', href: '/varsityhype-athletes', cta: 'See Varsity Hype for athletes',
         body: 'Every rep you play is on film. Pull your top moments into highlight reels and put them in front of the people who matter.',
         points: ['Clip and collect your own highlights', 'Build reels from a game or a whole season', 'Share with coaches and recruiters'],
         img: 'assets/app-watch-footage.png', imgAlt: 'Watching game highlights in the Varsity Hype app' },
-      { label: 'Parents & Fans', kicker: 'For parents & fans', title: 'Missed the game? Watch it tonight.', href: 'Parents-and-Fans.dc.html', cta: 'See Varsity Hype for families',
+      { label: 'Parents & Fans', kicker: 'For parents & fans', title: 'Missed the game? Watch it tonight.', href: '/parents-and-fans-live-streaming', cta: 'See Varsity Hype for families',
         body: 'Work, travel and siblings’ games happen. On-demand means you never actually miss one.',
         points: ['Rewatch full games from your phone or computer', 'Jump straight to tagged moments', 'Clip and share with family anywhere'],
         img: 'assets/app-watch-footage.png', imgAlt: 'Replaying a game in the Varsity Hype app' },
-      { label: 'Admins', kicker: 'For leagues & facilities', title: 'Every field’s video, organized for you.', href: 'Leagues.dc.html', cta: 'See Varsity Hype for leagues',
+      { label: 'Admins', kicker: 'For leagues & facilities', title: 'Every field’s video, organized for you.', href: '/league-live-streaming', cta: 'See Varsity Hype for leagues',
         body: 'Games from every field land in one library automatically, organized by team — and you can upload anything filmed elsewhere.',
         points: ['Manage all video from the Media tab', 'Upload and store games filmed elsewhere', 'Offer replay packages to families'],
         img: 'assets/app-league-profile.png', imgAlt: 'League profile in the Varsity Hype app' },

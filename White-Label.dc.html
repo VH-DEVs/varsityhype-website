@@ -38,7 +38,7 @@
         <h1 style="font-weight:800;font-size:clamp(40px,6vw,72px);line-height:0.96;letter-spacing:-0.015em;text-transform:uppercase;margin:0 0 24px;">Your brand.<br><span style="color:#23A8E0;">Our streaming.</span></h1>
         <p style="font-size:clamp(17px,1.6vw,20px);line-height:1.55;color:#C5D5E6;max-width:520px;margin:0 0 34px;">Give your fans a streaming home that looks and feels like you. We run the cameras, the streams and the pay-per-view behind the scenes. Your school, complex or league gets the spotlight.</p>
         <div style="display:flex;gap:14px;flex-wrap:wrap;">
-          <a href="Contact.dc.html" style="background:#23A8E0;color:#051F3D;font-weight:700;font-size:16px;padding:16px 30px;border-radius:12px;" style-hover="filter:brightness(1.07);">Book a Demo</a>
+          <a href="/contact" style="background:#23A8E0;color:#051F3D;font-weight:700;font-size:16px;padding:16px 30px;border-radius:12px;" style-hover="filter:brightness(1.07);">Book a Demo</a>
           <a href="#example" style="border:1.5px solid rgba(132,205,238,0.45);color:#fff;font-weight:700;font-size:16px;padding:16px 30px;border-radius:12px;" style-hover="background:rgba(132,205,238,0.1);">See an example</a>
         </div>
       </div>
@@ -221,7 +221,7 @@
     <div style="max-width:760px;margin:0 auto;">
       <h2 style="font-weight:800;font-size:clamp(30px,4.4vw,52px);line-height:1;letter-spacing:-0.01em;text-transform:uppercase;margin:0 0 18px;">Put your name <span style="color:#23A8E0;">on every stream.</span></h2>
       <p style="font-size:18px;line-height:1.6;color:#C5D5E6;margin:0 0 32px;">Tell us about your program and we'll show you what your own branded watch site could look like.</p>
-      <a href="Contact.dc.html" style="display:inline-block;background:#23A8E0;color:#051F3D;font-weight:700;font-size:16px;padding:16px 32px;border-radius:12px;" style-hover="filter:brightness(1.07);">Book a Demo</a>
+      <a href="/contact" style="display:inline-block;background:#23A8E0;color:#051F3D;font-weight:700;font-size:16px;padding:16px 32px;border-radius:12px;" style-hover="filter:brightness(1.07);">Book a Demo</a>
     </div>
   </section>
 
@@ -349,9 +349,9 @@ class Component extends DCLogic {
         { num: '04', title: 'Go live', body: 'Your fans start watching under your name. We keep everything running.' },
       ],
       audiences: [
-        { title: 'Schools', body: 'Athletic departments that want every Friday night and Saturday morning streamed under the school banner.', link: 'Schools', url: 'Schools.dc.html' },
-        { title: 'Sport complexes', body: 'Facilities that run their own tournaments and want branded streaming and passes for every event.', link: 'Sport complexes', url: 'Sport-Complexes.dc.html' },
-        { title: 'Leagues', body: 'Leagues that want one branded home where every family follows every team.', link: 'Leagues', url: 'Leagues.dc.html' },
+        { title: 'Schools', body: 'Athletic departments that want every Friday night and Saturday morning streamed under the school banner.', link: 'Schools', url: '/school-sports-live-streaming' },
+        { title: 'Sport complexes', body: 'Facilities that run their own tournaments and want branded streaming and passes for every event.', link: 'Sport complexes', url: '/sports-complexes-live-streaming' },
+        { title: 'Leagues', body: 'Leagues that want one branded home where every family follows every team.', link: 'Leagues', url: '/league-live-streaming' },
       ],
       faqs: FAQS.map((x, i) => {
         const open = this.state.faq === i;

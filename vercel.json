@@ -124,6 +124,121 @@
       "source": "/contact-us",
       "destination": "/contact",
       "permanent": true
+    },
+    {
+      "source": "/About.dc.html",
+      "destination": "/about-varsityhype",
+      "permanent": true
+    },
+    {
+      "source": "/Athletes.dc.html",
+      "destination": "/varsityhype-athletes",
+      "permanent": true
+    },
+    {
+      "source": "/Baseball.dc.html",
+      "destination": "/youth-baseball-live-streaming",
+      "permanent": true
+    },
+    {
+      "source": "/Blog.dc.html",
+      "destination": "/blog",
+      "permanent": true
+    },
+    {
+      "source": "/Coaches.dc.html",
+      "destination": "/live-streaming-for-coaches",
+      "permanent": true
+    },
+    {
+      "source": "/Contact.dc.html",
+      "destination": "/contact",
+      "permanent": true
+    },
+    {
+      "source": "/Download-App.dc.html",
+      "destination": "/download-varsityhypeapp",
+      "permanent": true
+    },
+    {
+      "source": "/Football.dc.html",
+      "destination": "/football",
+      "permanent": true
+    },
+    {
+      "source": "/Home.dc.html",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/Lacrosse.dc.html",
+      "destination": "/lacrosse",
+      "permanent": true
+    },
+    {
+      "source": "/Leagues.dc.html",
+      "destination": "/league-live-streaming",
+      "permanent": true
+    },
+    {
+      "source": "/Learning-Center.dc.html",
+      "destination": "/learning-center",
+      "permanent": true
+    },
+    {
+      "source": "/Live-Stream.dc.html",
+      "destination": "/live-stream",
+      "permanent": true
+    },
+    {
+      "source": "/On-Demand.dc.html",
+      "destination": "/on-demand",
+      "permanent": true
+    },
+    {
+      "source": "/Parents-and-Fans.dc.html",
+      "destination": "/parents-and-fans-live-streaming",
+      "permanent": true
+    },
+    {
+      "source": "/Parks-and-Rec.dc.html",
+      "destination": "/parks-and-rec-live-streaming",
+      "permanent": true
+    },
+    {
+      "source": "/Schools.dc.html",
+      "destination": "/school-sports-live-streaming",
+      "permanent": true
+    },
+    {
+      "source": "/Softball.dc.html",
+      "destination": "/softball",
+      "permanent": true
+    },
+    {
+      "source": "/Solutions.dc.html",
+      "destination": "/solutions",
+      "permanent": true
+    },
+    {
+      "source": "/Sport-Complexes.dc.html",
+      "destination": "/sports-complexes-live-streaming",
+      "permanent": true
+    },
+    {
+      "source": "/Team-Management.dc.html",
+      "destination": "/team-management",
+      "permanent": true
+    },
+    {
+      "source": "/Tennis.dc.html",
+      "destination": "/tennis-live-streaming",
+      "permanent": true
+    },
+    {
+      "source": "/White-Label.dc.html",
+      "destination": "/white-label",
+      "permanent": true
     }
   ],
   "headers": [

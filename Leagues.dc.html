@@ -39,7 +39,7 @@
         <p style="font-size:clamp(17px,1.6vw,20px);line-height:1.55;color:#C5D5E6;max-width:500px;margin:0 0 34px;">Streaming, video, field monitoring and league organization — run from one dashboard and one app your families already use.</p>
         <div style="display:flex;gap:14px;flex-wrap:wrap;">
           <a href="#platform" style="background:#23A8E0;color:#051F3D;font-weight:700;font-size:16px;padding:16px 30px;border-radius:12px;" style-hover="filter:brightness(1.07);">See it in action</a>
-          <a href="Contact.dc.html" style="border:1.5px solid rgba(132,205,238,0.45);color:#fff;font-weight:700;font-size:16px;padding:16px 30px;border-radius:12px;" style-hover="background:rgba(132,205,238,0.1);">Book Demo Now</a>
+          <a href="/contact" style="border:1.5px solid rgba(132,205,238,0.45);color:#fff;font-weight:700;font-size:16px;padding:16px 30px;border-radius:12px;" style-hover="background:rgba(132,205,238,0.1);">Book Demo Now</a>
         </div>
       </div>
 
@@ -184,7 +184,7 @@
   <!-- ===== BLOG PREVIEW ===== -->
   <section style="padding:clamp(56px,8vw,96px) clamp(18px,5vw,64px) 0;background:#fff;">
     <div style="max-width:1180px;margin:0 auto;">
-      <a href="Blog.dc.html" style="display:flex;flex-wrap:wrap;align-items:stretch;border:1px solid #E4EAF1;border-radius:20px;overflow:hidden;background:#fff;" style-hover="border-color:#1175BC;box-shadow:0 18px 40px -18px rgba(5,31,61,0.22);">
+      <a href="/blog" style="display:flex;flex-wrap:wrap;align-items:stretch;border:1px solid #E4EAF1;border-radius:20px;overflow:hidden;background:#fff;" style-hover="border-color:#1175BC;box-shadow:0 18px 40px -18px rgba(5,31,61,0.22);">
         <div style="flex:1 1 300px;min-width:240px;min-height:200px;position:relative;background:#0d2c52;">
           <img src="assets/od-league.jpg" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top center;opacity:0.9;">
         </div>
@@ -203,7 +203,7 @@
       <div style="font-family:'Space Mono',monospace;font-size:12px;letter-spacing:0.22em;text-transform:uppercase;color:#1175BC;margin-bottom:18px;">Ready when you are</div>
       <h2 style="font-weight:800;font-size:clamp(30px,4.4vw,52px);line-height:1.02;letter-spacing:-0.01em;color:#051F3D;text-transform:uppercase;margin:0 0 16px;">Build a league-wide streaming solution.</h2>
       <p style="font-size:17px;line-height:1.6;color:#51606F;margin:0 auto 28px;max-width:560px;">See how Varsity Hype can stream, organize and protect every field in your league.</p>
-      <a href="Contact.dc.html" style="display:inline-block;background:#1175BC;color:#fff;font-weight:700;font-size:16px;padding:16px 32px;border-radius:12px;" style-hover="background:#0e6098;">Book Demo Now →</a>
+      <a href="/contact" style="display:inline-block;background:#1175BC;color:#fff;font-weight:700;font-size:16px;padding:16px 32px;border-radius:12px;" style-hover="background:#0e6098;">Book Demo Now →</a>
     </div>
   </section>
 
@@ -293,11 +293,11 @@ class Component extends DCLogic {
         { num: '05', title: 'Fragmented tools', body: 'One app for schedules, another for video, a group text for everything else.' },
       ],
       solution: [
-        { icon: '▶', title: 'League-wide streaming & replay', body: 'Every game on every field, live and on demand.', href: 'Live-Stream.dc.html', cta: 'Live Stream' },
-        { icon: '▦', title: 'Centralized scheduling & video', body: 'Schedules, rosters and game film in one platform.', href: 'Team-Management.dc.html', cta: 'Team Management' },
+        { icon: '▶', title: 'League-wide streaming & replay', body: 'Every game on every field, live and on demand.', href: '/live-stream', cta: 'Live Stream' },
+        { icon: '▦', title: 'Centralized scheduling & video', body: 'Schedules, rosters and game film in one platform.', href: '/team-management', cta: 'Team Management' },
         { icon: '$', title: 'PPV & sponsor monetization', body: 'Pay-per-view, replay packages and sponsors that fund your league.', href: '', cta: '' },
         { icon: '★', title: 'Consistent across teams', body: 'The same quality experience for every division and field.', href: '', cta: '' },
-        { icon: '☺', title: 'Easy for families', body: 'One app to join, watch, replay and share.', href: 'Parents-and-Fans.dc.html', cta: 'For families' },
+        { icon: '☺', title: 'Easy for families', body: 'One app to join, watch, replay and share.', href: '/parents-and-fans-live-streaming', cta: 'For families' },
       ],
       faqs: FAQS.map((x, i) => {
         const open = this.state.faq === i;
